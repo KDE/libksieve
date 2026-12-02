@@ -244,7 +244,11 @@ install(
     FILE KPim6KSieveCoreTargets.cmake
     NAMESPACE KPim6::
 )
-ecm_generate_qdoc(KPim6KSieveCore ksievecore.qdocconf)
+ecm_generate_qdoc(KPim6KSieveCore ksievecore.qdocconf
+    HEADERS
+        ${KSIEVECORE_INCLUDE_FILES}
+        ksievecore_qdocmoduleheader.h
+)
 
 ecm_add_installed_library_check(KPim6KSieveCore
 	PACKAGE_NAME "KPim6KSieveCore"

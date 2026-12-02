@@ -7,7 +7,6 @@ description = Sieve Core Script Library
 
 documentationinheaders = true
 
-headerdirs += .
 sourcedirs += .
 
 excludedirs += \
