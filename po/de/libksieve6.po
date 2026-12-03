@@ -4,23 +4,24 @@
 # SPDX-FileCopyrightText: 2010-2011, 2013, 2015-2018, 2020, 2022-2023 Frederik Schwarzer <schwarzer@kde.org>
 # SPDX-FileCopyrightText: 2011 Torbjörn Klatt <torbjoern.k@googlemail.com>
 # SPDX-FileCopyrightText: 2011-2021 Burkhard Lück <lueck@hube-lueck.de>
-# SPDX-FileCopyrightText: 2024 Alois.spitzbart <spitz234@hotmail.com>
+# SPDX-FileCopyrightText: 2024 Alois Spitzbart <spitz234@hotmail.com>
 # SPDX-FileCopyrightText: 2024 Johannes Obermayr <johannesobermayr@gmx.de>
-# Intevation GmbH, 2010.
+# SPDX-FileCopyrightText: 2026 Philipp Kiemle <l10n.daphipz@fastmail.de>
+# SPDX-FileCopyrightText: 2010 Intevation GmbH
 msgid ""
 msgstr ""
 "Project-Id-Version: libksieve6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-08 02:59+0000\n"
-"PO-Revision-Date: 2024-09-13 16:06+0200\n"
-"Last-Translator: Johannes Obermayr <johannesobermayr@gmx.de>\n"
+"PO-Revision-Date: 2026-11-24 00:36+0100\n"
+"Last-Translator: Philipp Kiemle <l10n.daphipz@fastmail.de>\n"
 "Language-Team: German <kde-i18n-de@kde.org>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 24.11.70\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: kmanagesieve/session.cpp:91
 #, kde-format
@@ -709,16 +710,14 @@ msgid "Help"
 msgstr "Hilfe"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveaction.cpp:59
-#, fuzzy, kde-format
-#| msgid "A feature \"%1\" in condition \"%2\" is not supported by server"
+#, kde-format
 msgid "A feature \"%1\" in action \"%2\" is not supported by server"
-msgstr ""
-"Eine Funktion „%1“ in Bedingung „%2“ wird vom Server nicht unterstützt."
+msgstr "Eine Funktion „%1“ in Aktion „%2“ wird vom Server nicht unterstützt"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddflags.cpp:15
 #, kde-format
 msgid "Add Flags"
-msgstr "Merker hinzufügen"
+msgstr "Label hinzufügen"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddflags.cpp:27
 #, kde-format
@@ -727,14 +726,14 @@ msgid ""
 "any previously set flags.  This means that multiple occurrences of addflag "
 "are treated additively."
 msgstr ""
-"„addflag“ wird verwendet, um Merker zu einer Liste von [IMAP]-Merkern "
-"hinzuzufügen. Bestehende Merker werden nicht überschrieben. Das bedeutet, "
-"dass mehrfache Aufrufe von „addflag“ additiv wirken."
+"„addflag“ wird verwendet, um Label zu einer Liste von [IMAP]-Labels "
+"hinzuzufügen.  Zuvor festgelegte Labels werden nicht überschrieben. Das "
+"bedeutet, dass mehrfache Aufrufe von „addflag“ additiv behandelt werden."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:26
 #, kde-format
 msgid "Add header"
-msgstr "Vorspann hinzufügen"
+msgstr "Header hinzufügen"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:42
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:42
@@ -742,7 +741,7 @@ msgstr "Vorspann hinzufügen"
 #, kde-format
 msgctxt "@label:textbox"
 msgid "header:"
-msgstr "Vorspann:"
+msgstr "Header:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:51
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:51
@@ -757,8 +756,8 @@ msgstr "Wert:"
 msgid ""
 "The addheader action adds a header field to the existing message header."
 msgstr ""
-"Die Aktion „addheader“ fügt ein Vorspannfeld zu einem vorhandenen "
-"Nachrichtenvorspann hinzu."
+"Die Aktion „addheader“ fügt ein Header-Feld zu einem vorhandenen Nachrichten-"
+"Header hinzu."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionbreak.cpp:23
 #, kde-format
@@ -819,7 +818,7 @@ msgstr ""
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:26
 #, kde-format
 msgid "Delete header"
-msgstr "Vorspann löschen"
+msgstr "Header löschen"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:126
 #, kde-format
@@ -827,8 +826,8 @@ msgid ""
 "By default, the deleteheader action deletes all occurrences of the named "
 "header field."
 msgstr ""
-"In der Voreinstellung löscht die Aktion „deleteheader“ alle Vorkommen des "
-"angegebenen Vorspannfelds."
+"Standardmäßig löscht die Aktion „deleteheader“ alle Vorkommen des "
+"angegebenen Header-Felds."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondiscard.cpp:25
 #, kde-format
@@ -852,7 +851,7 @@ msgstr "Betreff:"
 #, kde-format
 msgctxt "@label:textbox"
 msgid "headers:"
-msgstr "Vorspann:"
+msgstr "Header:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:53
 #: ksieveui/autocreatescripts/sieveactions/sieveactionereject.cpp:32
@@ -983,7 +982,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Add flags:"
-msgstr "Merker hinzufügen:"
+msgstr "Label hinzufügen:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionnotify.cpp:25
 #, kde-format
@@ -1032,7 +1031,7 @@ msgstr ""
 "Die Aktion „redirect“ wird verwendet, um die Nachricht an einen anderen "
 "Benutzer mit der angegeben Adresse zu senden, wie bei der Weiterleitung "
 "eines E-Mail. Die Aktion „redirect“ ändert den Nachrichtentext oder "
-"vorhandene Vorspannzeilen nicht, kann aber neue Vorspannzeilen hinzufügen."
+"vorhandene Header nicht, kann aber neue Header hinzufügen."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionredirect.cpp:144
 #, kde-format
@@ -1062,7 +1061,7 @@ msgstr ""
 #: ksieveui/autocreatescripts/sieveactions/sieveactionremoveflags.cpp:15
 #, kde-format
 msgid "Remove Flags"
-msgstr "Merker entfernen"
+msgstr "Label entfernen"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionremoveflags.cpp:27
 #, kde-format
@@ -1071,10 +1070,10 @@ msgid ""
 "clears flags previously set by \"set\"/\"addflag\". Calling removeflag with "
 "a flag that wasn't set before is not an error and is ignored."
 msgstr ""
-"„removeflag“ wird verwendet, um Merker von einer Liste von [IMAP]-Merkern zu "
-"entfernen. „removeflag“ löscht Merker, die zuvor mit „setflag“/„addflag“ "
-"gesetzt wurden. Aufrufe von „removeflag“ mit einem nicht existenten Merker "
-"führt nicht zu einem Fehler sondern wird ignoriert."
+"„removeflag“ wird verwendet, um Label von einer Liste von [IMAP]-Labels zu "
+"entfernen. „removeflag“ löscht Label, die zuvor mit „setflag“/„addflag“ "
+"festgelegt wurden. Aufrufe von „removeflag“ mit einem zuvor nicht "
+"festgelegten Label führen nicht zu einem Fehler, sondern wird ignoriert."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreplace.cpp:26
 #, kde-format
@@ -1114,7 +1113,7 @@ msgstr ""
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetflags.cpp:15
 #, kde-format
 msgid "Set Flags"
-msgstr "Merker festlegen"
+msgstr "Label festlegen"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetflags.cpp:26
 #, kde-format
@@ -1122,8 +1121,8 @@ msgid ""
 "Setflag is used for setting [IMAP] system flags or keywords. Setflag "
 "replaces any previously set flags."
 msgstr ""
-"„setflag“ wird verwendet, um [IMAP]-Systemmerker oder Schlüsselwörter "
-"festzulegen. „setflag“ ersetzt zuvor gesetzte Merker."
+"„setflag“ wird verwendet, um [IMAP]-Systemlabel oder Schlüsselwörter "
+"festzulegen. „setflag“ ersetzt beim Aufruf zuvor festgelegte Label."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:25
 #, kde-format
@@ -1265,13 +1264,13 @@ msgstr ""
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Define Email Address…"
-msgstr "E-Mail-Adresse festlegen …"
+msgstr "E-Mail-Adresse festlegen …"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/multilineedit.cpp:15
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter message…"
-msgstr "Nachricht eingeben …"
+msgstr "Nachricht eingeben …"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectaddheaderpositioncombobox.cpp:25
 #, kde-format
@@ -1287,7 +1286,7 @@ msgstr "Am Ende anhängen"
 #, kde-format
 msgctxt "@title:window"
 msgid "Flags"
-msgstr "Merker"
+msgstr "Label"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:74
 #, kde-format
@@ -1302,7 +1301,7 @@ msgstr "Beantwortet"
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:80
 #, kde-format
 msgid "Flagged"
-msgstr "Merker festgelegt"
+msgstr "Label festgelegt"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:83
 #, kde-format
@@ -1318,7 +1317,7 @@ msgstr "Entwurf"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Click on button for selecting flags…"
-msgstr "Klicken Sie zur Auswahl von Merkern auf den Knopf …"
+msgstr "Klicken Sie zur Auswahl von Label auf den Knopf …"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:129
 #, kde-format
@@ -1329,7 +1328,7 @@ msgstr "…"
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Select Flags"
-msgstr "Merker auswählen"
+msgstr "Label auswählen"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectimportancecombobox.cpp:27
 #, kde-format
@@ -1465,11 +1464,10 @@ msgid ""
 "specified part of the address, as modified by the comparator and the match "
 "keyword."
 msgstr ""
-"Der Test „address“ überprüft, ob Internet-Adressen in strukturierten "
-"Vorspannzeilen Adressen enthalten. Der Test gibt wahr zurückgegeben, wenn "
-"jeder Vorspann jedes Schlüsselwort des angegebenen Teils der Adresse "
-"enthält. Dabei wird die Adresse durch die Vergleichsfunktion  geändert und "
-"auf Übereinstimmung mit dem Schlüsselwort geprüft."
+"Der Test „address“ überprüft, ob Internet-Adressen in strukturierten Headern "
+"Adressen enthalten. Der Test gibt „wahr“ zurück, wenn irgendein Header "
+"irgendein Schlüsselwort im angegebenen Teil der Adresse enthält, wie durch "
+"die Vergleichsfunktion und das Schlüsselwort verändert."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionbody.cpp:24
 #, kde-format
@@ -1483,10 +1481,10 @@ msgid ""
 "anything following the first empty line after the header.  (The empty line "
 "itself, if present, is not considered to be part of the body.)"
 msgstr ""
-"Der Test „body“ vergleicht den Inhalt im Nachrichtentext einer E-Mail, das "
-"heißt alles nach der ersten leeren Zeile nach den Vorspannzeilen. Die leere "
-"Zeile selbst, wenn vorhanden, wird nicht als Bestandteil des "
-"Nachrichtentexts angesehen."
+"Der Test „body“ vergleicht den Inhalt des Nachrichtentexts einer E-Mail, das "
+"heißt alles nach der ersten Leerzeile nach dem Header. Die leere Zeile "
+"selbst, wenn vorhanden, wird nicht als Bestandteil des Nachrichtentexts "
+"angesehen."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditioncurrentdate.cpp:23
 #, kde-format
@@ -1500,8 +1498,8 @@ msgid ""
 "the current date/time rather than a value extracted from the message header."
 msgstr ""
 "Der Test „currentdate“ funktioniert ähnlich wie der Test „date“, außer das "
-"er mit dem aktuellen Datum oder Zeit anstatt mit einem Wert, der aus dem "
-"Nachrichtenvorspann extrahiert wurde, funktioniert."
+"er mit dem aktuellen Datum oder Zeit arbeitet, statt mit einem Wert, der aus "
+"dem Nachrichten-Header extrahiert wurde."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiondate.cpp:27
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:44
@@ -1516,8 +1514,8 @@ msgid ""
 "The date test matches date/time information derived from headers containing "
 "date-time values."
 msgstr ""
-"Der Test „date“ überprüft Datei und Zeit aus den Vorspannzeilen mit Datums- "
-"und Zeitwerten auf Übereinstimmung."
+"Der Test „date“ überprüft Datum und Zeit aus dem Header mit Datums- und "
+"Zeitwerten auf Übereinstimmung."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvelope.cpp:28
 #, kde-format
@@ -1577,9 +1575,9 @@ msgid ""
 "argument exist within the message.  All of the headers must exist or the "
 "test is false."
 msgstr ""
-"Der Test „exists“ ergibt wahr, wenn alle im Argument „header-names“ "
-"aufgeführten Vorspanneinträge in der Nachricht vorhanden sind. Es müssen "
-"alle Vorspanneinträge vorhanden sein, ansonsten ergibt der Test falsch."
+"Der Test „exists“ ergibt „wahr“, wenn alle im Argument „header-names“ "
+"aufgeführten Header in der Nachricht vorhanden sind. Es müssen alle Header "
+"vorhanden sein, sonst ergibt der Test „falsch“."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionfalse.cpp:22
 #, kde-format
@@ -1600,7 +1598,7 @@ msgstr "Der Test „false“ ergibt immer falsch."
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionhasflag.cpp:27
 #, kde-format
 msgid "Has Flag"
-msgstr "Hat Merker"
+msgstr "Hat Label"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionhasflag.cpp:49
 #, kde-format
@@ -1619,12 +1617,12 @@ msgid ""
 "name."
 msgstr ""
 "Der Test „hasflag“ ergibt „wahr“, wenn eine der Variablen mit einem der "
-"Merkernamen übereinstimmt."
+"Labelnamen übereinstimmt."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:25
 #, kde-format
 msgid "Header"
-msgstr "Vorspann"
+msgstr "Header"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:49
 #, kde-format
@@ -1638,9 +1636,8 @@ msgid ""
 "The \"header\" test evaluates to true if the value of any of the named "
 "headers, ignoring leading and trailing whitespace, matches any key."
 msgstr ""
-"Der Test „header“ ergibt wahr, wenn der Wert aller benannten "
-"Vorspanneinträge ohne umgebende Leerraumreichen auf jeden der Schlüssel "
-"passen."
+"Der Test „header“ ergibt „wahr“, wenn der Wert irgendeines benannten Headers "
+"ohne umgebende Leerraumreichen auf irgendeinen der Schlüssel passen."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionihave.cpp:23
 #, kde-format
@@ -1710,8 +1707,8 @@ msgid ""
 msgstr ""
 "Dieser Test bezieht den Wert der Postfach-Anmerkung „annotation-name“ für "
 "das Postfach „mailbox“. Dieser Wert wird mit der „key-list“ verglichen. Der "
-"Test ergibt wahr, wenn die Anmerkung existiert und der Wert mit jedem der "
-"Schlüssel übereinstimmt."
+"Test ergibt wahr, wenn die Anmerkung existiert und der Wert mit irgendeinem "
+"der Schlüssel übereinstimmt."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:24
 #, kde-format
@@ -1748,7 +1745,7 @@ msgid ""
 msgstr ""
 "Dieser Test bezieht den Wert der Server-Anmerkung „annotation-name“. Dieser "
 "Wert wird mit der „key-list“ verglichen. Der Test ergibt wahr, wenn die "
-"Anmerkung existiert und der Wert mit jedem der Schlüssel übereinstimmt."
+"Anmerkung existiert und der Wert mit irgendeinem der Schlüssel übereinstimmt."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionservermetadataexists.cpp:22
 #, kde-format
@@ -1944,19 +1941,19 @@ msgstr "Wochentag"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:28
 msgid "Select multiple headers…"
-msgstr "Mehrere Vorspann auswählen …"
+msgstr "Mehrere Header auswählen …"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:35
 #, kde-format
 msgctxt "@title:window"
 msgid "Headers"
-msgstr "Vorspann"
+msgstr "Header"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:54
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Add new header:"
-msgstr "Neuen Vorspann hinzufügen:"
+msgstr "Neuen Header hinzufügen:"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:228
 #, kde-format
@@ -2435,7 +2432,7 @@ msgstr "Sieve-Verarbeitungsfehler"
 #: ksieveui/scriptsparsing/parsingresultdialog.cpp:40
 #, kde-format
 msgid "Save As…"
-msgstr "Speichern unter …"
+msgstr "Speichern unter …"
 
 #: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:50
 #, kde-format
@@ -2477,7 +2474,7 @@ msgid ""
 "Collecting diagnostic information about Sieve support…\n"
 "\n"
 msgstr ""
-"Diagnoseinformationen über die Sieve-Unterstützung werden eingeholt …\n"
+"Diagnoseinformationen über die Sieve-Unterstützung werden eingeholt …\n"
 "\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:68
@@ -2497,7 +2494,7 @@ msgstr ""
 #: ksieveui/debug/sievedebugdialog.cpp:110
 #, kde-format
 msgid "Collecting data for account '%1'…\n"
-msgstr "Einholen von Daten für Konto „%1“ …\n"
+msgstr "Einholen von Daten für Konto „%1“ …\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:111
 #, kde-format
@@ -2766,18 +2763,18 @@ msgstr "Syntax überprüfen"
 #: ksieveui/editor/sieveeditorwidget.cpp:47
 #, kde-format
 msgid "Import…"
-msgstr "Importieren …"
+msgstr "Importieren …"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:49
 #, kde-format
 msgctxt "@action"
 msgid "Create Rules Graphically…"
-msgstr "Regeln grafisch erstellen …"
+msgstr "Regeln grafisch erstellen …"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:63
 #, kde-format
 msgid "Share…"
-msgstr "Freigeben …"
+msgstr "Teilen …"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:69
 #, kde-format
@@ -2816,7 +2813,7 @@ msgstr "Sieve-Server unterstützt:"
 #, kde-format
 msgctxt "@action"
 msgid "Quick Ask"
-msgstr ""
+msgstr "Schnellfrage"
 
 #: ksieveui/editor/sievetextedit.cpp:330
 #, kde-format
@@ -2843,7 +2840,7 @@ msgid ""
 "\">(Details…)</a>"
 msgstr ""
 "Es wurden einige Fehler bei der Verarbeitung gefunden. <a href="
-"\"sieveerrordetails\">(Details …)</a>"
+"\"sieveerrordetails\">(Details …)</a>"
 
 #: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:27
 #, kde-format
@@ -2960,13 +2957,13 @@ msgstr "„Sieve“-Skripte verwalten"
 #, kde-format
 msgctxt "create a new sieve script"
 msgid "New…"
-msgstr "Neu …"
+msgstr "Neu …"
 
 #: ksieveui/managesievescriptsdialog.cpp:93
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit…"
-msgstr "Bearbeiten …"
+msgstr "Bearbeiten …"
 
 #: ksieveui/managesievescriptsdialog.cpp:97
 #, kde-format
@@ -2991,7 +2988,7 @@ msgstr "Sieve-Fehler"
 #: ksieveui/managesievescriptsdialog.cpp:219
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
-msgstr "Das Skript wird zur Prüfung auf den Server hochgeladen. Bitte warten …"
+msgstr "Das Skript wird zur Prüfung auf den Server hochgeladen. Bitte warten …"
 
 #: ksieveui/managesievescriptsdialog.cpp:265
 #, kde-format
@@ -3074,7 +3071,7 @@ msgstr ""
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Display check script result…"
-msgstr "Ergebnis der Skript-Prüfung anzeigen …"
+msgstr "Ergebnis der Skript-Prüfung anzeigen …"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:146
 #, kde-format
@@ -3141,7 +3138,7 @@ msgstr "Mit SpamAssassin filtern"
 #: ksieveui/templates/sievedefaulttemplate.cpp:41
 #, kde-format
 msgid "Flag messages"
-msgstr "Nachrichten markieren"
+msgstr "Nachrichten labeln"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:49
 #, kde-format
@@ -3156,7 +3153,7 @@ msgstr "Nachricht weiterleiten und Kopie hinzufügen"
 #: ksieveui/templates/sievedefaulttemplate.cpp:66
 #, kde-format
 msgid "Destroy mail posted by…"
-msgstr "Mail löschen, wenn gesendet von …"
+msgstr "Mail löschen, wenn gesendet von …"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:79
 #, kde-format
@@ -3353,7 +3350,7 @@ msgstr "Keine Sieve-Adresse eingerichtet"
 #: ksieveui/widgets/managesievetreeview.cpp:30
 #, kde-format
 msgid "No IMAP server configured…"
-msgstr "Kein IMAP-Server eingerichtet …"
+msgstr "Kein IMAP-Server eingerichtet …"
 
 #: ksieveui/widgets/managesievetreeview.cpp:20
 #, kde-format
@@ -3363,17 +3360,17 @@ msgstr "Verfügbare Skripte"
 #: ksieveui/widgets/managesievetreeview.cpp:39
 #, kde-format
 msgid "Network down."
-msgstr "Das Netzwerk ist abgeschaltet."
+msgstr "Das Netzwerk ist nicht verfügbar."
 
 #: ksieveui/widgets/managesievewidget.cpp:152
 #, kde-format
 msgid "Edit Script…"
-msgstr "Skript bearbeiten …"
+msgstr "Skript bearbeiten …"
 
 #: ksieveui/widgets/managesievewidget.cpp:153
 #, kde-format
 msgid "Rename Script…"
-msgstr "Skript umbenennen …"
+msgstr "Skript umbenennen …"
 
 #: ksieveui/widgets/managesievewidget.cpp:155
 #, kde-format
@@ -3388,7 +3385,7 @@ msgstr "Skript deaktivieren"
 #: ksieveui/widgets/managesievewidget.cpp:164
 #, kde-format
 msgid "New Script…"
-msgstr "Neues Skript …"
+msgstr "Neues Skript …"
 
 #: ksieveui/widgets/managesievewidget.cpp:236
 #, kde-format
