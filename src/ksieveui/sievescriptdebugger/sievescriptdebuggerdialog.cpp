@@ -12,6 +12,7 @@
 #include <KGuiItem>
 #include <KLocalizedString>
 #include <KSharedConfig>
+#include <kconfig_version.h>
 
 #include <QDialogButtonBox>
 #include <QPushButton>
@@ -114,7 +115,11 @@ void SieveScriptDebuggerDialog::writeConfig()
 {
     KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(mySieveScriptDebuggerDialog));
     group.writeEntry("Splitter", mSieveScriptDebuggerWidget->splitterSizes());
+#if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
+    group.syncNow();
+#else
     group.sync();
+#endif
 }
 
 #include "moc_sievescriptdebuggerdialog.cpp"
