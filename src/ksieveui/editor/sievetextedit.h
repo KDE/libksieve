@@ -18,6 +18,10 @@ namespace KSieveUi
 {
 class SieveTextEditPrivate;
 /*!
+ * \class KSieveUi::SieveTextEdit
+ * \inmodule KSieveUi
+ * \inheaderfile sievetextedit.h
+ *
  * \brief The SieveTextEdit class
  * \author Laurent Montel <montel@kde.org>
  */

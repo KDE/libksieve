@@ -19,6 +19,10 @@ class LineEditWithCompleterNg;
 namespace KSieveUi
 {
 /*!
+ * \class KSieveUi::FindBarBase
+ * \inmodule KSieveUi
+ * \inheaderfile findbarbase.h
+ *
  * \brief The FindBarBase class*
  * \author Laurent Montel <montel@kde.org>
  */

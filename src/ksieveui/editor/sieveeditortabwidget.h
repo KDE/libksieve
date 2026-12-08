@@ -13,6 +13,10 @@ namespace KSieveUi
 {
 class SieveEditorHelpHtmlWidget;
 /*!
+ * \class KSieveUi::SieveEditorTabWidget
+ * \inmodule KSieveUi
+ * \inheaderfile sieveeditortabwidget.h
+ *
  * \brief The SieveEditorTabWidget class
  * \author Laurent Montel <montel@kde.org>
  */

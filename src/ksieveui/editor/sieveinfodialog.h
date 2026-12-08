@@ -13,6 +13,10 @@ namespace KSieveUi
 {
 class SieveInfoWidget;
 /*!
+ * \class KSieveUi::SieveInfoDialog
+ * \inmodule KSieveUi
+ * \inheaderfile sieveinfodialog.h
+ *
  * \brief The SieveInfoDialog class
  * \author Laurent Montel <montel@kde.org>
  */

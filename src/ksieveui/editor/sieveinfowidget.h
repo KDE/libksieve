@@ -13,6 +13,10 @@ class QTextEdit;
 namespace KSieveUi
 {
 /*!
+ * \class KSieveUi::SieveInfoWidget
+ * \inmodule KSieveUi
+ * \inheaderfile sieveinfowidget.h
+ *
  * \brief The SieveInfoWidget class
  * \author Laurent Montel <montel@kde.org>
  */

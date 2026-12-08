@@ -15,6 +15,10 @@ namespace KSieveUi
 {
 class FindBarWebEngineViewPrivate;
 /*!
+ * \class KSieveUi::FindBarWebEngineView
+ * \inmodule KSieveUi
+ * \inheaderfile findbarwebengineview.h
+ *
  * \brief The FindBarWebEngineView class
  * \author Laurent Montel <montel@kde.org>
  */

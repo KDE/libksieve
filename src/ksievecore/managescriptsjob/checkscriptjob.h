@@ -18,7 +18,7 @@ namespace KSieveCore
 {
 class CheckScriptJobPrivate;
 /*!
- * \class KSieveCore::VacationCreateScriptJob
+ * \class KSieveCore::CheckScriptJob
  * \inmodule KSieveCore
  * \inheaderfile KSieveCore/CheckScriptJob
  *

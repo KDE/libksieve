@@ -25,14 +25,15 @@ class KSIEVECORE_EXPORT SieveImapAccountSettings
 public:
     // Keep sync with KIMAP settings.
     /*!
+     * \value Unencrypted
+     * \value SSLorTLS Use SSL/TLS encryption, KIMAP will automatically negotiate the best supported encryption protocol.
+     * \value STARTTLS Use STARTTLS to upgrade an initially plaintext connection to encrypted connection. KIMAP will automatically negotiate the best supported
+     * encryption protocol.
      */
     enum EncryptionMode {
         Unencrypted = 0,
-        SSLorTLS, /*!< Use SSL/TLS encryption, KIMAP will automatically negotiate
-                       the best supported encryption protocol. */
-        STARTTLS /*!< Use STARTTLS to upgrade an initially plaintext connection to
-                      encrypted connection. KIMAP will automatically negotiate
-                      the best supported encryption protocol. */
+        SSLorTLS,
+        STARTTLS
     };
 
     /*!

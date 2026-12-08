@@ -20,6 +20,10 @@ class SieveEditorWebEngineView;
 class SieveEditorLoadProgressIndicator;
 class FindBarWebEngineView;
 /*!
+ * \class KSieveUi::SieveEditorHelpHtmlWidget
+ * \inmodule KSieveUi
+ * \inheaderfile sieveeditorhelphtmlwidget.h
+ *
  * \brief The SieveEditorHelpHtmlWidget class
  * \author Laurent Montel <montel@kde.org>
  */

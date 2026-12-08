@@ -43,6 +43,10 @@ class SieveEditorParsingMissingFeatureWarning;
 class SieveEditorTabWidget;
 class SieveTemplateWidget;
 /*!
+ * \class KSieveUi::SieveEditorTextModeWidget
+ * \inmodule KSieveUi
+ * \inheaderfile sieveeditortextmodewidget.h
+ *
  * \brief The SieveEditorTextModeWidget class
  * \author Laurent Montel <montel@kde.org>
  */
