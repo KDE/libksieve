@@ -35,6 +35,23 @@ using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 Q_DECLARE_METATYPE(QTreeWidgetItem *)
 
+namespace
+{
+[[nodiscard]] bool isFileNameItem(QTreeWidgetItem *item)
+{
+    if (!item || !item->parent()) {
+        return false;
+    }
+    return item->flags() & Qt::ItemIsEnabled;
+}
+
+[[nodiscard]] bool itemIsActived(QTreeWidgetItem *item)
+{
+    Q_ASSERT(item && item->parent());
+    return item->checkState(0) == Qt::Checked;
+}
+}
+
 class KSieveUi::ManageSieveWidgetPrivate
 {
 public:
@@ -400,20 +417,6 @@ void ManageSieveWidget::slotGenerateGlobalScriptError(const QString &errorStr)
 {
     qCWarning(LIBKSIEVEUI_LOG) << "MManageSieveWidget::slotGenerateGlobalScriptError: error: " << errorStr;
     slotRefresh();
-}
-
-bool ManageSieveWidget::itemIsActived(QTreeWidgetItem *item) const
-{
-    Q_ASSERT(item && item->parent());
-    return item->checkState(0) == Qt::Checked;
-}
-
-bool ManageSieveWidget::isFileNameItem(QTreeWidgetItem *item) const
-{
-    if (!item || !item->parent()) {
-        return false;
-    }
-    return item->flags() & Qt::ItemIsEnabled;
 }
 
 void ManageSieveWidget::clear()

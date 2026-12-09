@@ -215,8 +215,6 @@ private:
     KSIEVEUI_NO_EXPORT bool serverHasError(QTreeWidgetItem *item) const;
     KSIEVEUI_NO_EXPORT void killAllJobs();
     KSIEVEUI_NO_EXPORT void clear();
-    [[nodiscard]] KSIEVEUI_NO_EXPORT bool isFileNameItem(QTreeWidgetItem *item) const;
-    [[nodiscard]] KSIEVEUI_NO_EXPORT bool itemIsActived(QTreeWidgetItem *item) const;
     KSIEVEUI_NO_EXPORT void changeActiveScript(QTreeWidgetItem *item, bool activate, bool deleteScript = false);
     [[nodiscard]] KSIEVEUI_NO_EXPORT bool updateGlobalScript(QTreeWidgetItem *item, const QUrl &u);
     KSIEVEUI_NO_EXPORT void slotGenerateGlobalScriptError(const QString &errorStr);
