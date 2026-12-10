@@ -18,7 +18,6 @@
 #include <cerrno>
 #include <cstring>
 
-using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 SieveEditorAbstractWidget::SieveEditorAbstractWidget(QWidget *parent)
     : QWidget(parent)
