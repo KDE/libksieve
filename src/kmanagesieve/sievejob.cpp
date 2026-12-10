@@ -98,7 +98,7 @@ void SieveJob::Private::run(Session *session)
     case Check: {
         QByteArray encodedData;
         append_lf2crlf(encodedData, mScript.toUtf8());
-        session->sendData("RENAMESCRIPT {" + QByteArray::number(encodedData.size()) + "+}");
+        session->sendData("CHECKSCRIPT {" + QByteArray::number(encodedData.size()) + "+}");
         session->sendData(encodedData);
         break;
     }
