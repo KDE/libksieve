@@ -32,7 +32,7 @@ static inline QString dotstuff(QString s) // krazy:exclude=passbyvalue
 
 static inline QString stringReplace(QString s)
 {
-    static QRegularExpression reg(u"[\n\t]+"_s);
+    static const QRegularExpression reg(u"[\n\t]+"_s);
     s.replace(reg, u" "_s);
     return s.replace(u'\"', u"\\\""_s);
 }
