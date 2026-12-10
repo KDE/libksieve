@@ -186,7 +186,7 @@ VacationEditWidget::VacationEditWidget(QWidget *parent)
 
     // Action for incoming mails
     mMailAction = new QComboBox(this);
-    for (int i = 0; i < 4; ++i) {
+    for (int i = 0; i <= KSieveCore::VacationUtils::CopyTo; ++i) {
         mMailAction->addItem(KSieveCore::VacationUtils::mailAction(static_cast<KSieveCore::VacationUtils::MailAction>(i)));
     }
     mMailAction->setObjectName(QLatin1StringView("mMailAction"));
