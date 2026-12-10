@@ -19,10 +19,10 @@ public:
     [[nodiscard]] QString code(QWidget *) const override;
     [[nodiscard]] QStringList needRequires(QWidget *parent) const override;
 
-    virtual QString flagsCode() const = 0;
+    [[nodiscard]] virtual QString flagsCode() const = 0;
 
     [[nodiscard]] bool needCheckIfServerHasCapability() const override;
 
-    QString serverNeedsCapability() const override;
+    [[nodiscard]] QString serverNeedsCapability() const override;
 };
 }

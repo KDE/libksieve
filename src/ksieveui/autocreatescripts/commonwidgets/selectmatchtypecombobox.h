@@ -20,7 +20,7 @@ public:
     [[nodiscard]] QString code(bool &negative) const;
     void setCode(const QString &code, const QString &name, QString &error);
 
-    QStringList needRequires() const;
+    [[nodiscard]] QStringList needRequires() const;
 Q_SIGNALS:
     void valueChanged();
     void switchToRegexp(bool useReg);

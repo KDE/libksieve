@@ -22,6 +22,6 @@ public:
 
     [[nodiscard]] bool needCheckIfServerHasCapability() const override;
 
-    QString serverNeedsCapability() const override;
+    [[nodiscard]] QString serverNeedsCapability() const override;
 };
 }

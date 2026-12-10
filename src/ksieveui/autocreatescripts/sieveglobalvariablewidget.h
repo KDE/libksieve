@@ -26,7 +26,7 @@ public:
     struct VariableElement {
         QString variableName;
         QString variableValue;
-        bool isValid() const
+        [[nodiscard]] bool isValid() const
         {
             return !variableName.isEmpty();
         }
