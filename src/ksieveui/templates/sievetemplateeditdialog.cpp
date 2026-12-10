@@ -86,9 +86,7 @@ SieveTemplateEditDialog::SieveTemplateEditDialog(QWidget *parent, bool defaultTe
 
     mainLayout->addWidget(w);
     if (!defaultTemplate) {
-        if (mOkButton) {
-            mOkButton->setEnabled(false);
-        }
+        mOkButton->setEnabled(false);
         connect(mTemplateNameEdit, &QLineEdit::textChanged, this, &SieveTemplateEditDialog::slotTemplateChanged);
         connect(mTextEditWidget->textEdit(), &SieveTextEdit::textChanged, this, &SieveTemplateEditDialog::slotTemplateChanged);
         mTemplateNameEdit->setFocus();
