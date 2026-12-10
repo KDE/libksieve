@@ -32,11 +32,12 @@ QString AutoCreateScriptUtil::createMultiLine(const QString &str)
 
 QString AutoCreateScriptUtil::createList(const QString &str, QChar separator, bool addEndSemiColon)
 {
+    if (str.trimmed().isEmpty()) {
+        return {};
+    }
     const QStringList list = str.trimmed().split(separator);
     const int count = list.count();
     switch (count) {
-    case 0:
-        return {};
     case 1:
         return QLatin1StringView("\"") + list.first() + QLatin1StringView("\"");
     default: {
