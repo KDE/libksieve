@@ -125,7 +125,6 @@ void ManageSieveScriptsDialog::setTextAutoGenerateManager(TextAutoGenerateText::
 
 ManageSieveScriptsDialog::~ManageSieveScriptsDialog()
 {
-    disconnect(d->mTreeView, &CustomManageSieveWidget::updateButtons, this, &ManageSieveScriptsDialog::slotUpdateButtons);
     KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myManageSieveScriptsDialog));
     group.writeEntry("Size", size());
     // prevent QTreeWidget signals triggered by it's destructor from calling our slots
