@@ -40,9 +40,9 @@ public:
     };
 
     enum Existence {
-        DontKnow,
-        Yes,
-        No,
+        DontKnow = 0,
+        Yes = 1,
+        No = 2,
     };
 
     static Session *sessionForUrl(const QUrl &url);
