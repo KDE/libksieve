@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:08+0000\n"
+"POT-Creation-Date: 2026-12-10 01:04+0000\n"
 "PO-Revision-Date: 2026-05-13 15:12+0200\n"
 "Last-Translator: giovanni <g.sora@tiscali.it>\n"
 "Language-Team: Interlingua <kde-i18n-doc@kde.org>\n"
@@ -2147,9 +2147,9 @@ msgid "Delete Script"
 msgstr "Dele script"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
-#: ksieveui/widgets/managesievewidget.cpp:244
-#: ksieveui/widgets/managesievewidget.cpp:251
-#: ksieveui/widgets/managesievewidget.cpp:262
+#: ksieveui/widgets/managesievewidget.cpp:261
+#: ksieveui/widgets/managesievewidget.cpp:268
+#: ksieveui/widgets/managesievewidget.cpp:279
 #, kde-format
 msgctxt "@title:window"
 msgid "New Script"
@@ -2775,7 +2775,7 @@ msgstr "Deactivate"
 
 #: ksieveui/managesievescriptsdialog.cpp:183
 #: ksieveui/managesievescriptsdialog.cpp:275
-#: ksieveui/widgets/managesievewidget.cpp:532
+#: ksieveui/widgets/managesievewidget.cpp:535
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
@@ -3148,84 +3148,84 @@ msgstr "Scripts disponibile"
 msgid "Network down."
 msgstr "Rete basse (non functionante)."
 
-#: ksieveui/widgets/managesievewidget.cpp:152
+#: ksieveui/widgets/managesievewidget.cpp:169
 #, kde-format
 msgid "Edit Script…"
 msgstr "Modifica script..."
 
-#: ksieveui/widgets/managesievewidget.cpp:153
+#: ksieveui/widgets/managesievewidget.cpp:170
 #, kde-format
 msgid "Rename Script…"
 msgstr "Renomina script…"
 
-#: ksieveui/widgets/managesievewidget.cpp:155
+#: ksieveui/widgets/managesievewidget.cpp:172
 #, kde-format
 msgid "Delete Script"
 msgstr "Dele script"
 
-#: ksieveui/widgets/managesievewidget.cpp:158
+#: ksieveui/widgets/managesievewidget.cpp:175
 #, kde-format
 msgid "Deactivate Script"
 msgstr "Deactiva Script"
 
-#: ksieveui/widgets/managesievewidget.cpp:164
+#: ksieveui/widgets/managesievewidget.cpp:181
 #, kde-format
 msgid "New Script…"
 msgstr "Nove Script…"
 
-#: ksieveui/widgets/managesievewidget.cpp:236
+#: ksieveui/widgets/managesievewidget.cpp:253
 #, kde-format
 msgid "New Sieve Script"
 msgstr "Nove script de Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:237
+#: ksieveui/widgets/managesievewidget.cpp:254
 #, kde-format
 msgid "Please enter a name for the new Sieve script:"
 msgstr "Pro favor inserta un nomine pro le nove script de Sieve:"
 
-#: ksieveui/widgets/managesievewidget.cpp:239
+#: ksieveui/widgets/managesievewidget.cpp:256
 #, kde-format
 msgid "unnamed"
 msgstr "sin nomine"
 
-#: ksieveui/widgets/managesievewidget.cpp:244
+#: ksieveui/widgets/managesievewidget.cpp:261
 #, kde-format
 msgid "Empty name is not a valid name"
 msgstr "Nomine vacue non es un nomine valide"
 
-#: ksieveui/widgets/managesievewidget.cpp:251
+#: ksieveui/widgets/managesievewidget.cpp:268
 #, kde-format
 msgid "You cannot use protected name."
 msgstr "Tu non pote usar nomine protegite."
 
-#: ksieveui/widgets/managesievewidget.cpp:262
+#: ksieveui/widgets/managesievewidget.cpp:279
 #, kde-format
 msgid "Script name already used \"%1\"."
 msgstr "Nomine de script ja usate \"%1\"."
 
-#: ksieveui/widgets/managesievewidget.cpp:447
-#: ksieveui/widgets/managesievewidget.cpp:475
+#: ksieveui/widgets/managesievewidget.cpp:450
+#: ksieveui/widgets/managesievewidget.cpp:478
 #, kde-format
 msgid "Rename Script"
 msgstr "Renomina script"
 
-#: ksieveui/widgets/managesievewidget.cpp:447
+#: ksieveui/widgets/managesievewidget.cpp:450
 #, kde-format
 msgid "Script Name:"
 msgstr "Nomine de Script:"
 
-#: ksieveui/widgets/managesievewidget.cpp:510
+#: ksieveui/widgets/managesievewidget.cpp:513
 #, kde-format
 msgid "Really delete script \"%1\" from the server?"
 msgstr "Vermente dele script \"%1\" ex le servitor?"
 
-#: ksieveui/widgets/managesievewidget.cpp:511
+#: ksieveui/widgets/managesievewidget.cpp:514
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Sieve Script Confirmation"
 msgstr "Confirmation de deler script de Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:529
+#: ksieveui/widgets/managesievewidget.cpp:532
 #, kde-format
 msgid ""
 "Deleting the script failed.\n"
@@ -3236,7 +3236,7 @@ msgstr ""
 "Le servitor respondeva:\n"
 "%1"
 
-#: ksieveui/widgets/managesievewidget.cpp:581
+#: ksieveui/widgets/managesievewidget.cpp:584
 #, kde-format
 msgid "Failed to fetch the list of scripts"
 msgstr "Il falleva a reportar le lista de scripts"

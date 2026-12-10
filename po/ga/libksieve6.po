@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim/libksieve.po\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-06 01:08+0000\n"
+"POT-Creation-Date: 2026-12-10 01:04+0000\n"
 "PO-Revision-Date: 2004-12-03 14:52-0500\n"
 "Last-Translator: Kevin Scannell <kscanne@gmail.com>\n"
 "Language-Team: Irish <gaeilge-gnulinux@lists.sourceforge.net>\n"
@@ -2203,9 +2203,9 @@ msgid "Delete Script"
 msgstr "Scrios Script"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
-#: ksieveui/widgets/managesievewidget.cpp:244
-#: ksieveui/widgets/managesievewidget.cpp:251
-#: ksieveui/widgets/managesievewidget.cpp:262
+#: ksieveui/widgets/managesievewidget.cpp:261
+#: ksieveui/widgets/managesievewidget.cpp:268
+#: ksieveui/widgets/managesievewidget.cpp:279
 #, fuzzy, kde-format
 #| msgid "New Script"
 msgctxt "@title:window"
@@ -2872,7 +2872,7 @@ msgstr "Díghníomhachtaigh"
 
 #: ksieveui/managesievescriptsdialog.cpp:183
 #: ksieveui/managesievescriptsdialog.cpp:275
-#: ksieveui/widgets/managesievewidget.cpp:532
+#: ksieveui/widgets/managesievewidget.cpp:535
 #, fuzzy, kde-format
 #| msgid "New Sieve Script"
 msgctxt "@title:window"
@@ -3258,90 +3258,90 @@ msgstr "Scripteanna atá ar fáil"
 msgid "Network down."
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:152
+#: ksieveui/widgets/managesievewidget.cpp:169
 #, fuzzy, kde-format
 #| msgid "Edit Script..."
 msgid "Edit Script…"
 msgstr "Cuir Script in Eagar..."
 
-#: ksieveui/widgets/managesievewidget.cpp:153
+#: ksieveui/widgets/managesievewidget.cpp:170
 #, fuzzy, kde-format
 #| msgid "New Sieve Script"
 msgid "Rename Script…"
 msgstr "Script Nua Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:155
+#: ksieveui/widgets/managesievewidget.cpp:172
 #, kde-format
 msgid "Delete Script"
 msgstr "Scrios Script"
 
-#: ksieveui/widgets/managesievewidget.cpp:158
+#: ksieveui/widgets/managesievewidget.cpp:175
 #, kde-format
 msgid "Deactivate Script"
 msgstr "Díghníomhachtaigh Script"
 
-#: ksieveui/widgets/managesievewidget.cpp:164
+#: ksieveui/widgets/managesievewidget.cpp:181
 #, fuzzy, kde-format
 #| msgid "New Script"
 msgid "New Script…"
 msgstr "Script Nua"
 
-#: ksieveui/widgets/managesievewidget.cpp:236
+#: ksieveui/widgets/managesievewidget.cpp:253
 #, kde-format
 msgid "New Sieve Script"
 msgstr "Script Nua Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:237
+#: ksieveui/widgets/managesievewidget.cpp:254
 #, kde-format
 msgid "Please enter a name for the new Sieve script:"
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:239
+#: ksieveui/widgets/managesievewidget.cpp:256
 #, kde-format
 msgid "unnamed"
 msgstr "gan ainm"
 
-#: ksieveui/widgets/managesievewidget.cpp:244
+#: ksieveui/widgets/managesievewidget.cpp:261
 #, kde-format
 msgid "Empty name is not a valid name"
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:251
+#: ksieveui/widgets/managesievewidget.cpp:268
 #, kde-format
 msgid "You cannot use protected name."
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:262
+#: ksieveui/widgets/managesievewidget.cpp:279
 #, kde-format
 msgid "Script name already used \"%1\"."
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:447
-#: ksieveui/widgets/managesievewidget.cpp:475
+#: ksieveui/widgets/managesievewidget.cpp:450
+#: ksieveui/widgets/managesievewidget.cpp:478
 #, fuzzy, kde-format
 #| msgid "New Sieve Script"
 msgid "Rename Script"
 msgstr "Script Nua Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:447
+#: ksieveui/widgets/managesievewidget.cpp:450
 #, fuzzy, kde-format
 #| msgid "Script name:"
 msgid "Script Name:"
 msgstr "Ainm na scripte:"
 
-#: ksieveui/widgets/managesievewidget.cpp:510
+#: ksieveui/widgets/managesievewidget.cpp:513
 #, kde-format
 msgid "Really delete script \"%1\" from the server?"
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:511
+#: ksieveui/widgets/managesievewidget.cpp:514
 #, fuzzy, kde-format
 #| msgid "New Sieve Script"
 msgctxt "@title:window"
 msgid "Delete Sieve Script Confirmation"
 msgstr "Script Nua Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:529
+#: ksieveui/widgets/managesievewidget.cpp:532
 #, fuzzy, kde-format
 #| msgid ""
 #| "Authentication failed.\n"
@@ -3358,7 +3358,7 @@ msgstr ""
 "Freagra ón fhreastalaí:\n"
 "%1"
 
-#: ksieveui/widgets/managesievewidget.cpp:581
+#: ksieveui/widgets/managesievewidget.cpp:584
 #, kde-format
 msgid "Failed to fetch the list of scripts"
 msgstr ""
