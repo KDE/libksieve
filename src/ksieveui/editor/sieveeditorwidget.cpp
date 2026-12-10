@@ -117,7 +117,6 @@ SieveEditorWidget::SieveEditorWidget(bool useMenuBar, QWidget *parent)
     nameLayout->addWidget(mScriptName);
     lay->addLayout(nameLayout);
 
-    lay->setContentsMargins({});
     mStackedWidget = new QStackedWidget;
 
     mTextModeWidget = new SieveEditorTextModeWidget(this);
