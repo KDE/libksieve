@@ -35,6 +35,6 @@ public:
      * Returns a list of Sieve IMAP instances.
      * \return A list of SieveImapInstance objects.
      */
-    virtual QList<KSieveCore::SieveImapInstance> sieveImapInstances();
+    [[nodiscard]] virtual QList<KSieveCore::SieveImapInstance> sieveImapInstances();
 };
 }
