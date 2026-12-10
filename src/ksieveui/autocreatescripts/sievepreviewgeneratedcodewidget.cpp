@@ -27,7 +27,7 @@ SievePreviewGeneratedCodeWidget::~SievePreviewGeneratedCodeWidget() = default;
 
 void SievePreviewGeneratedCodeWidget::setCode(const QString &str)
 {
-    mTextEdit->setText(str);
+    mTextEdit->setPlainText(str);
 }
 
 #include "moc_sievepreviewgeneratedcodewidget.cpp"
