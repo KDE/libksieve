@@ -38,11 +38,13 @@ void SieveScriptDebuggerTextEdit::addExtraMenuEntry(QMenu *menu, QPoint pos)
 void SieveScriptDebuggerTextEdit::slotAddDebug()
 {
     QTextCursor cursor(textCursor());
+    cursor.beginEditBlock();
     cursor.insertText(u"debug_log \"DEBUG\";\n"_s);
     if (!document()->toPlainText().contains(QLatin1StringView("vnd.dovecot.debug"))) {
         cursor.movePosition(QTextCursor::Start);
         cursor.insertText(u"require \"vnd.dovecot.debug\";\n"_s);
     }
+    cursor.endEditBlock();
 }
 
 #include "moc_sievescriptdebuggertextedit.cpp"
