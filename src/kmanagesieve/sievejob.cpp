@@ -292,7 +292,7 @@ SieveJob *SieveJob::put(const QUrl &destination, const QString &script, bool mak
     auto job = new SieveJob;
     job->d->mUrl = destination;
     job->d->mScript = script;
-    job->d->mCommands = commands;
+    job->d->mCommands = std::move(commands);
 
     Private::sessionForUrl(destination)->scheduleJob(job);
     return job;
