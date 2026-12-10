@@ -61,7 +61,7 @@ void SieveEditorWebEngineView::downloadRequested(QWebEngineDownloadRequest *down
 
 void SieveEditorWebEngineView::contextMenuEvent(QContextMenuEvent *ev)
 {
-    QMenu menu;
+    QMenu menu(this);
     QAction *act = pageAction(QWebEnginePage::Back);
     if (act->isEnabled()) {
         menu.addAction(act);
