@@ -78,7 +78,7 @@ public:
      * Returns the tree view widget.
      * \return The ManageSieveTreeView instance.
      */
-    ManageSieveTreeView *treeView() const;
+    [[nodiscard]] ManageSieveTreeView *treeView() const;
     /*!
      * Enables or disables script management actions.
      * \param newScriptAction true to enable new script action.

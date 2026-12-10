@@ -44,7 +44,7 @@ public:
      * Returns the folder path text.
      * \return The current folder path.
      */
-    virtual QString text() const = 0;
+    [[nodiscard]] virtual QString text() const = 0;
     /*!
      * Sets the IMAP account settings.
      * \param account The account settings.

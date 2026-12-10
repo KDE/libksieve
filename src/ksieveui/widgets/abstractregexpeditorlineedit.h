@@ -46,7 +46,7 @@ public:
      * Returns the code/pattern from the editor.
      * \return The current code or pattern.
      */
-    virtual QString code() const = 0;
+    [[nodiscard]] virtual QString code() const = 0;
 
     /*!
      * Sets whether the clear button is enabled.
