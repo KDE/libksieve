@@ -47,7 +47,7 @@ public:
      * Returns the current Sieve IMAP instance interface.
      * \return The SieveImapInstanceInterface instance.
      */
-    SieveImapInstanceInterface *sieveImapInstanceInterface() const;
+    [[nodiscard]] SieveImapInstanceInterface *sieveImapInstanceInterface() const;
     /*!
      * Returns a list of all Sieve IMAP instances.
      * \return A list of SieveImapInstance objects.
@@ -55,6 +55,6 @@ public:
     [[nodiscard]] QList<KSieveCore::SieveImapInstance> sieveImapInstanceList() const;
 
 private:
-    SieveImapInstanceInterface *mInterface = nullptr;
+    std::unique_ptr<SieveImapInstanceInterface> mInterface;
 };
 }

@@ -17,10 +17,7 @@ SieveImapInstanceInterfaceManager::SieveImapInstanceInterfaceManager(QObject *pa
 {
 }
 
-SieveImapInstanceInterfaceManager::~SieveImapInstanceInterfaceManager()
-{
-    delete mInterface;
-}
+SieveImapInstanceInterfaceManager::~SieveImapInstanceInterfaceManager() = default;
 
 SieveImapInstanceInterfaceManager *SieveImapInstanceInterfaceManager::self()
 {
@@ -30,12 +27,12 @@ SieveImapInstanceInterfaceManager *SieveImapInstanceInterfaceManager::self()
 
 void SieveImapInstanceInterfaceManager::setSieveImapInstanceInterface(SieveImapInstanceInterface *interface)
 {
-    mInterface = interface;
+    mInterface.reset(interface);
 }
 
 SieveImapInstanceInterface *SieveImapInstanceInterfaceManager::sieveImapInstanceInterface() const
 {
-    return mInterface;
+    return mInterface.get();
 }
 
 QList<KSieveCore::SieveImapInstance> SieveImapInstanceInterfaceManager::sieveImapInstanceList() const
