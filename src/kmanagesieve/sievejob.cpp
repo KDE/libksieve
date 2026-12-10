@@ -263,7 +263,7 @@ QStringList SieveJob::sieveCapabilities() const
 
 bool SieveJob::fileExists() const
 {
-    return d->mFileExists;
+    return d->mFileExists == Private::Yes;
 }
 
 QString SieveJob::errorString() const
