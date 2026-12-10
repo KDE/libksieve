@@ -8,7 +8,6 @@
 
 #include <QHBoxLayout>
 #include <QTextEdit>
-using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 SievePreviewGeneratedCodeWidget::SievePreviewGeneratedCodeWidget(QWidget *parent)
     : QWidget(parent)

@@ -12,7 +12,6 @@
 #include <TextAddonsWidgets/SlideContainer>
 #include <TextCustomEditor/PlainTextEditFindBar>
 using namespace KSieveUi;
-using namespace Qt::Literals::StringLiterals;
 
 class KSieveUi::SieveTextEditWidgetPrivate
 {

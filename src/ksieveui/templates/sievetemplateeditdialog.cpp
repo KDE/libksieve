@@ -25,7 +25,6 @@
 #include <TextEditTextToSpeech/TextToSpeechContainerWidget>
 #endif
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
-using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 namespace
 {

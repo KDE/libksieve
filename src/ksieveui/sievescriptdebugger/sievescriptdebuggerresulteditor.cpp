@@ -12,7 +12,6 @@
 #include <QAction>
 #include <QMenu>
 
-using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 
 SieveScriptDebuggerResultEditor::SieveScriptDebuggerResultEditor(QWidget *parent)

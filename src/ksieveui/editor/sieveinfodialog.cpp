@@ -18,7 +18,6 @@ namespace
 const char myConfigGroupName[] = "SieveInfoDialog";
 }
 
-using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 SieveInfoDialog::SieveInfoDialog(QWidget *parent)
     : QDialog(parent)

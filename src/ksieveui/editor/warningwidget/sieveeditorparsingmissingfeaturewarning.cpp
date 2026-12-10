@@ -11,7 +11,6 @@
 #include <QAction>
 
 using namespace KSieveUi;
-using namespace Qt::Literals::StringLiterals;
 
 SieveEditorParsingMissingFeatureWarning::SieveEditorParsingMissingFeatureWarning(TextEditorType type, QWidget *parent)
     : KMessageWidget(parent)

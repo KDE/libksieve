@@ -20,7 +20,6 @@
 #include <QStackedWidget>
 #include <QVBoxLayout>
 
-using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 VacationPageWidget::VacationPageWidget(QWidget *parent)
     : QWidget(parent)

@@ -7,7 +7,6 @@
 
 #include <KLocalizedString>
 using namespace KSieveUi;
-using namespace Qt::Literals::StringLiterals;
 
 SieveEditorWarning::SieveEditorWarning(QWidget *parent)
     : KMessageWidget(parent)

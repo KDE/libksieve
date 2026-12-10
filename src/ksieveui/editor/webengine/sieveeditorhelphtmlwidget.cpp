@@ -16,7 +16,6 @@
 
 #include "findbar/findbarwebengineview.h"
 
-using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 namespace
 {
