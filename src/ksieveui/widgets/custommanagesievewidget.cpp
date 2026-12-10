@@ -39,7 +39,6 @@ bool CustomManageSieveWidget::refreshList()
         return false;
     }
     mRefreshInProgress = true;
-    bool noImapFound = true;
     mLastSieveTreeWidgetItem = nullptr;
     mServerSieveInfos.clear();
     for (const KSieveCore::SieveImapInstance &type : std::as_const(mSieveImapInstances)) {
@@ -48,7 +47,7 @@ bool CustomManageSieveWidget::refreshList()
         }
         mServerSieveInfos.insert(type.name(), type.identifier());
     }
-    noImapFound = mServerSieveInfos.isEmpty();
+    const bool noImapFound = mServerSieveInfos.isEmpty();
     searchSieveScript();
     return noImapFound;
 }
