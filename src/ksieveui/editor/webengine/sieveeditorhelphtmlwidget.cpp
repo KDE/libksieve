@@ -19,7 +19,7 @@
 using namespace KSieveUi;
 namespace
 {
-qreal zoomBy()
+constexpr qreal zoomBy()
 {
     return 20;
 }
