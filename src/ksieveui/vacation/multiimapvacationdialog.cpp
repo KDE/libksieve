@@ -27,7 +27,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 namespace
 {
-char myMultiImapVacationDialogGroupName[] = "MultiImapVacationDialog";
+const char myMultiImapVacationDialogGroupName[] = "MultiImapVacationDialog";
 }
 class KSieveUi::MultiImapVacationDialogPrivate
 {
