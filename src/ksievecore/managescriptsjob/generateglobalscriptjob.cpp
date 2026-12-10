@@ -34,7 +34,6 @@ void GenerateGlobalScriptJob::kill()
         mUserJob->kill();
         mUserJob = nullptr;
     }
-    mUserJob = nullptr;
 }
 
 void GenerateGlobalScriptJob::addUserActiveScripts(const QStringList &lstScript)
