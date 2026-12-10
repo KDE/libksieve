@@ -158,7 +158,7 @@ VacationEditWidget::VacationEditWidget(QWidget *parent)
     ++row;
     int defDayInterval = 7; // default day interval
     mIntervalSpin = new QSpinBox(this);
-    mIntervalSpin->setMaximum(356);
+    mIntervalSpin->setMaximum(365);
     mIntervalSpin->setMinimum(1);
     mIntervalSpin->setSingleStep(1);
     mIntervalSpin->setValue(defDayInterval);
