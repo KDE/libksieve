@@ -64,7 +64,7 @@ bool Util::hasKep14Support(const QStringList &sieveCapabilities, const QStringLi
 
     bool masterIsActive = !activeScript.isEmpty();
     if (masterIsActive) {
-        const QString scriptName = activeScript.split(u'.').first().toLower();
+        const QString scriptName = activeScript.section(u'.', 0, 0).toLower();
         masterIsActive = (scriptName == QLatin1StringView("master") || scriptName == QLatin1StringView("user"));
     }
     if (!masterIsActive) {
