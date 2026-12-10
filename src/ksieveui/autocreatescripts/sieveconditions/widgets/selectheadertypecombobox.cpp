@@ -62,7 +62,6 @@ SelectHeadersDialog::SelectHeadersDialog(QWidget *parent)
     mNewHeader->setClearButtonEnabled(true);
     // mNewHeader->setTrapReturnKey(true);
     connect(mNewHeader, &QLineEdit::returnPressed, this, &SelectHeadersDialog::slotAddNewHeader);
-    mNewHeader->setClearButtonEnabled(true);
 
     mAddNewHeader->setObjectName(QLatin1StringView("addnewheader"));
     mAddNewHeader->setEnabled(false);
