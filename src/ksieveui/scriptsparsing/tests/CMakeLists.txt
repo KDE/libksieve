@@ -12,5 +12,4 @@ target_link_libraries(
     KPim6KSieveUi
     KPim6::KSieve
     KF6::I18n
-    KF6::SyntaxHighlighting
 )

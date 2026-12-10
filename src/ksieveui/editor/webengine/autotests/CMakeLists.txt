@@ -16,8 +16,6 @@ target_link_libraries(
     sieveeditorhelphtmlwidgettest
     Qt::Test
     KF6::TextAddonsWidgets
-    KF6::Completion
-    KPim6::PimCommon
     KF6::IconThemes
     KF6::IconWidgets
     Qt::Gui

@@ -16,7 +16,6 @@ macro(add_sievescriptdebugger_test _source)
         ${_name}
         KPim6KSieveUi
         Qt::Test
-        KF6::Completion
         KF6::KIOWidgets
     )
     if(TARGET KF6::TextEditTextToSpeech)

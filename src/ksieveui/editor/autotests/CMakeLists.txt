@@ -14,8 +14,6 @@ target_link_libraries(
     KPim6KSieveUi
     KPim6::KSieve
     Qt::Test
-    KF6::Completion
-    KPim6::PimCommon
     KF6::I18n
     KF6::ConfigGui
 )
@@ -42,8 +40,6 @@ target_link_libraries(
     Qt::Test
     Qt::Gui
     KPim6KSieveUi
-    KPim6::PimCommon
-    Qt::PrintSupport
 )
 
 set(libksieveui_sievetexteditwidgettest_source
@@ -58,8 +54,6 @@ target_link_libraries(
     Qt::Test
     Qt::Gui
     KPim6KSieveUi
-    KPim6::PimCommon
-    Qt::PrintSupport
     KF6::TextAddonsWidgets
 )
 

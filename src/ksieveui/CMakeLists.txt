@@ -400,14 +400,10 @@ target_link_libraries(
         KF6::SyntaxHighlighting
     PRIVATE
         KPim6::Libkdepim
-        KF6::Archive
         KF6::Mime
         KF6::IconThemes
         KF6::IconWidgets
-        KPim6::IdentityManagementCore
-        KPim6::MailTransport
         KF6::KIOWidgets
-        KF6::NewStuffCore
         Qt::WebEngineWidgets
         KF6::I18n
         KF6::SonnetUi

@@ -17,7 +17,6 @@ macro(add_sieveutil_test _source _additionalsource)
         ${_name}
         KPim6KSieveCore
         Qt::Test
-        KPim6::MailTransport
         KF6::I18n
     )
 endmacro()

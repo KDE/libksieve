@@ -16,8 +16,5 @@ add_executable(editorsieve_gui ${editorsieve_gui_SRCS})
 target_link_libraries(
     editorsieve_gui
     KPim6KSieveUi
-    KPim6::PimCommon
     KF6::I18n
-    Qt::PrintSupport
-    KF6::SyntaxHighlighting
 )

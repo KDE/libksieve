@@ -11,7 +11,6 @@ target_link_libraries(
     autocreatescripts_gui
     KPim6KSieveUi
     KPim6KSieveCore
-    KPim6::PimCommon
     KF6::I18n
 )
 
@@ -27,7 +26,5 @@ target_link_libraries(
     KPim6KSieveUi
     KPim6KSieveCore
     KPim6::KSieve
-    KPim6::PimCommon
     KF6::I18n
-    KF6::SyntaxHighlighting
 )

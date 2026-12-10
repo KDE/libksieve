@@ -15,11 +15,7 @@ macro(add_vacation_test _source)
         ${_name}
         KPim6KSieveUi
         Qt::Test
-        KPim6::IdentityManagementCore
-        KF6::Mime
         KF6::I18n
-        KPim6::MailTransport
-        KPim6::Libkdepim
         KPim6::PimCommon
     )
 endmacro()
