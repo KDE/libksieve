@@ -33,8 +33,8 @@
 using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 
-static int MINIMUMACTION = 1;
-static int MAXIMUMACTION = 8;
+static constexpr int MINIMUMACTION = 1;
+static constexpr int MAXIMUMACTION = 8;
 
 SieveActionWidget::SieveActionWidget(SieveEditorGraphicalModeWidget *graphicalModeWidget, QWidget *parent)
     : QWidget(parent)
