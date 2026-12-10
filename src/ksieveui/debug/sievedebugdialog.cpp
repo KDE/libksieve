@@ -145,7 +145,6 @@ void SieveDebugDialog::slotDiagNextScript()
 {
     if (mScriptList.isEmpty()) {
         // Continue handling accounts instead
-        mScriptList.clear();
         mResourceIdentifier.pop_front();
         QTimer::singleShot(0, this, &SieveDebugDialog::slotDiagNextAccount);
         return;
