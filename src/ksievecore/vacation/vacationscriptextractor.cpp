@@ -184,6 +184,7 @@ void VacationDataExtractor::reset()
     mNotificationInterval = 0;
     mAliases.clear();
     mMessageText.clear();
+    mSubject.clear();
 }
 
 RequireExtractor::RequireExtractor()
