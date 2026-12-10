@@ -21,7 +21,7 @@ public:
 
     /*!
      */
-    QSize sizeHint() const override;
+    [[nodiscard]] QSize sizeHint() const override;
 
 protected:
     /*!
