@@ -52,7 +52,7 @@ QWidget *SieveConditionSpamTest::createParamWidget(QWidget *parent) const
     lay->addWidget(comparator);
 
     auto spinbox = new QSpinBox;
-    spinbox->setMaximum(10);
+    spinbox->setMaximum(100);
     spinbox->setMinimum(0);
     spinbox->setObjectName(QLatin1StringView("value"));
     connect(spinbox, &QSpinBox::valueChanged, this, &SieveConditionSpamTest::valueChanged);
