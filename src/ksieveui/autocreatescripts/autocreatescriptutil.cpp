@@ -32,9 +32,6 @@ QString AutoCreateScriptUtil::createMultiLine(const QString &str)
 
 QString AutoCreateScriptUtil::createList(const QString &str, QChar separator, bool addEndSemiColon)
 {
-    if (str.trimmed().isEmpty()) {
-        return {};
-    }
     const QStringList list = str.trimmed().split(separator);
     const int count = list.count();
     switch (count) {
