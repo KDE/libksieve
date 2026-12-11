@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 01:04+0000\n"
+"POT-Creation-Date: 2026-12-11 01:06+0000\n"
 "PO-Revision-Date: 2026-11-11 20:47+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
@@ -340,13 +340,13 @@ msgstr "لم يعثر على أخطاء."
 msgid "An unknown error was encountered."
 msgstr "حدث خطأ غير معروف."
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:53
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:52
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:42
 #, kde-format
 msgid "Path is not specified."
 msgstr "لم تحديد المسار."
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:97
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:96
 #, kde-format
 msgid ""
 "Error writing \"MASTER\" script on server.\n"
@@ -357,7 +357,7 @@ msgstr ""
 "استجاب الخادم:\n"
 "%1"
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:135
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:134
 #, kde-format
 msgid ""
 "Error writing \"User\" script on server.\n"
@@ -369,8 +369,8 @@ msgstr ""
 "%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
-#: ksieveui/debug/sievedebugdialog.cpp:187
-#: ksieveui/managesievescriptsdialog.cpp:180
+#: ksieveui/debug/sievedebugdialog.cpp:186
+#: ksieveui/managesievescriptsdialog.cpp:179
 #, kde-format
 msgid ""
 "Retrieving the script failed.\n"
@@ -545,12 +545,12 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "أنشئ مرشح غربال"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:178
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:179
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "لا يمكن العثور على العنصر \"%1\" في الأداة \"%2\""
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:186
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:187
 #, kde-format
 msgid "More information"
 msgstr "معلومات أخرى"
@@ -1421,7 +1421,7 @@ msgstr ""
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiondate.cpp:27
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:44
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:238
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:237
 #, kde-format
 msgid "Date"
 msgstr "التاريخ"
@@ -1865,57 +1865,57 @@ msgctxt "@label:textbox"
 msgid "Add new header:"
 msgstr "أضف ترويسة جديدة:"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:228
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:227
 #, kde-format
 msgid "From"
 msgstr "من"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:229
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:228
 #, kde-format
 msgid "To"
 msgstr "إلى"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:230
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:229
 #, kde-format
 msgid "Reply To"
 msgstr "ردّ على"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:231
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:230
 #, kde-format
 msgid "Cc"
 msgstr "ن‌ك"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:232
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:231
 #, kde-format
 msgid "Bcc"
 msgstr "ن‌ك‌ع"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:233
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:232
 #, kde-format
 msgid "Resent From"
 msgstr "أعد إرسالها من"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:234
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:233
 #, kde-format
 msgid "Resent To"
 msgstr "أعد إرسالها إلى"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:235
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:234
 #, kde-format
 msgid "Sender"
 msgstr "المرسل"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:237
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:236
 #, kde-format
 msgid "Subject"
 msgstr "الموضوع"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:239
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:238
 #, kde-format
 msgid "Message Id"
 msgstr "معرّف الرّسالة"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:240
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:239
 #, kde-format
 msgid "Content type"
 msgstr "نوع المحتوى"
@@ -1981,9 +1981,11 @@ msgid "GiB"
 msgstr "ج.بايت"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:58
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Please select an condition."
 msgctxt "@label:textbox"
-msgid "Please select an condition."
+msgid "Please select a condition."
 msgstr "رجاءً اختر شرط."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:32
@@ -2085,7 +2087,7 @@ msgid "Include:"
 msgstr "يتضمّن:"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:137
-#: ksieveui/templates/sievetemplateeditdialog.cpp:57
+#: ksieveui/templates/sievetemplateeditdialog.cpp:56
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name:"
@@ -2288,22 +2290,22 @@ msgstr "forEveryPart لا يدعمه خادمك"
 msgid "Script part %1"
 msgstr "جزء السكربت %1"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:37
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:36
 #, kde-format
 msgid "Includes"
 msgstr "يشمل"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:41
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:40
 #, kde-format
 msgid "Global Variable"
 msgstr "المتغير العام"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:47
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:46
 #, kde-format
 msgid "ForEveryPart"
 msgstr "لكل جزء"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:96
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:95
 #, kde-format
 msgid ""
 "Script should always have just one \"Else\" block. We cannot add another one."
@@ -2311,17 +2313,17 @@ msgstr ""
 "يجب أن يحتوي السكربت دائمًا على كتلة \"Else\" واحدة فقط. لا يمكننا إضافة "
 "واحدة أخرى."
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:112
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:111
 #, kde-format
 msgid "Main block"
 msgstr "الكتلة الرئيسة"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:114
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:113
 #, kde-format
 msgid "Block \"Elsif\""
 msgstr "كتلة \"Elsif\""
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:116
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:115
 #, kde-format
 msgid "Block \"Else\""
 msgstr "كتلة \"Else\""
@@ -2338,22 +2340,22 @@ msgstr "خطأ في تحليل الغربال"
 msgid "Save As…"
 msgstr "احفظ كَ‍…"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:50
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:49
 #, kde-format
 msgid "Sieve script:"
 msgstr "سكربت الغربال:"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:52
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:51
 #, kde-format
 msgid "Errors reported:"
 msgstr "الأخطاء المبلغ عنها:"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:64
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:63
 #, kde-format
 msgid "All Files (*)"
 msgstr "كلّ الملفّات (*)"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:65
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:64
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Log To File"
@@ -2414,12 +2416,12 @@ msgstr ""
 "(الحساب لا يدعم الغربال)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:157
+#: ksieveui/debug/sievedebugdialog.cpp:156
 #, kde-format
 msgid "Contents of script '%1':\n"
 msgstr "محتويات السكربت '%1':\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:191
+#: ksieveui/debug/sievedebugdialog.cpp:190
 #, kde-format
 msgid ""
 "(This script is empty)\n"
@@ -2428,7 +2430,7 @@ msgstr ""
 "(هذا السكربت فارغ)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:194
+#: ksieveui/debug/sievedebugdialog.cpp:193
 #, kde-format
 msgid ""
 "------------------------------------------------------------\n"
@@ -2441,22 +2443,22 @@ msgstr ""
 "------------------------------------------------------------\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:212
+#: ksieveui/debug/sievedebugdialog.cpp:211
 #, kde-format
 msgid "Sieve capabilities:\n"
 msgstr "إمكانيات الغربال:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:215
+#: ksieveui/debug/sievedebugdialog.cpp:214
 #, kde-format
 msgid "(No special capabilities available)"
 msgstr "(لا تتوفر إمكانيات خاصة)"
 
-#: ksieveui/debug/sievedebugdialog.cpp:223
+#: ksieveui/debug/sievedebugdialog.cpp:222
 #, kde-format
 msgid "Available Sieve scripts:\n"
 msgstr "السكربتات المتاحة للغربال:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:226
+#: ksieveui/debug/sievedebugdialog.cpp:225
 #, kde-format
 msgid ""
 "(No Sieve scripts available on this server)\n"
@@ -2465,7 +2467,7 @@ msgstr ""
 "(لا تتوفر سكربتات غربال على هذا الخادم)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:233
+#: ksieveui/debug/sievedebugdialog.cpp:232
 #, kde-format
 msgid ""
 "Active script: '%1'\n"
@@ -2497,40 +2499,40 @@ msgctxt "@action:button"
 msgid "Do Not Close"
 msgstr "لا تغلق"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:32
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:31
 #, kde-format
 msgid "Sieve Files (*.siv);;All Files (*)"
 msgstr "ملفّات الغربال (*.siv);;كلّ الملفّات (*)"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:33
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:32
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Script"
 msgstr "احفظ السكربت"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:59
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:58
 #, kde-format
 msgid "You will overwrite script. Do you want to continue?"
 msgstr "سوف تنسخ السكربت. هل تريد المتابعة؟"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:60
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:59
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Script"
 msgstr "استورد سكرِبت"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:67
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:66
 #, kde-format
 msgid "*.siv;;sieve files (*.siv);;all files (*)"
 msgstr "*.siv;;ملفات الغربال (*.siv);;جميع الملفات (*)"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:68
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Script Sieve"
 msgstr "استورد سكرِبت الغربال"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:74
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:73
 #, kde-format
 msgid ""
 "Could not load the file %1:\n"
@@ -2539,7 +2541,7 @@ msgstr ""
 "تعذر تحميل الملف %1:\n"
 "\"%2\" هو وصف الخطأ التفصيلي."
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:78
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:77
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Editor Error"
@@ -2692,23 +2694,23 @@ msgctxt "@label:textbox"
 msgid "Script name:"
 msgstr "اسم السّكربت:"
 
-#: ksieveui/editor/sieveeditorwidget.cpp:385
+#: ksieveui/editor/sieveeditorwidget.cpp:384
 #, kde-format
 msgid "Simple Mode"
 msgstr "النمط البسيط"
 
-#: ksieveui/editor/sieveeditorwidget.cpp:385
+#: ksieveui/editor/sieveeditorwidget.cpp:384
 #, kde-format
 msgid "Advanced Mode"
 msgstr "الوضع المتقدم"
 
-#: ksieveui/editor/sieveinfodialog.cpp:27
+#: ksieveui/editor/sieveinfodialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Server Support"
 msgstr "دعم خادم الغربال"
 
-#: ksieveui/editor/sieveinfowidget.cpp:31
+#: ksieveui/editor/sieveinfowidget.cpp:30
 #, kde-format
 msgid "Sieve server supports:"
 msgstr "يتيح خادم الغربال:"
@@ -2737,7 +2739,7 @@ msgctxt "@action"
 msgid "Edit Rule"
 msgstr "حرر القاعدة"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:22
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:21
 #, kde-format
 msgid ""
 "Some errors were found during parsing. <a href=\"sieveerrordetails"
@@ -2745,31 +2747,31 @@ msgid ""
 msgstr ""
 "وجدَت بعض الأخطاء أثناء التحليل. <a href=\"sieveerrordetails\">(التفاصيل…)</a>"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:27
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:26
 #, kde-format
 msgctxt "@action"
 msgid "Switch to Graphical Mode"
 msgstr "انتقل إلى الوضع الرسومي"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:31
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:30
 #, kde-format
 msgctxt "@action"
 msgid "Stay in Text Mode"
 msgstr "ابقَ في وضع النص"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:37
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:36
 #, kde-format
 msgctxt "@action"
 msgid "Switch to Text Mode"
 msgstr "انتقل إلى وضع النص"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:41
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:40
 #, kde-format
 msgctxt "@action"
 msgid "Stay in Graphical Mode"
 msgstr "ابقَ في الوضع الرسومي"
 
-#: ksieveui/editor/warningwidget/sieveeditorwarning.cpp:18
+#: ksieveui/editor/warningwidget/sieveeditorwarning.cpp:17
 #, kde-format
 msgid "We cannot parse script. We cannot switch to graphical mode"
 msgstr "لا يمكننا تحليل السكربت. لا يمكننا الانتقال إلى الوضع الرسومي"
@@ -2878,31 +2880,31 @@ msgctxt "@action:button"
 msgid "Deactivate"
 msgstr "تعطيل"
 
-#: ksieveui/managesievescriptsdialog.cpp:183
-#: ksieveui/managesievescriptsdialog.cpp:275
+#: ksieveui/managesievescriptsdialog.cpp:182
+#: ksieveui/managesievescriptsdialog.cpp:274
 #: ksieveui/widgets/managesievewidget.cpp:535
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
 msgstr "خطأ في الغربال"
 
-#: ksieveui/managesievescriptsdialog.cpp:219
+#: ksieveui/managesievescriptsdialog.cpp:218
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
 msgstr "يرفع سكربتًا إلى الخادم لفحص، رجاءً انتظر…"
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:264
 #, kde-format
 msgid "The Sieve script was successfully uploaded."
 msgstr "رُفع سكربت الغربال بنجاح."
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:264
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Script Upload"
 msgstr "رفع سكربت الغربال"
 
-#: ksieveui/managesievescriptsdialog.cpp:272
+#: ksieveui/managesievescriptsdialog.cpp:271
 #, kde-format
 msgid ""
 "Uploading the Sieve script failed.\n"
@@ -2994,13 +2996,13 @@ msgstr "فشل فتح الملف المؤقت."
 msgid "Script still contains debug method. Remove it please."
 msgstr "السكربت لا يزال يحتوي على طريقة تصحيح. رجاءً، أزلها."
 
-#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:29
+#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:28
 #, kde-format
 msgctxt "@action"
 msgid "Clear"
 msgstr "امحُ"
 
-#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:40
+#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:39
 #, kde-format
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "الملفّات النّصّيّة (*.txt);;كلّ الملفّات (*)"
@@ -3060,13 +3062,13 @@ msgstr "دمر البريد الذي أرسله…"
 msgid "Vacations"
 msgstr "الإجازات"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:37
+#: ksieveui/templates/sievetemplateeditdialog.cpp:36
 #, kde-format
 msgctxt "@title:window"
 msgid "Default template"
 msgstr "القالب المبدئيّ"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:37
+#: ksieveui/templates/sievetemplateeditdialog.cpp:36
 #, kde-format
 msgctxt "@title:window"
 msgid "Template"
@@ -3218,7 +3220,7 @@ msgctxt "@action:button"
 msgid "Ignore"
 msgstr "تجاهل"
 
-#: ksieveui/vacation/vacationpagewidget.cpp:48
+#: ksieveui/vacation/vacationpagewidget.cpp:47
 #, kde-format
 msgctxt "@label:textbox"
 msgid ""
@@ -3239,7 +3241,7 @@ msgstr ""
 "شخص ما (ربما أنت) غير سكربت الإجازة على الخادم. لم يعد بإمكان KMail تحديد "
 "معاملات الردود التلقائية. سوف تستخدم القيم الافتراضية."
 
-#: ksieveui/widgets/custommanagesievewidget.cpp:94
+#: ksieveui/widgets/custommanagesievewidget.cpp:93
 #, kde-format
 msgid "No Sieve URL configured"
 msgstr "لم يُضبط مسار الغربال"

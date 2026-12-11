@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 01:04+0000\n"
+"POT-Creation-Date: 2026-12-11 01:06+0000\n"
 "PO-Revision-Date: 2026-11-09 01:10+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -369,13 +369,13 @@ msgstr "No se han encontrado errores."
 msgid "An unknown error was encountered."
 msgstr "Ha ocurrido un error desconocido."
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:53
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:52
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:42
 #, kde-format
 msgid "Path is not specified."
 msgstr "La ruta no está especificada."
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:97
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:96
 #, kde-format
 msgid ""
 "Error writing \"MASTER\" script on server.\n"
@@ -386,7 +386,7 @@ msgstr ""
 "El servidor ha respondido:\n"
 "%1"
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:135
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:134
 #, kde-format
 msgid ""
 "Error writing \"User\" script on server.\n"
@@ -398,8 +398,8 @@ msgstr ""
 "%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
-#: ksieveui/debug/sievedebugdialog.cpp:187
-#: ksieveui/managesievescriptsdialog.cpp:180
+#: ksieveui/debug/sievedebugdialog.cpp:186
+#: ksieveui/managesievescriptsdialog.cpp:179
 #, kde-format
 msgid ""
 "Retrieving the script failed.\n"
@@ -583,12 +583,12 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "Crear filtro sieve"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:178
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:179
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "No se puede encontrar el elemento «%1» en el control «%2»"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:186
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:187
 #, kde-format
 msgid "More information"
 msgstr "Más información"
@@ -1504,7 +1504,7 @@ msgstr ""
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiondate.cpp:27
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:44
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:238
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:237
 #, kde-format
 msgid "Date"
 msgstr "Fecha"
@@ -1958,57 +1958,57 @@ msgctxt "@label:textbox"
 msgid "Add new header:"
 msgstr "Añadir nueva cabecera:"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:228
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:227
 #, kde-format
 msgid "From"
 msgstr "De"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:229
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:228
 #, kde-format
 msgid "To"
 msgstr "A"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:230
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:229
 #, kde-format
 msgid "Reply To"
 msgstr "Responder a"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:231
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:230
 #, kde-format
 msgid "Cc"
 msgstr "Cc"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:232
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:231
 #, kde-format
 msgid "Bcc"
 msgstr "Cco"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:233
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:232
 #, kde-format
 msgid "Resent From"
 msgstr "Reenviar desde"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:234
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:233
 #, kde-format
 msgid "Resent To"
 msgstr "Reenviar a"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:235
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:234
 #, kde-format
 msgid "Sender"
 msgstr "Remitente"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:237
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:236
 #, kde-format
 msgid "Subject"
 msgstr "Asunto"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:239
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:238
 #, kde-format
 msgid "Message Id"
 msgstr "Id. de mensaje"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:240
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:239
 #, kde-format
 msgid "Content type"
 msgstr "Tipo de contenido"
@@ -2074,9 +2074,11 @@ msgid "GiB"
 msgstr "GiB"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:58
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Please select an condition."
 msgctxt "@label:textbox"
-msgid "Please select an condition."
+msgid "Please select a condition."
 msgstr "Seleccione una condición."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:32
@@ -2181,7 +2183,7 @@ msgid "Include:"
 msgstr "Incluir:"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:137
-#: ksieveui/templates/sievetemplateeditdialog.cpp:57
+#: ksieveui/templates/sievetemplateeditdialog.cpp:56
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name:"
@@ -2385,22 +2387,22 @@ msgstr "forEveryPart no está implementado en su servidor"
 msgid "Script part %1"
 msgstr "Componente de guion: %1"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:37
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:36
 #, kde-format
 msgid "Includes"
 msgstr "Incluye"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:41
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:40
 #, kde-format
 msgid "Global Variable"
 msgstr "Variable global"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:47
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:46
 #, kde-format
 msgid "ForEveryPart"
 msgstr "Para-todos-los-componentes"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:96
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:95
 #, kde-format
 msgid ""
 "Script should always have just one \"Else\" block. We cannot add another one."
@@ -2408,17 +2410,17 @@ msgstr ""
 "Los guiones siempre deberían tener solo un bloque «Else». No podemos añadir "
 "otro."
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:112
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:111
 #, kde-format
 msgid "Main block"
 msgstr "Bloque principal"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:114
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:113
 #, kde-format
 msgid "Block \"Elsif\""
 msgstr "Bloque"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:116
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:115
 #, kde-format
 msgid "Block \"Else\""
 msgstr "Bloque «Else»"
@@ -2435,22 +2437,22 @@ msgstr "Error de análisis de Sieve"
 msgid "Save As…"
 msgstr "Guardar como…"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:50
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:49
 #, kde-format
 msgid "Sieve script:"
 msgstr "Guion Sieve:"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:52
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:51
 #, kde-format
 msgid "Errors reported:"
 msgstr "Errores informados:"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:64
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:63
 #, kde-format
 msgid "All Files (*)"
 msgstr "Todos los archivos (*)"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:65
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:64
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Log To File"
@@ -2511,12 +2513,12 @@ msgstr ""
 "(La cuenta no admite Sieve)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:157
+#: ksieveui/debug/sievedebugdialog.cpp:156
 #, kde-format
 msgid "Contents of script '%1':\n"
 msgstr "Contenidos del guion «%1»:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:191
+#: ksieveui/debug/sievedebugdialog.cpp:190
 #, kde-format
 msgid ""
 "(This script is empty)\n"
@@ -2525,7 +2527,7 @@ msgstr ""
 "(Este guion está vacío)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:194
+#: ksieveui/debug/sievedebugdialog.cpp:193
 #, kde-format
 msgid ""
 "------------------------------------------------------------\n"
@@ -2538,22 +2540,22 @@ msgstr ""
 "------------------------------------------------------------\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:212
+#: ksieveui/debug/sievedebugdialog.cpp:211
 #, kde-format
 msgid "Sieve capabilities:\n"
 msgstr "Capacidades de Sieve:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:215
+#: ksieveui/debug/sievedebugdialog.cpp:214
 #, kde-format
 msgid "(No special capabilities available)"
 msgstr "(No se dispone de capacidades especiales)"
 
-#: ksieveui/debug/sievedebugdialog.cpp:223
+#: ksieveui/debug/sievedebugdialog.cpp:222
 #, kde-format
 msgid "Available Sieve scripts:\n"
 msgstr "Guiones Sieve disponibles:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:226
+#: ksieveui/debug/sievedebugdialog.cpp:225
 #, kde-format
 msgid ""
 "(No Sieve scripts available on this server)\n"
@@ -2562,7 +2564,7 @@ msgstr ""
 "(No hay guiones Sieve disponibles en este servidor)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:233
+#: ksieveui/debug/sievedebugdialog.cpp:232
 #, kde-format
 msgid ""
 "Active script: '%1'\n"
@@ -2594,40 +2596,40 @@ msgctxt "@action:button"
 msgid "Do Not Close"
 msgstr "No cerrar"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:32
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:31
 #, kde-format
 msgid "Sieve Files (*.siv);;All Files (*)"
 msgstr "Archivos sieve *.siv;;Todos los archivos (*)"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:33
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:32
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Script"
 msgstr "Guardar guion"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:59
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:58
 #, kde-format
 msgid "You will overwrite script. Do you want to continue?"
 msgstr "Se sobrescribirá el guion. ¿Desea continuar?"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:60
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:59
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Script"
 msgstr "Importar guion"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:67
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:66
 #, kde-format
 msgid "*.siv;;sieve files (*.siv);;all files (*)"
 msgstr "*.siv;;archivos sieve (*.siv);;todos los archivos (*)"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:68
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Script Sieve"
 msgstr "Importar guion Sieve"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:74
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:73
 #, kde-format
 msgid ""
 "Could not load the file %1:\n"
@@ -2636,7 +2638,7 @@ msgstr ""
 "No se ha podido cargar el archivo %1:\n"
 "«%2» es la descripción detallada del error."
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:78
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:77
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Editor Error"
@@ -2789,23 +2791,23 @@ msgctxt "@label:textbox"
 msgid "Script name:"
 msgstr "Nombre de guion:"
 
-#: ksieveui/editor/sieveeditorwidget.cpp:385
+#: ksieveui/editor/sieveeditorwidget.cpp:384
 #, kde-format
 msgid "Simple Mode"
 msgstr "Modo sencillo"
 
-#: ksieveui/editor/sieveeditorwidget.cpp:385
+#: ksieveui/editor/sieveeditorwidget.cpp:384
 #, kde-format
 msgid "Advanced Mode"
 msgstr "Modo avanzado"
 
-#: ksieveui/editor/sieveinfodialog.cpp:27
+#: ksieveui/editor/sieveinfodialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Server Support"
 msgstr "Implementación del servidor Sieve"
 
-#: ksieveui/editor/sieveinfowidget.cpp:31
+#: ksieveui/editor/sieveinfowidget.cpp:30
 #, kde-format
 msgid "Sieve server supports:"
 msgstr "Implementación Sieve del servidor:"
@@ -2834,7 +2836,7 @@ msgctxt "@action"
 msgid "Edit Rule"
 msgstr "Editar regla"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:22
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:21
 #, kde-format
 msgid ""
 "Some errors were found during parsing. <a href=\"sieveerrordetails"
@@ -2843,31 +2845,31 @@ msgstr ""
 "Encontrados algunos errores durante el análisis. <a href=\"sieveerrordetails"
 "\">(Detalles…)</a>"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:27
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:26
 #, kde-format
 msgctxt "@action"
 msgid "Switch to Graphical Mode"
 msgstr "Cambiar a modo gráfico"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:31
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:30
 #, kde-format
 msgctxt "@action"
 msgid "Stay in Text Mode"
 msgstr "Permanecer en modo texto"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:37
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:36
 #, kde-format
 msgctxt "@action"
 msgid "Switch to Text Mode"
 msgstr "Cambiar a modo texto"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:41
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:40
 #, kde-format
 msgctxt "@action"
 msgid "Stay in Graphical Mode"
 msgstr "Permanecer en modo gráfico"
 
-#: ksieveui/editor/warningwidget/sieveeditorwarning.cpp:18
+#: ksieveui/editor/warningwidget/sieveeditorwarning.cpp:17
 #, kde-format
 msgid "We cannot parse script. We cannot switch to graphical mode"
 msgstr "No podemos analizar el guion. No podemos cambiar a modo gráfico"
@@ -2976,31 +2978,31 @@ msgctxt "@action:button"
 msgid "Deactivate"
 msgstr "Desactivar"
 
-#: ksieveui/managesievescriptsdialog.cpp:183
-#: ksieveui/managesievescriptsdialog.cpp:275
+#: ksieveui/managesievescriptsdialog.cpp:182
+#: ksieveui/managesievescriptsdialog.cpp:274
 #: ksieveui/widgets/managesievewidget.cpp:535
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
 msgstr "Error de Sieve"
 
-#: ksieveui/managesievescriptsdialog.cpp:219
+#: ksieveui/managesievescriptsdialog.cpp:218
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
 msgstr "Subiendo el guion al servidor para comprobarlo. Espere un momento…"
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:264
 #, kde-format
 msgid "The Sieve script was successfully uploaded."
 msgstr "El guion Sieve se ha cargado satisfactoriamente."
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:264
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Script Upload"
 msgstr "Carga de guion de Sieve"
 
-#: ksieveui/managesievescriptsdialog.cpp:272
+#: ksieveui/managesievescriptsdialog.cpp:271
 #, kde-format
 msgid ""
 "Uploading the Sieve script failed.\n"
@@ -3092,13 +3094,13 @@ msgstr "No se ha podido abrir el archivo temporal."
 msgid "Script still contains debug method. Remove it please."
 msgstr "El guion todavía contiene un método de depuración. Debería eliminarlo."
 
-#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:29
+#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:28
 #, kde-format
 msgctxt "@action"
 msgid "Clear"
 msgstr "Borrar"
 
-#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:40
+#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:39
 #, kde-format
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Archivos de texto (*.txt);;Todos los archivos (*)"
@@ -3159,13 +3161,13 @@ msgstr "Destruir correo enviado por…"
 msgid "Vacations"
 msgstr "Vacaciones"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:37
+#: ksieveui/templates/sievetemplateeditdialog.cpp:36
 #, kde-format
 msgctxt "@title:window"
 msgid "Default template"
 msgstr "Plantilla predeterminada"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:37
+#: ksieveui/templates/sievetemplateeditdialog.cpp:36
 #, kde-format
 msgctxt "@title:window"
 msgid "Template"
@@ -3315,7 +3317,7 @@ msgctxt "@action:button"
 msgid "Ignore"
 msgstr "Ignorar"
 
-#: ksieveui/vacation/vacationpagewidget.cpp:48
+#: ksieveui/vacation/vacationpagewidget.cpp:47
 #, kde-format
 msgctxt "@label:textbox"
 msgid ""
@@ -3338,7 +3340,7 @@ msgstr ""
 "servidor. KMail ya no es capaz de determinar los parámetros para las "
 "respuestas automáticas. Se usarán los valores predeterminados."
 
-#: ksieveui/widgets/custommanagesievewidget.cpp:94
+#: ksieveui/widgets/custommanagesievewidget.cpp:93
 #, kde-format
 msgid "No Sieve URL configured"
 msgstr "No se ha configurado ninguna URL de Sieve"

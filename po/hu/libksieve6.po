@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KDE 3.2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-10 01:04+0000\n"
+"POT-Creation-Date: 2026-12-11 01:06+0000\n"
 "PO-Revision-Date: 2025-11-07 21:26+0100\n"
 "Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -365,13 +365,13 @@ msgstr "Nem találhatók hibák."
 msgid "An unknown error was encountered."
 msgstr "Egy ismeretlen hiba történt."
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:53
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:52
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:42
 #, kde-format
 msgid "Path is not specified."
 msgstr "Az elérési út nincs megadva."
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:97
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:96
 #, kde-format
 msgid ""
 "Error writing \"MASTER\" script on server.\n"
@@ -382,7 +382,7 @@ msgstr ""
 "A kiszolgáló válasza:\n"
 "%1"
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:135
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:134
 #, kde-format
 msgid ""
 "Error writing \"User\" script on server.\n"
@@ -394,8 +394,8 @@ msgstr ""
 "%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
-#: ksieveui/debug/sievedebugdialog.cpp:187
-#: ksieveui/managesievescriptsdialog.cpp:180
+#: ksieveui/debug/sievedebugdialog.cpp:186
+#: ksieveui/managesievescriptsdialog.cpp:179
 #, kde-format
 msgid ""
 "Retrieving the script failed.\n"
@@ -571,12 +571,12 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "Sieve szűrő létrehozása"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:178
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:179
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "Nem található a(z) „%1” elem a(z) „%2” felületi elemben"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:186
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:187
 #, kde-format
 msgid "More information"
 msgstr "Több információ"
@@ -1484,7 +1484,7 @@ msgstr ""
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiondate.cpp:27
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:44
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:238
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:237
 #, kde-format
 msgid "Date"
 msgstr "Dátum"
@@ -1933,57 +1933,57 @@ msgctxt "@label:textbox"
 msgid "Add new header:"
 msgstr "Új fejléc hozzáadása:"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:228
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:227
 #, kde-format
 msgid "From"
 msgstr "Feladó"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:229
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:228
 #, kde-format
 msgid "To"
 msgstr "Címzett"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:230
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:229
 #, kde-format
 msgid "Reply To"
 msgstr "Válasz"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:231
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:230
 #, kde-format
 msgid "Cc"
 msgstr "Másolat"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:232
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:231
 #, kde-format
 msgid "Bcc"
 msgstr "Titkos másolat"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:233
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:232
 #, kde-format
 msgid "Resent From"
 msgstr "Újraküldve ide"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:234
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:233
 #, kde-format
 msgid "Resent To"
 msgstr "Újraküldve innen"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:235
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:234
 #, kde-format
 msgid "Sender"
 msgstr "Küldő"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:237
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:236
 #, kde-format
 msgid "Subject"
 msgstr "Tárgy"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:239
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:238
 #, kde-format
 msgid "Message Id"
 msgstr "Üzenetazonosító"
 
-#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:240
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:239
 #, kde-format
 msgid "Content type"
 msgstr "Tartalomtípus"
@@ -2049,9 +2049,11 @@ msgid "GiB"
 msgstr "GiB"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:58
-#, kde-format
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "Please select an condition."
 msgctxt "@label:textbox"
-msgid "Please select an condition."
+msgid "Please select a condition."
 msgstr "Válasszon egy feltételt."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:32
@@ -2156,7 +2158,7 @@ msgid "Include:"
 msgstr "Belefoglalva:"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:137
-#: ksieveui/templates/sievetemplateeditdialog.cpp:57
+#: ksieveui/templates/sievetemplateeditdialog.cpp:56
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name:"
@@ -2359,22 +2361,22 @@ msgstr "A forEveryPart nincs támogatva a kiszolgálóján"
 msgid "Script part %1"
 msgstr "Parancsfájl %1. része"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:37
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:36
 #, kde-format
 msgid "Includes"
 msgstr "Beágyazások"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:41
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:40
 #, kde-format
 msgid "Global Variable"
 msgstr "Globális változó"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:47
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:46
 #, kde-format
 msgid "ForEveryPart"
 msgstr "ForEveryPart"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:96
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:95
 #, kde-format
 msgid ""
 "Script should always have just one \"Else\" block. We cannot add another one."
@@ -2382,17 +2384,17 @@ msgstr ""
 "A parancsfájlnak mindig rendelkeznie kell pontosan egy „Else” blokk-kal. Nem "
 "adhatunk hozzá még egyet."
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:112
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:111
 #, kde-format
 msgid "Main block"
 msgstr "Fő blokk"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:114
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:113
 #, kde-format
 msgid "Block \"Elsif\""
 msgstr "„Elsif” blokk"
 
-#: ksieveui/autocreatescripts/sievescriptpage.cpp:116
+#: ksieveui/autocreatescripts/sievescriptpage.cpp:115
 #, kde-format
 msgid "Block \"Else\""
 msgstr "„Else” blokk"
@@ -2409,22 +2411,22 @@ msgstr "Sieve feldolgozási hiba"
 msgid "Save As…"
 msgstr "Mentés másként…"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:50
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:49
 #, kde-format
 msgid "Sieve script:"
 msgstr "Sieve parancsfájl:"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:52
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:51
 #, kde-format
 msgid "Errors reported:"
 msgstr "Jelentett hibák:"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:64
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:63
 #, kde-format
 msgid "All Files (*)"
 msgstr "Minden fájl (*)"
 
-#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:65
+#: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:64
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Log To File"
@@ -2485,12 +2487,12 @@ msgstr ""
 "(Az azonosító nem támogatja a Sieve-et)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:157
+#: ksieveui/debug/sievedebugdialog.cpp:156
 #, kde-format
 msgid "Contents of script '%1':\n"
 msgstr "A(z) „%1” parancsfájl tartalma:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:191
+#: ksieveui/debug/sievedebugdialog.cpp:190
 #, kde-format
 msgid ""
 "(This script is empty)\n"
@@ -2499,7 +2501,7 @@ msgstr ""
 "(A parancsfájl üres)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:194
+#: ksieveui/debug/sievedebugdialog.cpp:193
 #, kde-format
 msgid ""
 "------------------------------------------------------------\n"
@@ -2512,22 +2514,22 @@ msgstr ""
 "------------------------------------------------------------\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:212
+#: ksieveui/debug/sievedebugdialog.cpp:211
 #, kde-format
 msgid "Sieve capabilities:\n"
 msgstr "Sieve képességek:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:215
+#: ksieveui/debug/sievedebugdialog.cpp:214
 #, kde-format
 msgid "(No special capabilities available)"
 msgstr "(Nem érhetők el különleges képességek)"
 
-#: ksieveui/debug/sievedebugdialog.cpp:223
+#: ksieveui/debug/sievedebugdialog.cpp:222
 #, kde-format
 msgid "Available Sieve scripts:\n"
 msgstr "Elérhető Sieve parancsfájlok:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:226
+#: ksieveui/debug/sievedebugdialog.cpp:225
 #, kde-format
 msgid ""
 "(No Sieve scripts available on this server)\n"
@@ -2536,7 +2538,7 @@ msgstr ""
 "(Nem érhetők el Sieve parancsfájlok ezen a kiszolgálón)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:233
+#: ksieveui/debug/sievedebugdialog.cpp:232
 #, kde-format
 msgid ""
 "Active script: '%1'\n"
@@ -2568,40 +2570,40 @@ msgctxt "@action:button"
 msgid "Do Not Close"
 msgstr "Ne zárja be"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:32
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:31
 #, kde-format
 msgid "Sieve Files (*.siv);;All Files (*)"
 msgstr "Sieve fájlok (*.siv);;Minden fájl (*)"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:33
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:32
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Script"
 msgstr "Parancsfájl mentése"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:59
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:58
 #, kde-format
 msgid "You will overwrite script. Do you want to continue?"
 msgstr "Felül fogja írni a parancsfájlt. Szeretné folytatni?"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:60
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:59
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Script"
 msgstr "Parancsfájl importálása"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:67
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:66
 #, kde-format
 msgid "*.siv;;sieve files (*.siv);;all files (*)"
 msgstr "*.siv;;sieve fájlok (*.siv);;minden fájl (*)"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:68
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Script Sieve"
 msgstr "Sieve parancsfájl importálása"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:74
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:73
 #, kde-format
 msgid ""
 "Could not load the file %1:\n"
@@ -2610,7 +2612,7 @@ msgstr ""
 "Nem sikerült betölteni a(z) %1 fájlt:\n"
 "Részletes hibaleírás: „%2”"
 
-#: ksieveui/editor/sieveeditorabstractwidget.cpp:78
+#: ksieveui/editor/sieveeditorabstractwidget.cpp:77
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Editor Error"
@@ -2763,23 +2765,23 @@ msgctxt "@label:textbox"
 msgid "Script name:"
 msgstr "Parancsfájl neve:"
 
-#: ksieveui/editor/sieveeditorwidget.cpp:385
+#: ksieveui/editor/sieveeditorwidget.cpp:384
 #, kde-format
 msgid "Simple Mode"
 msgstr "Egyszerű mód"
 
-#: ksieveui/editor/sieveeditorwidget.cpp:385
+#: ksieveui/editor/sieveeditorwidget.cpp:384
 #, kde-format
 msgid "Advanced Mode"
 msgstr "Speciális mód"
 
-#: ksieveui/editor/sieveinfodialog.cpp:27
+#: ksieveui/editor/sieveinfodialog.cpp:26
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Server Support"
 msgstr "A sieve kiszolgáló támogatja"
 
-#: ksieveui/editor/sieveinfowidget.cpp:31
+#: ksieveui/editor/sieveinfowidget.cpp:30
 #, kde-format
 msgid "Sieve server supports:"
 msgstr "A Sieve kiszolgáló támogatja:"
@@ -2808,7 +2810,7 @@ msgctxt "@action"
 msgid "Edit Rule"
 msgstr "Szabály szerkesztése"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:22
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:21
 #, kde-format
 msgid ""
 "Some errors were found during parsing. <a href=\"sieveerrordetails"
@@ -2817,31 +2819,31 @@ msgstr ""
 "Hibák találhatók a feldolgozás során. <a href=\"sieveerrordetails"
 "\">(Részletek…)</a>"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:27
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:26
 #, kde-format
 msgctxt "@action"
 msgid "Switch to Graphical Mode"
 msgstr "Átváltás grafikus módra"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:31
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:30
 #, kde-format
 msgctxt "@action"
 msgid "Stay in Text Mode"
 msgstr "Maradjon szöveges módban"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:37
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:36
 #, kde-format
 msgctxt "@action"
 msgid "Switch to Text Mode"
 msgstr "Átváltás szöveges módba"
 
-#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:41
+#: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:40
 #, kde-format
 msgctxt "@action"
 msgid "Stay in Graphical Mode"
 msgstr "Maradjon grafikus módban"
 
-#: ksieveui/editor/warningwidget/sieveeditorwarning.cpp:18
+#: ksieveui/editor/warningwidget/sieveeditorwarning.cpp:17
 #, kde-format
 msgid "We cannot parse script. We cannot switch to graphical mode"
 msgstr ""
@@ -2951,31 +2953,31 @@ msgctxt "@action:button"
 msgid "Deactivate"
 msgstr "Deaktiválás"
 
-#: ksieveui/managesievescriptsdialog.cpp:183
-#: ksieveui/managesievescriptsdialog.cpp:275
+#: ksieveui/managesievescriptsdialog.cpp:182
+#: ksieveui/managesievescriptsdialog.cpp:274
 #: ksieveui/widgets/managesievewidget.cpp:535
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
 msgstr "Sieve hiba"
 
-#: ksieveui/managesievescriptsdialog.cpp:219
+#: ksieveui/managesievescriptsdialog.cpp:218
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
 msgstr "Parancsfájl feltöltése a kiszolgálóra az ellenőrzéshez, kérem várjon…"
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:264
 #, kde-format
 msgid "The Sieve script was successfully uploaded."
 msgstr "A Sieve parancsfájl sikeresen feltöltve."
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:264
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Script Upload"
 msgstr "Sieve parancsfájl feltöltve"
 
-#: ksieveui/managesievescriptsdialog.cpp:272
+#: ksieveui/managesievescriptsdialog.cpp:271
 #, kde-format
 msgid ""
 "Uploading the Sieve script failed.\n"
@@ -3069,13 +3071,13 @@ msgstr ""
 "A parancsfájl még mindig tartalmaz hibakeresési metódust. Kérjük, távolítsa "
 "el."
 
-#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:29
+#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:28
 #, kde-format
 msgctxt "@action"
 msgid "Clear"
 msgstr "Törlés"
 
-#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:40
+#: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:39
 #, kde-format
 msgid "Text Files (*.txt);;All Files (*)"
 msgstr "Szövegfájlok (*.txt);;Minden fájl (*)"
@@ -3136,13 +3138,13 @@ msgstr "Levelek megsemmisítése a következőtől…"
 msgid "Vacations"
 msgstr "Szabadságok"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:37
+#: ksieveui/templates/sievetemplateeditdialog.cpp:36
 #, kde-format
 msgctxt "@title:window"
 msgid "Default template"
 msgstr "Alapértelmezett sablon"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:37
+#: ksieveui/templates/sievetemplateeditdialog.cpp:36
 #, kde-format
 msgctxt "@title:window"
 msgid "Template"
@@ -3292,7 +3294,7 @@ msgctxt "@action:button"
 msgid "Ignore"
 msgstr "Mellőzés"
 
-#: ksieveui/vacation/vacationpagewidget.cpp:48
+#: ksieveui/vacation/vacationpagewidget.cpp:47
 #, kde-format
 msgctxt "@label:textbox"
 msgid ""
@@ -3315,7 +3317,7 @@ msgstr ""
 "KMail többé nem tudja meghatározni az automatikus válaszok paramétereit. Az "
 "alapértelmezett értékek lesznek használva."
 
-#: ksieveui/widgets/custommanagesievewidget.cpp:94
+#: ksieveui/widgets/custommanagesievewidget.cpp:93
 #, kde-format
 msgid "No Sieve URL configured"
 msgstr "Nincs beállítva Sieve URL"
