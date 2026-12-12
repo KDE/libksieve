@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: KDE 3.2\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:06+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2025-11-07 21:26+0100\n"
 "Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -571,12 +571,12 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "Sieve szűrő létrehozása"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:179
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:176
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "Nem található a(z) „%1” elem a(z) „%2” felületi elemben"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:187
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:184
 #, kde-format
 msgid "More information"
 msgstr "Több információ"

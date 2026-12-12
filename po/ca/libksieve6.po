@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:06+0000\n"
-"PO-Revision-Date: 2026-11-08 09:36+0100\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"PO-Revision-Date: 2026-12-11 09:42+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -575,12 +575,12 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "Creació d'un filtre de «Sieve»"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:179
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:176
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "No s'ha pogut trobar l'element «%1» al giny «%2»"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:187
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:184
 #, kde-format
 msgid "More information"
 msgstr "Més informació"
@@ -2073,9 +2073,7 @@ msgid "GiB"
 msgstr "GiB"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:58
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Please select an condition."
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Please select a condition."
 msgstr "Seleccioneu una condició."

@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:06+0000\n"
-"PO-Revision-Date: 2026-11-08 07:54+0100\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"PO-Revision-Date: 2026-12-11 05:57+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -566,12 +566,12 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "Sieve-ის ფილტრის შექმნა"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:179
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:176
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "ვიჯეტში \"%2\" ელემენტი %1 ვერ ვიპოვე"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:187
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:184
 #, kde-format
 msgid "More information"
 msgstr "მეტი ინფორმაცია"
@@ -2042,9 +2042,7 @@ msgid "GiB"
 msgstr "გიბ"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:58
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "Please select an condition."
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Please select a condition."
 msgstr "აირჩიეთ პირობა."

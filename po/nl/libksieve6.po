@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-11 01:06+0000\n"
+"POT-Creation-Date: 2026-12-12 01:04+0000\n"
 "PO-Revision-Date: 2026-11-08 16:25+0100\n"
 "Last-Translator: freek <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -567,12 +567,12 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "Sieve-filter aanmaken"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:179
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:176
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "Kan item \"%1\" niet in widget \"%2\" vinden"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:187
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:184
 #, kde-format
 msgid "More information"
 msgstr "Meer informatie"
