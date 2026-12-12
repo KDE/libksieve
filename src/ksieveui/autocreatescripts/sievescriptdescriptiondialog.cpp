@@ -13,11 +13,12 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 
 using namespace KSieveUi;
 namespace
 {
-const char mySieveScriptDescriptionDialogGroupName[] = "SieveScriptDescriptionDialog";
+constexpr auto mySieveScriptDescriptionDialogGroupName = "SieveScriptDescriptionDialog"_L1;
 }
 SieveScriptDescriptionDialog::SieveScriptDescriptionDialog(QWidget *parent)
     : QDialog(parent)
@@ -53,7 +54,7 @@ QString SieveScriptDescriptionDialog::description() const
 
 void SieveScriptDescriptionDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySieveScriptDescriptionDialogGroupName), QSize(800, 600));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySieveScriptDescriptionDialogGroupName, QSize(800, 600));
 }
 
 #include "moc_sievescriptdescriptiondialog.cpp"

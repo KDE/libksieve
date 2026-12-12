@@ -23,7 +23,7 @@ using namespace KSieveUi;
 using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char mySelectFlagsListDialogGroupName[] = "SelectFlagsListDialog";
+constexpr auto mySelectFlagsListDialogGroupName = "SelectFlagsListDialog"_L1;
 }
 SelectFlagsListDialog::SelectFlagsListDialog(QWidget *parent)
     : QDialog(parent)
@@ -48,7 +48,7 @@ SelectFlagsListDialog::~SelectFlagsListDialog() = default;
 
 void SelectFlagsListDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySelectFlagsListDialogGroupName), QSize(300, 200));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySelectFlagsListDialogGroupName, QSize(300, 200));
 }
 
 void SelectFlagsListDialog::setFlags(const QStringList &list)

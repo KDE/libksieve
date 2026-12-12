@@ -23,7 +23,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 namespace
 {
-const char mySieveScriptDebuggerDialog[] = "SieveScriptDebuggerDialog";
+constexpr auto mySieveScriptDebuggerDialog = "SieveScriptDebuggerDialog"_L1;
 }
 SieveScriptDebuggerDialog::SieveScriptDebuggerDialog(QWidget *parent)
     : QDialog(parent)
@@ -105,15 +105,15 @@ QString SieveScriptDebuggerDialog::script() const
 
 void SieveScriptDebuggerDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySieveScriptDebuggerDialog), QSize(800, 600));
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(mySieveScriptDebuggerDialog));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySieveScriptDebuggerDialog, QSize(800, 600));
+    KConfigGroup group(KSharedConfig::openStateConfig(), mySieveScriptDebuggerDialog);
     const QList<int> size{100, 400};
     mSieveScriptDebuggerWidget->setSplitterSizes(group.readEntry("Splitter", size));
 }
 
 void SieveScriptDebuggerDialog::writeConfig()
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(mySieveScriptDebuggerDialog));
+    KConfigGroup group(KSharedConfig::openStateConfig(), mySieveScriptDebuggerDialog);
     group.writeEntry("Splitter", mSieveScriptDebuggerWidget->splitterSizes());
 #if KCONFIG_VERSION >= QT_VERSION_CHECK(6, 33, 0)
     group.syncNow();

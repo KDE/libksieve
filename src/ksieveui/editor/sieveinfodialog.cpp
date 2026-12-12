@@ -12,10 +12,11 @@
 #include <QDialogButtonBox>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 
 namespace
 {
-const char myConfigGroupName[] = "SieveInfoDialog";
+constexpr auto myConfigGroupName = "SieveInfoDialog"_L1;
 }
 
 using namespace KSieveUi;
@@ -46,7 +47,7 @@ void SieveInfoDialog::setServerInfo(const QStringList &serverInfos)
 
 void SieveInfoDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myConfigGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myConfigGroupName, QSize(400, 300));
 }
 
 #include "moc_sieveinfodialog.cpp"

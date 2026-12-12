@@ -13,11 +13,12 @@
 #include <QPushButton>
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 
 using namespace KSieveUi;
 namespace
 {
-const char myAutoCreateScriptDialogGroupName[] = "AutoCreateScriptDialog";
+constexpr auto myAutoCreateScriptDialogGroupName = "AutoCreateScriptDialog"_L1;
 }
 AutoCreateScriptDialog::AutoCreateScriptDialog(QWidget *parent)
     : QDialog(parent)
@@ -66,7 +67,7 @@ QString AutoCreateScriptDialog::script(QStringList &required) const
 
 void AutoCreateScriptDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myAutoCreateScriptDialogGroupName), QSize(800, 600));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myAutoCreateScriptDialogGroupName, QSize(800, 600));
 }
 
 bool AutoCreateScriptDialog::event(QEvent *e)

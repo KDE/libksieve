@@ -28,7 +28,7 @@ public:
 };
 namespace
 {
-const char mySieveEditorGroupName[] = "SieveEditor";
+constexpr auto mySieveEditorGroupName = "SieveEditor"_L1;
 }
 SieveEditor::SieveEditor(QWidget *parent)
     : QDialog(parent)
@@ -100,7 +100,7 @@ void SieveEditor::slotEnableButtonOk(bool b)
 
 void SieveEditor::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySieveEditorGroupName), QSize(800, 600));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySieveEditorGroupName, QSize(800, 600));
 }
 
 QString SieveEditor::script() const
