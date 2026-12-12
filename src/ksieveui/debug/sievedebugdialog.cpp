@@ -30,7 +30,7 @@ using namespace KSieveUi;
 using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char mySieveDebugDialogGroupName[] = "SieveDebugDialog";
+constexpr auto mySieveDebugDialogGroupName = "SieveDebugDialog"_L1;
 }
 SieveDebugDialog::SieveDebugDialog(KSieveCore::SieveImapPasswordProvider *passwordProvider, QWidget *parent)
     : QDialog(parent)
@@ -81,7 +81,7 @@ SieveDebugDialog::~SieveDebugDialog()
 
 void SieveDebugDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySieveDebugDialogGroupName), QSize(640, 480));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySieveDebugDialogGroupName, QSize(640, 480));
 }
 
 void SieveDebugDialog::slotShutDownJob()

@@ -20,11 +20,11 @@
 #include <QVBoxLayout>
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
 using namespace KSieveUi;
+using namespace Qt::Literals::StringLiterals;
 namespace
 {
-const char mySelectFlagsListDialogGroupName[] = "SelectHeadersDialog";
+constexpr auto mySelectHeadersDialogGroupName = "SelectHeadersDialog"_L1;
 }
-using namespace Qt::Literals::StringLiterals;
 const KLazyLocalizedString selectMultipleHeaders = kli18n("Select multiple headers…");
 SelectHeadersDialog::SelectHeadersDialog(QWidget *parent)
     : QDialog(parent)
@@ -83,7 +83,7 @@ SelectHeadersDialog::~SelectHeadersDialog() = default;
 
 void SelectHeadersDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySelectFlagsListDialogGroupName), QSize(400, 300));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySelectHeadersDialogGroupName, QSize(400, 300));
 }
 
 void SelectHeadersDialog::slotNewHeaderTextChanged(const QString &text)

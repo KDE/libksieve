@@ -27,7 +27,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 namespace
 {
-const char myMultiImapVacationDialogGroupName[] = "MultiImapVacationDialog";
+constexpr auto myMultiImapVacationDialogGroupName = "MultiImapVacationDialog"_L1;
 }
 class KSieveUi::MultiImapVacationDialogPrivate
 {
@@ -180,7 +180,7 @@ void MultiImapVacationDialog::createPage(const QString &serverName, const KSieve
 
 void MultiImapVacationDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myMultiImapVacationDialogGroupName), QSize(600, 400));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myMultiImapVacationDialogGroupName, QSize(600, 400));
 }
 
 void MultiImapVacationDialog::slotOkClicked()

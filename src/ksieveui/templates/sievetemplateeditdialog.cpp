@@ -25,10 +25,11 @@
 #include <TextEditTextToSpeech/TextToSpeechContainerWidget>
 #endif
 #include <TextAddonsWidgets/LoadDialogSizeUtils>
+using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 namespace
 {
-const char mySieveTemplateEditDialogGroupName[] = "SieveTemplateEditDialog";
+constexpr auto mySieveTemplateEditDialogGroupName = "SieveTemplateEditDialog"_L1;
 }
 SieveTemplateEditDialog::SieveTemplateEditDialog(QWidget *parent, bool defaultTemplate)
     : QDialog(parent)
@@ -104,7 +105,7 @@ SieveTemplateEditDialog::~SieveTemplateEditDialog()
 
 void SieveTemplateEditDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySieveTemplateEditDialogGroupName), QSize(600, 400));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySieveTemplateEditDialogGroupName, QSize(600, 400));
 }
 
 void SieveTemplateEditDialog::slotTemplateChanged()

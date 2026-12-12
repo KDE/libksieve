@@ -20,7 +20,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 namespace
 {
-const char mySieveScriptParsingErrorDialogGroupName[] = "SieveScriptParsingErrorDialog";
+constexpr auto mySieveScriptParsingErrorDialogGroupName = "SieveScriptParsingErrorDialog"_L1;
 }
 SieveScriptParsingErrorDialog::SieveScriptParsingErrorDialog(QWidget *parent)
     : QDialog(parent)
@@ -55,7 +55,7 @@ void SieveScriptParsingErrorDialog::setError(QString script, QString error)
 
 void SieveScriptParsingErrorDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(mySieveScriptParsingErrorDialogGroupName), QSize(800, 600));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, mySieveScriptParsingErrorDialogGroupName, QSize(800, 600));
 }
 
 void SieveScriptParsingErrorDialog::slotSaveAs()

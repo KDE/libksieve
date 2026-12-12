@@ -27,6 +27,7 @@
 #include <KStandardGuiItem>
 #if HAVE_TEXT_AUTOGENERATE_TEXT
 #include <TextAutoGenerateText/TextAutoGenerateManager>
+using namespace Qt::Literals::StringLiterals;
 #endif
 using namespace KSieveUi;
 
@@ -57,7 +58,7 @@ public:
 
 namespace
 {
-const char myManageSieveScriptsDialog[] = "ManageSieveScriptsDialog";
+constexpr auto myManageSieveScriptsDialog = "ManageSieveScriptsDialog"_L1;
 }
 
 ManageSieveScriptsDialog::ManageSieveScriptsDialog(KSieveCore::SieveImapPasswordProvider *passwordProvider, QWidget *parent)
@@ -107,7 +108,7 @@ ManageSieveScriptsDialog::ManageSieveScriptsDialog(KSieveCore::SieveImapPassword
     connect(close, &QPushButton::clicked, this, &ManageSieveScriptsDialog::accept);
     buttonLayout->addWidget(close);
 
-    const KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myManageSieveScriptsDialog));
+    const KConfigGroup group(KSharedConfig::openStateConfig(), myManageSieveScriptsDialog);
     const QSize size = group.readEntry("Size", QSize());
     if (size.isValid()) {
         resize(size);
@@ -125,7 +126,7 @@ void ManageSieveScriptsDialog::setTextAutoGenerateManager(TextAutoGenerateText::
 
 ManageSieveScriptsDialog::~ManageSieveScriptsDialog()
 {
-    KConfigGroup group(KSharedConfig::openStateConfig(), QLatin1StringView(myManageSieveScriptsDialog));
+    KConfigGroup group(KSharedConfig::openStateConfig(), myManageSieveScriptsDialog);
     group.writeEntry("Size", size());
     // prevent QTreeWidget signals triggered by it's destructor from calling our slots
     d->mTreeView->disconnect(this);

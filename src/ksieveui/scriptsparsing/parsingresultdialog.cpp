@@ -25,7 +25,7 @@ using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 namespace
 {
-const char myParsingResultDialogGroupName[] = "ParsingResultDialog";
+constexpr auto myParsingResultDialogGroupName = "ParsingResultDialog"_L1;
 }
 ParsingResultDialog::ParsingResultDialog(QWidget *parent)
     : QDialog(parent)
@@ -62,7 +62,7 @@ void ParsingResultDialog::setResultParsing(const QString &result)
 
 void ParsingResultDialog::readConfig()
 {
-    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, QLatin1StringView(myParsingResultDialogGroupName), QSize(800, 600));
+    TextAddonsWidgets::LoadDialogSizeUtils::manageDialogSize(this, myParsingResultDialogGroupName, QSize(800, 600));
 }
 
 void ParsingResultDialog::slotSaveAs()
