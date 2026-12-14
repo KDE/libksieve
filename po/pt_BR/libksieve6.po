@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-14 01:09+0000\n"
 "PO-Revision-Date: 2026-12-11 08:37-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
@@ -395,7 +395,7 @@ msgstr ""
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
 #: ksieveui/debug/sievedebugdialog.cpp:186
-#: ksieveui/managesievescriptsdialog.cpp:179
+#: ksieveui/managesievescriptsdialog.cpp:180
 #, kde-format
 msgid ""
 "Retrieving the script failed.\n"
@@ -572,7 +572,7 @@ msgstr ""
 "Atenciosamente,\n"
 "-- \"Digite aqui o seu nome e endereço de e-mail\"\n"
 
-#: ksieveui/autocreatescripts/autocreatescriptdialog.cpp:26
+#: ksieveui/autocreatescripts/autocreatescriptdialog.cpp:27
 #, kde-format
 msgctxt "@title:window"
 msgid "Create Sieve Filter"
@@ -2167,7 +2167,7 @@ msgid "Include:"
 msgstr "Incluir:"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:137
-#: ksieveui/templates/sievetemplateeditdialog.cpp:56
+#: ksieveui/templates/sievetemplateeditdialog.cpp:57
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name:"
@@ -2246,7 +2246,7 @@ msgstr "Bloco \"elsif\""
 msgid "\"else\" block"
 msgstr "Bloco \"else\""
 
-#: ksieveui/autocreatescripts/sievescriptdescriptiondialog.cpp:26
+#: ksieveui/autocreatescripts/sievescriptdescriptiondialog.cpp:27
 #, kde-format
 msgctxt "@title:window"
 msgid "Description"
@@ -2785,7 +2785,7 @@ msgstr "Modo simples"
 msgid "Advanced Mode"
 msgstr "Modo avançado"
 
-#: ksieveui/editor/sieveinfodialog.cpp:26
+#: ksieveui/editor/sieveinfodialog.cpp:27
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Server Support"
@@ -2934,61 +2934,61 @@ msgctxt "@title:window"
 msgid "Save Web Page"
 msgstr "Salvar site"
 
-#: ksieveui/managesievescriptsdialog.cpp:67
+#: ksieveui/managesievescriptsdialog.cpp:68
 #, kde-format
 msgctxt "@title:window"
 msgid "Manage Sieve Scripts"
 msgstr "Gerenciar os scripts Sieve"
 
-#: ksieveui/managesievescriptsdialog.cpp:89
+#: ksieveui/managesievescriptsdialog.cpp:90
 #, kde-format
 msgctxt "create a new sieve script"
 msgid "New…"
 msgstr "Novo…"
 
-#: ksieveui/managesievescriptsdialog.cpp:93
+#: ksieveui/managesievescriptsdialog.cpp:94
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit…"
 msgstr "Editar…"
 
-#: ksieveui/managesievescriptsdialog.cpp:97
+#: ksieveui/managesievescriptsdialog.cpp:98
 #, kde-format
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Excluir"
 
-#: ksieveui/managesievescriptsdialog.cpp:101
+#: ksieveui/managesievescriptsdialog.cpp:102
 #, kde-format
 msgctxt "@action:button"
 msgid "Deactivate"
 msgstr "Desativar"
 
-#: ksieveui/managesievescriptsdialog.cpp:182
-#: ksieveui/managesievescriptsdialog.cpp:274
+#: ksieveui/managesievescriptsdialog.cpp:183
+#: ksieveui/managesievescriptsdialog.cpp:275
 #: ksieveui/widgets/managesievewidget.cpp:535
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
 msgstr "Erro do Sieve"
 
-#: ksieveui/managesievescriptsdialog.cpp:218
+#: ksieveui/managesievescriptsdialog.cpp:219
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
 msgstr "Enviando o script para o servidor verificar, aguarde…"
 
-#: ksieveui/managesievescriptsdialog.cpp:264
+#: ksieveui/managesievescriptsdialog.cpp:265
 #, kde-format
 msgid "The Sieve script was successfully uploaded."
 msgstr "O script Sieve foi enviado com sucesso."
 
-#: ksieveui/managesievescriptsdialog.cpp:264
+#: ksieveui/managesievescriptsdialog.cpp:265
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Script Upload"
 msgstr "Envio do script Sieve"
 
-#: ksieveui/managesievescriptsdialog.cpp:271
+#: ksieveui/managesievescriptsdialog.cpp:272
 #, kde-format
 msgid ""
 "Uploading the Sieve script failed.\n"
@@ -3147,13 +3147,13 @@ msgstr "Destruir o e-mail publicado por…"
 msgid "Vacations"
 msgstr "Férias"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:36
+#: ksieveui/templates/sievetemplateeditdialog.cpp:37
 #, kde-format
 msgctxt "@title:window"
 msgid "Default template"
 msgstr "Modelo padrão"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:36
+#: ksieveui/templates/sievetemplateeditdialog.cpp:37
 #, kde-format
 msgctxt "@title:window"
 msgid "Template"

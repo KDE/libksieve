@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-12 01:04+0000\n"
+"POT-Creation-Date: 2026-12-14 01:09+0000\n"
 "PO-Revision-Date: 2014-01-31 19:22+0100\n"
 "Last-Translator: Samir Ribić <megaribi@epn.ba>\n"
 "Language-Team: Bosnian <bs@li.org>\n"
@@ -395,7 +395,7 @@ msgstr "Greška kada smo napisali \"Korisnik\" skriptu na serveru."
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
 #: ksieveui/debug/sievedebugdialog.cpp:186
-#: ksieveui/managesievescriptsdialog.cpp:179
+#: ksieveui/managesievescriptsdialog.cpp:180
 #, fuzzy, kde-format
 #| msgid ""
 #| "Sieve operation failed.\n"
@@ -578,7 +578,7 @@ msgstr ""
 "S poštovanjem,\n"
 "-- \"unesite vaše ime i email adresu ovdje\"\n"
 
-#: ksieveui/autocreatescripts/autocreatescriptdialog.cpp:26
+#: ksieveui/autocreatescripts/autocreatescriptdialog.cpp:27
 #, fuzzy, kde-format
 #| msgid "Create sieve filter"
 msgctxt "@title:window"
@@ -2218,7 +2218,7 @@ msgid "Include:"
 msgstr "Uključi:"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:137
-#: ksieveui/templates/sievetemplateeditdialog.cpp:56
+#: ksieveui/templates/sievetemplateeditdialog.cpp:57
 #, fuzzy, kde-format
 #| msgid "Name:"
 msgctxt "@label:textbox"
@@ -2304,7 +2304,7 @@ msgstr "\"elsif\" blok"
 msgid "\"else\" block"
 msgstr "\"else\" blok"
 
-#: ksieveui/autocreatescripts/sievescriptdescriptiondialog.cpp:26
+#: ksieveui/autocreatescripts/sievescriptdescriptiondialog.cpp:27
 #, fuzzy, kde-format
 #| msgid "Description"
 msgctxt "@title:window"
@@ -2898,7 +2898,7 @@ msgstr "Promijeni režim"
 msgid "Advanced Mode"
 msgstr ""
 
-#: ksieveui/editor/sieveinfodialog.cpp:26
+#: ksieveui/editor/sieveinfodialog.cpp:27
 #, fuzzy, kde-format
 #| msgid "Server sieve supports:"
 msgctxt "@title:window"
@@ -3062,42 +3062,42 @@ msgctxt "@title:window"
 msgid "Save Web Page"
 msgstr ""
 
-#: ksieveui/managesievescriptsdialog.cpp:67
+#: ksieveui/managesievescriptsdialog.cpp:68
 #, fuzzy, kde-format
 #| msgid "Manage Sieve Scripts"
 msgctxt "@title:window"
 msgid "Manage Sieve Scripts"
 msgstr "Upravljaj Sieve skriptama"
 
-#: ksieveui/managesievescriptsdialog.cpp:89
+#: ksieveui/managesievescriptsdialog.cpp:90
 #, kde-format
 msgctxt "create a new sieve script"
 msgid "New…"
 msgstr ""
 
-#: ksieveui/managesievescriptsdialog.cpp:93
+#: ksieveui/managesievescriptsdialog.cpp:94
 #, fuzzy, kde-format
 #| msgid "Edit"
 msgctxt "@action:button"
 msgid "Edit…"
 msgstr "Izmjieni"
 
-#: ksieveui/managesievescriptsdialog.cpp:97
+#: ksieveui/managesievescriptsdialog.cpp:98
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Izbriši"
 
-#: ksieveui/managesievescriptsdialog.cpp:101
+#: ksieveui/managesievescriptsdialog.cpp:102
 #, fuzzy, kde-format
 #| msgid "Deactivate"
 msgctxt "@action:button"
 msgid "Deactivate"
 msgstr "Deaktiviraj"
 
-#: ksieveui/managesievescriptsdialog.cpp:182
-#: ksieveui/managesievescriptsdialog.cpp:274
+#: ksieveui/managesievescriptsdialog.cpp:183
+#: ksieveui/managesievescriptsdialog.cpp:275
 #: ksieveui/widgets/managesievewidget.cpp:535
 #, fuzzy, kde-format
 #| msgid "Sieve Error"
@@ -3105,24 +3105,24 @@ msgctxt "@title:window"
 msgid "Sieve Error"
 msgstr "Sieve greška"
 
-#: ksieveui/managesievescriptsdialog.cpp:218
+#: ksieveui/managesievescriptsdialog.cpp:219
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
 msgstr ""
 
-#: ksieveui/managesievescriptsdialog.cpp:264
+#: ksieveui/managesievescriptsdialog.cpp:265
 #, kde-format
 msgid "The Sieve script was successfully uploaded."
 msgstr "Sieve skripta je uspješno poslata."
 
-#: ksieveui/managesievescriptsdialog.cpp:264
+#: ksieveui/managesievescriptsdialog.cpp:265
 #, fuzzy, kde-format
 #| msgid "Sieve Script Upload"
 msgctxt "@title:window"
 msgid "Sieve Script Upload"
 msgstr "Slanje Sijeve skripte"
 
-#: ksieveui/managesievescriptsdialog.cpp:271
+#: ksieveui/managesievescriptsdialog.cpp:272
 #, fuzzy, kde-format
 #| msgid ""
 #| "Sieve operation failed.\n"
@@ -3296,14 +3296,14 @@ msgstr "Uništi poštu koju je poslao..."
 msgid "Vacations"
 msgstr "Odmori"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:36
+#: ksieveui/templates/sievetemplateeditdialog.cpp:37
 #, fuzzy, kde-format
 #| msgid "Default template"
 msgctxt "@title:window"
 msgid "Default template"
 msgstr "Podrazumijevani predložak"
 
-#: ksieveui/templates/sievetemplateeditdialog.cpp:36
+#: ksieveui/templates/sievetemplateeditdialog.cpp:37
 #, fuzzy, kde-format
 #| msgid "Template"
 msgctxt "@title:window"
