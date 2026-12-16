@@ -395,10 +395,10 @@ target_link_libraries(
     PUBLIC
         KPim6::KSieveCore
         KPim6::KManageSieve
-        KPim6::KSieve
         KPim6::PimCommon
-        KF6::SyntaxHighlighting
     PRIVATE
+        KPim6::KSieve
+        KF6::SyntaxHighlighting
         KPim6::Libkdepim
         KF6::Mime
         KF6::IconThemes

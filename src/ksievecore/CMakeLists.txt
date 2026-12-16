@@ -89,10 +89,10 @@ target_link_libraries(
     KPim6KSieveCore
     PUBLIC
         Qt::Core
-        KPim6::KManageSieve
         KPim6::KSieve
         KF6::Mime
     PRIVATE
+        KPim6::KManageSieve
         KPim6::PimCommon
         KF6::I18n
         KF6::CoreAddons

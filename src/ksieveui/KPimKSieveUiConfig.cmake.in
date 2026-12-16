@@ -5,15 +5,7 @@
 
 include(CMakeFindDependencyMacro)
 find_dependency(
-    KF6SyntaxHighlighting
-    "@KF_MIN_VERSION@"
-)
-find_dependency(
     KPim6KManageSieve
-    "@PIM_VERSION@"
-)
-find_dependency(
-    KPim6KSieve
     "@PIM_VERSION@"
 )
 find_dependency(
