@@ -9,8 +9,10 @@
 #include "widgets/managesievewidget.h"
 #include <KSieveCore/SieveImapInstance>
 #include <QMap>
+#include <QPointer>
 namespace KSieveCore
 {
+class FindAccountInfoJob;
 class SieveImapPasswordProvider;
 namespace Util
 {
@@ -42,6 +44,6 @@ private:
     QMap<QString, QString> mServerSieveInfos;
     KSieveCore::SieveImapPasswordProvider *const mPasswordProvider;
     SieveTreeWidgetItem *mLastSieveTreeWidgetItem = nullptr;
-    bool mRefreshInProgress = false;
+    QPointer<KSieveCore::FindAccountInfoJob> mFindAccountInfoJob;
 };
 }

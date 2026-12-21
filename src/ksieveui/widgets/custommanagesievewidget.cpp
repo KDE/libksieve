@@ -35,10 +35,8 @@ void CustomManageSieveWidget::updateSieveSettings()
 
 bool CustomManageSieveWidget::refreshList()
 {
-    if (mRefreshInProgress) {
-        return false;
-    }
-    mRefreshInProgress = true;
+    // The tree was cleared: a pending lookup would fill an item which no longer exists
+    delete mFindAccountInfoJob;
     mLastSieveTreeWidgetItem = nullptr;
     mServerSieveInfos.clear();
     for (const KSieveCore::SieveImapInstance &type : std::as_const(mSieveImapInstances)) {
@@ -67,7 +65,6 @@ void CustomManageSieveWidget::searchNextServerSieve()
         slotSearchSieveScript(mSieveServerMapIterator.key(), mSieveServerMapIterator.value());
     } else {
         mLastSieveTreeWidgetItem = nullptr;
-        mRefreshInProgress = false;
     }
 }
 
@@ -77,6 +74,7 @@ void CustomManageSieveWidget::slotSearchSieveScript(const QString &name, const Q
     mLastSieveTreeWidgetItem->setIcon(0, QIcon::fromTheme(u"network-server"_s));
 
     auto job = new KSieveCore::FindAccountInfoJob(this);
+    mFindAccountInfoJob = job;
     connect(job, &KSieveCore::FindAccountInfoJob::findAccountInfoFinished, this, &CustomManageSieveWidget::slotFindAccountInfoFinished);
     job->setIdentifier(identifier);
     job->setProperty("serverName", name);
