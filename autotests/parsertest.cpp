@@ -15,6 +15,7 @@ using KSieve::Parser;
 #include "error.h"
 #include "scriptbuilder.h"
 
+#include <QList>
 #include <QString>
 
 #include <cstdlib>
@@ -599,6 +600,39 @@ private:
     bool mOk;
 };
 
+class OffsetScriptBuilder : public PrintingScriptBuilder
+{
+public:
+    explicit OffsetScriptBuilder(const Parser &parser)
+        : mParser(parser)
+    {
+    }
+
+    void commandStart(const QString &identifier, int) override
+    {
+        mOffsets << mParser.offset() - int(identifier.size());
+    }
+
+    void commandEnd(int) override
+    {
+        mOffsets << mParser.offset();
+    }
+
+    QList<int> mOffsets;
+
+private:
+    const Parser &mParser;
+};
+
+static bool testOffsets()
+{
+    const QByteArray script = "keep; # \xC3\xA9\r\nif true\n{ stop; }\n";
+    Parser parser(script.cbegin(), script.cend());
+    OffsetScriptBuilder builder(parser);
+    parser.setScriptBuilder(&builder);
+    return parser.parse() && builder.mOffsets == QList<int>{0, 5, 12, 22, 27, 29};
+}
+
 int main(int argc, char *argv[])
 {
     if (argc == 2) { // manual test
@@ -614,7 +648,10 @@ int main(int argc, char *argv[])
             cout << "bad" << endl;
         }
     } else if (argc == 1) { // automated test
-        bool success = true;
+        bool success = testOffsets();
+        if (!success) {
+            cerr << "wrong command offsets" << endl;
+        }
         for (int i = 0; i < numTestCases; ++i) {
             const TestCase &t = testCases[i];
             cerr << t.name << ":";

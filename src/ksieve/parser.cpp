@@ -56,6 +56,12 @@ const Error &Parser::error() const
     return i->error();
 }
 
+int Parser::offset() const
+{
+    assert(i);
+    return i->lexer.offset();
+}
+
 bool Parser::parse()
 {
     assert(i);

@@ -50,6 +50,11 @@ public:
         return mState.cursor - mState.beginOfLine;
     }
 
+    [[nodiscard]] int offset() const
+    {
+        return mState.cursor - mBegin;
+    }
+
     [[nodiscard]] int line() const
     {
         return mState.line;
@@ -117,6 +122,7 @@ private:
         Error error;
     } mState;
 
+    const char *const mBegin;
     const char *const mEnd;
     const bool mIgnoreComments : 1;
     const bool mIgnoreLF : 1;

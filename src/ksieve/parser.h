@@ -33,6 +33,10 @@ public:
 
     const Error &error() const;
 
+    /** Returns the number of bytes consumed so far. When called from a ScriptBuilder
+        callback, this is the position after the token that triggered it. */
+    [[nodiscard]] int offset() const;
+
     class Impl;
 
 private:

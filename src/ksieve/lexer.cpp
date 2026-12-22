@@ -188,6 +188,7 @@ namespace KSieve
 
 Lexer::Impl::Impl(const char *scursor, const char *send, int options)
     : mState(scursor ? scursor : send)
+    , mBegin(mState.cursor)
     , mEnd(send ? send : scursor)
     , mIgnoreComments(options & IgnoreComments)
     , mIgnoreLF(options & IgnoreLineFeeds)
