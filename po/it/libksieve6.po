@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:09+0000\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
 "PO-Revision-Date: 2026-11-09 18:49+0100\n"
 "Last-Translator: Luigi Toscano <luigi.toscano@tiscali.it>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
@@ -3347,7 +3347,7 @@ msgstr ""
 "KMail non è più in grado di determinare i parametri per le risposte "
 "automatiche. Verranno usati i valori predefiniti."
 
-#: ksieveui/widgets/custommanagesievewidget.cpp:93
+#: ksieveui/widgets/custommanagesievewidget.cpp:91
 #, kde-format
 msgid "No Sieve URL configured"
 msgstr "Nessun URL Sieve configurato"

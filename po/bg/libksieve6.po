@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:09+0000\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
 "PO-Revision-Date: 2026-12-11 10:18+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
@@ -3329,7 +3329,7 @@ msgstr ""
 "не може да определя параметрите за автоматичните отговори. Ще се използват "
 "стойностите по подразбиране."
 
-#: ksieveui/widgets/custommanagesievewidget.cpp:93
+#: ksieveui/widgets/custommanagesievewidget.cpp:91
 #, kde-format
 msgid "No Sieve URL configured"
 msgstr "Не е конфигуриран адрес на Sieve"

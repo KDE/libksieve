@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:09+0000\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
 "PO-Revision-Date: 2026-12-12 12:17+0100\n"
 "Last-Translator: Freek de Kruijf <f.de.kruijf@gmail.com>\n"
 "Language-Team: \n"
@@ -3325,7 +3325,7 @@ msgstr ""
 "KMail kan niet langer de parameters bepalen voor de automatische antwoorden. "
 "Er zullen standaardwaarden gebruikt worden."
 
-#: ksieveui/widgets/custommanagesievewidget.cpp:93
+#: ksieveui/widgets/custommanagesievewidget.cpp:91
 #, kde-format
 msgid "No Sieve URL configured"
 msgstr "Geen Sieve-URL geconfigureerd"

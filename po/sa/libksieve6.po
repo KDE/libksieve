@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-14 01:09+0000\n"
+"POT-Creation-Date: 2026-12-22 01:03+0000\n"
 "PO-Revision-Date: 2024-12-25 19:37+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -3254,7 +3254,7 @@ msgstr ""
 "कश्चन (सम्भवतः भवान्) सर्वरे अवकाशलिपिं परिवर्तयति। KMail स्वप्रतिसादानां मापदण्डान् "
 "निर्धारयितुं न शक्नोति । पूर्वनिर्धारितमूल्यानि उपयुज्यन्ते ।"
 
-#: ksieveui/widgets/custommanagesievewidget.cpp:93
+#: ksieveui/widgets/custommanagesievewidget.cpp:91
 #, kde-format
 msgid "No Sieve URL configured"
 msgstr "कोऽपि Sieve URL विन्यस्तः नास्ति"
