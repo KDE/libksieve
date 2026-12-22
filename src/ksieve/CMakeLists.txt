@@ -21,6 +21,8 @@ target_sources(
         parser.cpp
         parser.h
         parser_p.h
+        rulescript.cpp
+        rulescript.h
         error.cpp
         error.h
         scriptbuilder.h
@@ -77,6 +79,7 @@ install(
 
 ecm_generate_headers(ksieve_Camelcase_HEADERS
     HEADER_NAMES
+    RuleScript
     ScriptBuilder
     REQUIRED_HEADERS ksieve_HEADERS
     PREFIX KSieve
@@ -90,7 +93,13 @@ install(
     COMPONENT Devel
 )
 
-install(FILES ${ksieve_HEADERS} DESTINATION ${KDE_INSTALL_INCLUDEDIR}/KPim6/KSieve/ksieve COMPONENT Devel)
+install(
+    FILES
+        ${CMAKE_CURRENT_BINARY_DIR}/ksieve_export.h
+        ${ksieve_HEADERS}
+    DESTINATION ${KDE_INSTALL_INCLUDEDIR}/KPim6/KSieve/ksieve
+    COMPONENT Devel
+)
 
 target_include_directories(
     KPim6KSieve
