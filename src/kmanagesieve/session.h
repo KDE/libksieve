@@ -13,8 +13,10 @@
 #include <QObject>
 #include <QQueue>
 #include <QStringList>
+#include <QTimer>
 #include <QUrl>
 
+#include <chrono>
 #include <memory>
 
 class QSslSocket;
@@ -57,6 +59,7 @@ public:
     [[nodiscard]] bool disconnected() const;
 
     static void setUiProxy(std::unique_ptr<SessionUiProxy> proxy);
+    static void setTimeout(std::chrono::milliseconds timeout);
 
 private:
     [[nodiscard]] bool requestCapabilitiesAfterStartTls() const;
@@ -77,6 +80,8 @@ private Q_SLOTS:
 private:
     void failJobs();
     void abort();
+    void startTimeout();
+    void timedOut();
 
 private:
     SessionThread *const m_thread;
@@ -98,6 +103,7 @@ private:
     bool m_connected = false;
     bool m_disconnected = true;
     bool m_aborting = false;
+    QTimer m_timeout;
 
     friend class SessionThread;
 };

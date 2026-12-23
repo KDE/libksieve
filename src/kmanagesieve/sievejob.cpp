@@ -304,6 +304,11 @@ void SieveJob::setUiProxy(std::unique_ptr<SessionUiProxy> proxy)
     Session::setUiProxy(std::move(proxy));
 }
 
+void SieveJob::setTimeout(std::chrono::milliseconds timeout)
+{
+    Session::setTimeout(timeout);
+}
+
 void SieveJob::kill(KJob::KillVerbosity verbosity)
 {
     if (d->mCommands.isEmpty()) {

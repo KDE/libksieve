@@ -30,6 +30,13 @@ void Session::setUiProxy(std::unique_ptr<SessionUiProxy> proxy)
     s_uiProxy = proxy ? std::move(proxy) : std::make_unique<SessionUiProxy>();
 }
 
+static std::chrono::milliseconds s_timeout = std::chrono::seconds(30);
+
+void Session::setTimeout(std::chrono::milliseconds timeout)
+{
+    s_timeout = timeout;
+}
+
 Session::Session(QObject *parent)
     : QObject(parent)
     , m_thread(new SessionThread(this))
@@ -49,6 +56,7 @@ Session::Session(QObject *parent)
         if (m_aborting) {
             return;
         }
+        m_timeout.stop();
         m_state = None;
         m_connected = false;
         m_disconnected = true;
@@ -59,6 +67,14 @@ Session::Session(QObject *parent)
         m_disconnected = true;
         if (!m_jobs.isEmpty()) {
             connectToHost(m_url);
+        }
+    });
+
+    m_timeout.setSingleShot(true);
+    connect(&m_timeout, &QTimer::timeout, this, &Session::timedOut);
+    connect(m_thread, &SessionThread::activity, this, [this]() {
+        if (m_timeout.isActive()) {
+            startTimeout();
         }
     });
 }
@@ -86,6 +102,7 @@ void Session::connectToHost(const QUrl &url)
     m_implementation.clear();
     m_thread->connectToHost(url);
     m_state = PreTlsCapabilities;
+    startTimeout();
 }
 
 void Session::disconnectFromHost(bool sendLogout)
@@ -94,6 +111,30 @@ void Session::disconnectFromHost(bool sendLogout)
     m_state = None;
     // The jobs fail once the socket is disconnected.
     m_thread->disconnectFromHost(sendLogout);
+    startTimeout();
+}
+
+void Session::startTimeout()
+{
+    if (!m_disconnected && !m_aborting) {
+        m_timeout.start(s_timeout);
+    }
+}
+
+void Session::timedOut()
+{
+    qCWarning(KMANAGERSIEVE_LOG) << objectName() << "No reaction from" << m_url.host();
+    if (m_currentJob) {
+        m_jobs.prepend(m_currentJob);
+        m_currentJob = nullptr;
+    }
+    for (SieveJob *job : std::as_const(m_jobs)) {
+        if (job->errorString().isEmpty()) {
+            job->setErrorMessage(i18n("The server did not respond in time."));
+        }
+    }
+    abort();
+    failJobs();
 }
 
 void Session::failJobs()
@@ -145,7 +186,14 @@ void Session::processResponse(const KManageSieve::Response &response, const QByt
                         disconnectFromHost();
                         return;
                     }
-                    if (!allowUnencrypted() && QSslSocket::supportsSsl() && !m_supportsStartTls && !s_uiProxy->startTlsNonetheless(m_url.host())) {
+                    // Don't time out while the user decides.
+                    m_timeout.stop();
+                    const bool startTls = allowUnencrypted() || m_supportsStartTls || s_uiProxy->startTlsNonetheless(m_url.host());
+                    if (m_aborting) {
+                        return;
+                    }
+                    startTimeout();
+                    if (!startTls) {
                         setErrorMessage(QAbstractSocket::UnknownSocketError, i18n("TLS encryption requested, but not supported by server."));
                         disconnectFromHost();
                         return;
@@ -200,9 +248,13 @@ void Session::processResponse(const KManageSieve::Response &response, const QByt
         break;
     default:
         if (m_currentJob) {
+            // The result can be shown in a dialog.
+            m_timeout.stop();
             if (m_currentJob->d->handleResponse(response, data)) {
                 m_currentJob = nullptr;
                 QMetaObject::invokeMethod(this, &Session::executeNextJob, Qt::QueuedConnection);
+            } else {
+                startTimeout();
             }
             break;
         } else {
@@ -250,6 +302,7 @@ void Session::abort()
         return;
     }
     m_aborting = true;
+    m_timeout.stop();
     m_connected = false;
     m_state = None;
     m_thread->abort();
@@ -257,12 +310,17 @@ void Session::abort()
 
 void Session::executeNextJob()
 {
-    if (!m_connected || m_state != None || m_currentJob || m_jobs.isEmpty()) {
+    if (!m_connected || m_state != None || m_currentJob) {
+        return;
+    }
+    if (m_jobs.isEmpty()) {
+        m_timeout.stop();
         return;
     }
     m_currentJob = m_jobs.dequeue();
     qCDebug(KMANAGERSIEVE_LOG) << objectName() << Q_FUNC_INFO << "running job" << m_currentJob;
     m_currentJob->d->run(this);
+    startTimeout();
 }
 
 bool Session::disconnected() const
@@ -312,7 +370,9 @@ QStringList Session::requestedSaslMethod() const
 KManageSieve::AuthDetails Session::requestAuthDetails(const QUrl &url)
 {
     AuthDetails ad{url.userName(), url.password(), false};
+    m_timeout.stop();
     ad.valid = !m_aborting && s_uiProxy->requestCredentials(url.host(), ad.username, ad.password);
+    startTimeout();
     return ad;
 }
 
@@ -332,7 +392,10 @@ void Session::sslError(const QSslSocket *socket)
     if (m_aborting) {
         return;
     }
-    if (s_uiProxy->ignoreSslErrors(socket)) {
+    m_timeout.stop();
+    const bool ignore = s_uiProxy->ignoreSslErrors(socket);
+    startTimeout();
+    if (ignore) {
         sslDone();
         return;
     }
@@ -377,7 +440,9 @@ void Session::setErrorMessage(int error, const QString &msg)
         // Don't bother the user about idle timeout
         if (error != QAbstractSocket::RemoteHostClosedError && error != QAbstractSocket::SocketTimeoutError) {
             qCWarning(KMANAGERSIEVE_LOG) << objectName() << "No job for reporting this error message!" << msg << "host" << m_url.host() << "error" << error;
+            m_timeout.stop();
             s_uiProxy->showError(m_url.host(), msg);
+            startTimeout();
         }
     }
 }

@@ -14,6 +14,7 @@
 
 #include <KJob>
 
+#include <chrono>
 #include <memory>
 
 class QUrl;
@@ -101,6 +102,13 @@ public:
      * Without a proxy, the connections that need a decision of the user fail.
      */
     static void setUiProxy(std::unique_ptr<SessionUiProxy> proxy);
+
+    /*!
+     * Sets how long to wait for a server that doesn't react before the jobs fail.
+     *
+     * The default is 30 seconds.
+     */
+    static void setTimeout(std::chrono::milliseconds timeout);
 
     /*!
      * Kills the sieve job. The connection is closed if the job was already running.

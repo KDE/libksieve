@@ -16,6 +16,7 @@
 
 using KManageSieve::SieveJob;
 using namespace Qt::Literals::StringLiterals;
+using namespace std::chrono_literals;
 
 static const QByteArray certificate = R"(-----BEGIN CERTIFICATE-----
 MIIBjzCCATWgAwIBAgIUX2TRsOKjWWw7fgiaRX00iGuDsxMwCgYIKoZIzj0EAwIw
@@ -47,6 +48,9 @@ public:
         connect(this, &QTcpServer::newConnection, this, [this] {
             ++connections;
             auto socket = static_cast<QSslSocket *>(nextPendingConnection());
+            if (silent) {
+                return;
+            }
             socket->write(tls ? "\"STARTTLS\"\r\nOK\r\n" : "\"SASL\" \"PLAIN\"\r\nOK\r\n");
             connect(socket, &QSslSocket::encrypted, this, [socket] {
                 socket->write("\"SASL\" \"PLAIN\"\r\nOK\r\n");
@@ -84,6 +88,7 @@ public:
     }
 
     bool tls = false;
+    bool silent = false;
     int connections = 0;
     QList<QByteArray> requests;
     QMap<QByteArray, QByteArray> replies;
@@ -101,6 +106,7 @@ struct Answers {
     bool ignoreSslErrors = false;
     bool startTls = false;
     QString password;
+    int delay = 0;
     int sslErrors = 0;
     int credentials = 0;
     QStringList errors;
@@ -129,6 +135,7 @@ public:
     bool requestCredentials(const QString &, QString &username, QString &password) override
     {
         ++m_answers.credentials;
+        QTest::qWait(m_answers.delay);
         password = m_answers.password;
         return !username.isEmpty() && !password.isEmpty();
     }
@@ -158,6 +165,9 @@ private Q_SLOTS:
     void killRunningJob();
     void warnings();
     void slashInName();
+    void timeout_data();
+    void timeout();
+    void noTimeoutInDialogs();
     void scriptUrl_data();
     void scriptUrl();
 };
@@ -165,6 +175,7 @@ private Q_SLOTS:
 void SieveJobTest::cleanup()
 {
     SieveJob::setUiProxy(nullptr);
+    SieveJob::setTimeout(30s);
 }
 
 void SieveJobTest::listAndGet()
@@ -379,6 +390,68 @@ void SieveJobTest::slashInName()
     QSignalSpy result(SieveJob::del(server.url(u"a/b%2F"_s)), &SieveJob::result);
     QVERIFY(result.wait());
     QVERIFY(result.first().at(1).toBool());
+}
+
+void SieveJobTest::timeout_data()
+{
+    QTest::addColumn<bool>("silent");
+    QTest::newRow("connecting") << true;
+    QTest::newRow("running") << false;
+}
+
+void SieveJobTest::timeout()
+{
+    QFETCH(bool, silent);
+    FakeServer server;
+    server.silent = silent;
+    server.replies = {{"LISTSCRIPTS", QByteArray()}};
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+
+    SieveJob::setTimeout(500ms);
+    QStringList errors;
+    for (int i = 0; i < 2; ++i) {
+        connect(SieveJob::list(server.url()), &SieveJob::gotList, this, [&](SieveJob *job, bool success) {
+            QVERIFY(!success);
+            errors.append(job->errorString());
+        });
+    }
+    QTRY_COMPARE(errors.size(), 2);
+    QVERIFY2(errors.first().contains(u"respond"_s), qPrintable(errors.first()));
+    QCOMPARE(errors.last(), errors.first());
+
+    // The next job connects again.
+    SieveJob::setTimeout(30s);
+    server.silent = false;
+    server.replies = {{"LISTSCRIPTS", "OK\r\n"}};
+    QSignalSpy list(SieveJob::list(server.url()), &SieveJob::gotList);
+    QVERIFY(list.wait());
+    QVERIFY(list.first().at(1).toBool());
+    QCOMPARE(server.connections, 2);
+}
+
+void SieveJobTest::noTimeoutInDialogs()
+{
+    FakeServer server;
+    server.replies = {{"LISTSCRIPTS", "OK\r\n"}};
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    auto url = server.url();
+    url.setPassword({});
+
+    SieveJob::setTimeout(500ms);
+    Answers answers;
+    answers.password = u"secret"_s;
+    answers.delay = 1000;
+    SieveJob::setUiProxy(std::make_unique<TestUiProxy>(answers));
+    QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
+    QVERIFY(list.wait());
+    QVERIFY(list.first().at(1).toBool());
+
+    // An idle connection doesn't time out either.
+    QTest::qWait(1000);
+    QSignalSpy again(SieveJob::list(url), &SieveJob::gotList);
+    QVERIFY(again.wait());
+    QVERIFY(again.first().at(1).toBool());
+    QCOMPARE(server.connections, 1);
 }
 
 void SieveJobTest::scriptUrl_data()

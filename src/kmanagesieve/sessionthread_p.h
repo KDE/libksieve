@@ -16,8 +16,6 @@
 #include "response.h"
 #include "sasl-common.h"
 
-class QTimer;
-
 namespace KManageSieve
 {
 class Session;
@@ -51,6 +49,7 @@ Q_SIGNALS:
     void socketConnected();
     void socketDisconnected();
     void aborted();
+    void activity();
 
 private Q_SLOTS:
     void doInit();
@@ -66,7 +65,6 @@ private Q_SLOTS:
 
     void slotDataReceived();
     void slotSocketError();
-    void slotSslTimeout();
     void slotEncryptedDone();
 
 private:
@@ -89,7 +87,5 @@ private:
     QByteArray m_data;
     Response m_lastResponse;
     qint64 m_pendingQuantity = -1;
-
-    QTimer *m_sslCheck = nullptr;
 };
 } // namespace KManageSieve

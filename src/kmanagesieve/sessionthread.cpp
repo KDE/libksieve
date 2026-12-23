@@ -12,7 +12,6 @@
 
 #include <QSslCipher>
 #include <QThread>
-#include <QTimer>
 
 #include <KLocalizedString>
 
@@ -66,6 +65,10 @@ void SessionThread::doInit()
     connect(m_socket.get(), &QAbstractSocket::errorOccurred, this, &SessionThread::slotSocketError);
     connect(m_socket.get(), &QSslSocket::disconnected, this, &SessionThread::socketDisconnected);
     connect(m_socket.get(), &QSslSocket::connected, this, &SessionThread::socketConnected);
+    connect(m_socket.get(), &QSslSocket::connected, this, &SessionThread::activity);
+    connect(m_socket.get(), &QSslSocket::readyRead, this, &SessionThread::activity);
+    connect(m_socket.get(), &QSslSocket::encryptedBytesWritten, this, &SessionThread::activity);
+    connect(m_socket.get(), &QSslSocket::bytesWritten, this, &SessionThread::activity);
 }
 
 // Called in secondary thread
@@ -76,7 +79,6 @@ void SessionThread::doDestroy()
     doDisconnectFromHost(false);
     sasl_dispose(&m_sasl_conn);
     m_socket.reset();
-    delete m_sslCheck;
 
     thread()->quit();
 }
@@ -125,9 +127,6 @@ void SessionThread::doDisconnectFromHost(bool sendLogout)
     if (sendLogout) {
         doSendData("LOGOUT");
     }
-    if (m_sslCheck) {
-        m_sslCheck->stop();
-    }
     m_socket->disconnectFromHost();
 }
 
@@ -142,9 +141,6 @@ void SessionThread::doAbort()
 {
     Q_ASSERT(QThread::currentThread() == thread());
 
-    if (m_sslCheck) {
-        m_sslCheck->stop();
-    }
     m_socket->abort();
     Q_EMIT aborted();
 }
@@ -439,26 +435,10 @@ void SessionThread::doStartSsl()
     Q_ASSERT(QThread::currentThread() == thread());
 
     qCDebug(KMANAGERSIEVE_LOG) << "SessionThread::doStartSsl()";
-    if (!m_sslCheck) {
-        m_sslCheck = new QTimer(this);
-        m_sslCheck->setSingleShot(true);
-        m_sslCheck->setInterval(60 * 1000);
-        connect(m_sslCheck, &QTimer::timeout, this, &SessionThread::slotSslTimeout);
-    }
     m_socket->setProtocol(QSsl::SecureProtocols);
     m_socket->ignoreSslErrors();
     connect(m_socket.get(), &QSslSocket::encrypted, this, &SessionThread::slotEncryptedDone, Qt::UniqueConnection);
-    m_sslCheck->start();
     m_socket->startClientEncryption();
-}
-
-// Called in secondary thread
-void SessionThread::slotSslTimeout()
-{
-    Q_ASSERT(QThread::currentThread() == thread());
-
-    disconnect(m_socket.get(), &QSslSocket::encrypted, this, &SessionThread::slotEncryptedDone);
-    sslResult(false);
 }
 
 // Called in secondary thread
@@ -466,7 +446,6 @@ void SessionThread::slotEncryptedDone()
 {
     Q_ASSERT(QThread::currentThread() == thread());
 
-    m_sslCheck->stop();
     sslResult(true);
 }
 
