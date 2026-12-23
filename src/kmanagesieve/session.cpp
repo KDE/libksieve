@@ -17,6 +17,7 @@
 #include <KLocalizedString>
 #include <KMessageBox>
 #include <KPasswordDialog>
+#include <QPointer>
 #include <QRegularExpression>
 #include <QUrlQuery>
 
@@ -44,8 +45,10 @@ Session::Session(QObject *parent)
     connect(m_thread, &SessionThread::sslError, this, &Session::sslError);
     connect(m_thread, &SessionThread::sslDone, this, &Session::sslDone);
     connect(m_thread, &SessionThread::socketDisconnected, this, [this]() {
+        m_state = None;
         m_connected = false;
         m_disconnected = true;
+        failJobs();
     });
 }
 
@@ -60,6 +63,9 @@ void Session::connectToHost(const QUrl &url)
     qCDebug(KMANAGERSIEVE_LOG) << objectName() << "connect to host url: " << url;
     m_url = url;
     m_disconnected = false;
+    m_supportsStartTls = false;
+    m_saslMethods.clear();
+    m_implementation.clear();
     m_thread->connectToHost(url);
     m_state = PreTlsCapabilities;
 }
@@ -67,18 +73,44 @@ void Session::connectToHost(const QUrl &url)
 void Session::disconnectFromHost(bool sendLogout)
 {
     qCDebug(KMANAGERSIEVE_LOG) << objectName() << "sendLogout=" << sendLogout;
+    m_state = None;
+    // The jobs fail once the socket is disconnected.
     m_thread->disconnectFromHost(sendLogout);
+}
+
+void Session::failJobs()
+{
     if (m_currentJob) {
-        killJob(m_currentJob, KJob::EmitResult);
+        m_jobs.prepend(m_currentJob);
+        m_currentJob = nullptr;
     }
-    for (SieveJob *job : std::as_const(m_jobs)) {
-        killJob(job, KJob::EmitResult);
+    // Jobs can be killed or scheduled while reporting the errors.
+    const QList<QPointer<SieveJob>> jobs(m_jobs.cbegin(), m_jobs.cend());
+    for (const auto &job : jobs) {
+        if (!job || !m_jobs.removeOne(job)) {
+            continue;
+        }
+        if (job->errorString().isEmpty()) {
+            job->setErrorMessage(i18n("The connection to the Sieve server was lost."));
+        }
+        job->d->killed();
+        if (job) {
+            job->d->mCommands.clear();
+            job->deleteLater();
+        }
     }
-    deleteLater();
 }
 
 void Session::processResponse(const KManageSieve::Response &response, const QByteArray &data)
 {
+    if (response.operationResult() == Response::Bye) {
+        // Servers also say goodbye to idle clients.
+        if (m_currentJob || !m_jobs.isEmpty()) {
+            setErrorMessage(QAbstractSocket::UnknownSocketError,
+                            i18n("The server closed the connection: %1", QString::fromUtf8(data.isEmpty() ? response.action() : data)));
+        }
+        return;
+    }
     switch (m_state) {
     // should probably be refactored into a capability job
     case PreTlsCapabilities:
@@ -120,7 +152,9 @@ void Session::processResponse(const KManageSieve::Response &response, const QByt
                     m_thread->startAuthentication(requestedSaslMethod());
                 }
             } else {
-                qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Unknown action " << response.action() << ".";
+                setErrorMessage(QAbstractSocket::UnknownSocketError,
+                                i18n("The server refused the connection: %1", QString::fromUtf8(data.isEmpty() ? response.action() : data)));
+                disconnectFromHost(false);
             }
         } else if (response.key().compare("IMPLEMENTATION", Qt::CaseInsensitive) == 0) {
             m_implementation = QString::fromLatin1(response.value());
@@ -319,6 +353,9 @@ void Session::setErrorMessage(int error, const QString &msg)
     if (m_currentJob) {
         m_currentJob->setErrorMessage(msg);
     } else {
+        for (SieveJob *job : std::as_const(m_jobs)) {
+            job->setErrorMessage(msg);
+        }
         // Don't bother the user about idle timeout
         if (error != QAbstractSocket::RemoteHostClosedError && error != QAbstractSocket::SocketTimeoutError) {
             qCWarning(KMANAGERSIEVE_LOG) << objectName() << "No job for reporting this error message!" << msg << "host" << m_url.host() << "error" << error;

@@ -5,6 +5,7 @@
 
 #include <KMessageBox>
 
+#include <QApplication>
 #include <QHostAddress>
 #include <QMap>
 #include <QSignalSpy>
@@ -12,6 +13,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTest>
+#include <QTimer>
 
 using KManageSieve::SieveJob;
 using namespace Qt::Literals::StringLiterals;
@@ -66,6 +68,9 @@ class SieveJobTest : public QObject
 private Q_SLOTS:
     void initTestCase();
     void listAndGet();
+    void connectionRefused();
+    void connectionLost_data();
+    void connectionLost();
     void neverSkipsTls();
 };
 
@@ -100,6 +105,64 @@ void SieveJobTest::listAndGet()
     QCOMPARE(quoted.first().at(2).toString(), u"stop;"_s);
     QVERIFY(quoted.first().at(3).toBool());
     QCOMPARE(server.connections, 1);
+}
+
+void SieveJobTest::connectionRefused()
+{
+    FakeServer server;
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    const auto url = server.url();
+    server.close();
+
+    // The session also shows the error in a message box.
+    QTimer closeDialogs;
+    connect(&closeDialogs, &QTimer::timeout, this, [] {
+        if (auto dialog = QApplication::activeModalWidget()) {
+            dialog->close();
+        }
+    });
+    closeDialogs.start(50);
+
+    QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
+    QVERIFY(list.wait());
+    QVERIFY(!list.first().at(1).toBool());
+}
+
+void SieveJobTest::connectionLost_data()
+{
+    QTest::addColumn<QByteArray>("reply");
+    QTest::addColumn<QString>("message");
+    QTest::newRow("bye") << QByteArray("BYE \"Too busy\"\r\n") << u"Too busy"_s;
+    QTest::newRow("invalid") << QByteArray("{a}\r\n") << u"invalid"_s;
+}
+
+void SieveJobTest::connectionLost()
+{
+    QFETCH(QByteArray, reply);
+    QFETCH(QString, message);
+    FakeServer server;
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    server.replies = {{"LISTSCRIPTS", reply}};
+
+    auto job = SieveJob::list(server.url());
+    QSignalSpy destroyed(job, &QObject::destroyed);
+    QString error;
+    int failures = 0;
+    connect(job, &SieveJob::gotList, this, [&](SieveJob *failed, bool success) {
+        QVERIFY(!success);
+        error = failed->errorString();
+        ++failures;
+    });
+    QTRY_COMPARE(failures, 1);
+    QVERIFY2(error.contains(message), qPrintable(error));
+    QTRY_COMPARE(destroyed.size(), 1);
+
+    // The next job connects again.
+    server.replies = {{"LISTSCRIPTS", "OK\r\n"}};
+    QSignalSpy list(SieveJob::list(server.url()), &SieveJob::gotList);
+    QVERIFY(list.wait());
+    QVERIFY(list.first().at(1).toBool());
+    QCOMPARE(server.connections, 2);
 }
 
 void SieveJobTest::neverSkipsTls()

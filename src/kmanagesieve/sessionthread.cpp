@@ -105,7 +105,8 @@ void SessionThread::doConnectToHost(const QUrl &url)
     }
 
     m_url = url;
-    m_socket->connectToHost(url.host(), url.port() ? url.port() : 4190);
+    m_pendingQuantity = -1;
+    m_socket->connectToHost(url.host(), url.port() > 0 ? url.port() : 4190);
 }
 
 // Called in main thread
@@ -215,8 +216,14 @@ void SessionThread::slotSocketError()
 
     qCWarning(KMANAGERSIEVE_LOG) << Q_FUNC_INFO << m_socket->error() << m_socket->errorString();
 
+    const bool connected = m_socket->state() != QAbstractSocket::UnconnectedState;
     Q_EMIT error(m_socket->error(), m_socket->errorString());
-    doDisconnectFromHost(false);
+    if (connected) {
+        doDisconnectFromHost(false);
+    } else {
+        // The socket only emits disconnected() after a successful connection.
+        Q_EMIT socketDisconnected();
+    }
 }
 
 // Called in main thread

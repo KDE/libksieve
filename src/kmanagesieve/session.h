@@ -70,6 +70,9 @@ private Q_SLOTS:
     void executeNextJob();
 
 private:
+    void failJobs();
+
+private:
     SessionThread *const m_thread;
     QUrl m_url;
     QQueue<SieveJob *> m_jobs;
