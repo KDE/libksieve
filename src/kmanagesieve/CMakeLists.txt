@@ -16,8 +16,10 @@ target_sources(
         response.cpp
         session.cpp
         sessionthread.cpp
+        sessionuiproxy.cpp
         sievejob.cpp
         sessionthread_p.h
+        sessionuiproxy.h
         sievejob_p.h
         sasl-common.h
         session.h
@@ -50,9 +52,7 @@ target_link_libraries(
     PUBLIC
         KF6::CoreAddons
     PRIVATE
-        KF6::ConfigCore
         KF6::I18n
-        KF6::WidgetsAddons
         Qt::Network
         Sasl2::Sasl2
         ${extra_LIBS}
@@ -78,6 +78,7 @@ target_include_directories(KPim6KManageSieve PUBLIC "$<BUILD_INTERFACE:${libksie
 
 ecm_generate_headers(kmanagesieve_CamelCase_HEADERS
     HEADER_NAMES
+    SessionUiProxy
     SieveJob
     REQUIRED_HEADERS kmanagesieve_HEADERS
     PREFIX KManageSieve

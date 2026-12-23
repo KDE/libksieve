@@ -14,14 +14,14 @@
 
 #include <KJob>
 
-#include <functional>
+#include <memory>
 
-class QSslSocket;
 class QUrl;
 
 namespace KManageSieve
 {
 class Session;
+class SessionUiProxy;
 
 /*!
  * \brief A job to manage sieve scripts.
@@ -84,18 +84,11 @@ public:
     static SieveJob *check(const QUrl &url, const QString &script);
 
     /*!
-     * Decides whether to use the connection of \a socket despite its TLS handshake errors.
-     */
-    using SslErrorHandler = std::function<bool(const QSslSocket *socket)>;
-
-    /*!
-     * Sets the \a handler for TLS errors, called in the main thread.
-     * The thread of the socket is blocked meanwhile, so the socket can be read safely.
+     * Sets the \a proxy used by all the connections to interact with the user.
      *
-     * Connections with TLS errors are rejected when there is no handler. KSieveUi
-     * installs one that asks the user.
+     * Without a proxy, the connections that need a decision of the user fail.
      */
-    static void setSslErrorHandler(const SslErrorHandler &handler);
+    static void setUiProxy(std::unique_ptr<SessionUiProxy> proxy);
 
     /*!
      * Kills the sieve job.

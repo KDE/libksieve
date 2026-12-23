@@ -9,6 +9,7 @@
 #include "sievejob.h"
 
 #include "session.h"
+#include "sessionuiproxy.h"
 #include "sievejob_p.h"
 
 #include "kmanagersieve_debug.h"
@@ -257,9 +258,9 @@ SieveJob::~SieveJob()
     delete d;
 }
 
-void SieveJob::setSslErrorHandler(const SslErrorHandler &handler)
+void SieveJob::setUiProxy(std::unique_ptr<SessionUiProxy> proxy)
 {
-    Session::sslErrorHandler = handler;
+    Session::setUiProxy(std::move(proxy));
 }
 
 void SieveJob::kill(KJob::KillVerbosity verbosity)

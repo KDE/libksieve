@@ -65,7 +65,7 @@ endif()
 target_sources(
     KPim6KSieveUi
     PRIVATE
-        sslerrorhandler.cpp
+        sessionuiproxy.cpp
         vacation/vacationmaillineedit.cpp
         vacation/vacationeditwidget.cpp
         vacation/multiimapvacationdialog.cpp
@@ -404,7 +404,9 @@ target_link_libraries(
         KF6::Mime
         KF6::IconThemes
         KF6::IconWidgets
+        KF6::ConfigCore
         KF6::KIOWidgets
+        KF6::WidgetsAddons
         Qt::WebEngineWidgets
         KF6::I18n
         KF6::SonnetUi

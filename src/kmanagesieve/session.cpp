@@ -8,13 +8,11 @@
 #include "session.h"
 
 #include "sessionthread_p.h"
+#include "sessionuiproxy.h"
 #include "sievejob_p.h"
 
 #include "kmanagersieve_debug.h"
-#include <KAuthorized>
 #include <KLocalizedString>
-#include <KMessageBox>
-#include <KPasswordDialog>
 #include <QPointer>
 #include <QRegularExpression>
 #include <QUrlQuery>
@@ -25,7 +23,12 @@ using namespace KManageSieve;
 Q_DECLARE_METATYPE(KManageSieve::AuthDetails)
 Q_DECLARE_METATYPE(KManageSieve::Response)
 
-SieveJob::SslErrorHandler Session::sslErrorHandler;
+static std::unique_ptr<SessionUiProxy> s_uiProxy = std::make_unique<SessionUiProxy>();
+
+void Session::setUiProxy(std::unique_ptr<SessionUiProxy> proxy)
+{
+    s_uiProxy = proxy ? std::move(proxy) : std::make_unique<SessionUiProxy>();
+}
 
 Session::Session(QObject *parent)
     : QObject(parent)
@@ -122,16 +125,7 @@ void Session::processResponse(const KManageSieve::Response &response, const QByt
                         disconnectFromHost();
                         return;
                     }
-                    if (!allowUnencrypted() && QSslSocket::supportsSsl() && !m_supportsStartTls
-                        && KMessageBox::warningContinueCancel(
-                               nullptr,
-                               i18n("TLS encryption was requested, but your Sieve server does not advertise TLS in its capabilities.\n"
-                                    "You can choose to try to initiate TLS negotiations nonetheless, or cancel the operation."),
-                               i18nc("@title:window", "Sieve Server Does Not Advertise TLS"),
-                               KGuiItem(i18nc("@action:button", "&Start TLS nonetheless")),
-                               KStandardGuiItem::cancel(),
-                               u"ask_starttls_%1"_s.arg(m_url.host()))
-                            != KMessageBox::Continue) {
+                    if (!allowUnencrypted() && QSslSocket::supportsSsl() && !m_supportsStartTls && !s_uiProxy->startTlsNonetheless(m_url.host())) {
                         setErrorMessage(QAbstractSocket::UnknownSocketError, i18n("TLS encryption requested, but not supported by server."));
                         disconnectFromHost();
                         return;
@@ -284,25 +278,8 @@ QStringList Session::requestedSaslMethod() const
 
 KManageSieve::AuthDetails Session::requestAuthDetails(const QUrl &url)
 {
-    QPointer<KPasswordDialog> dlg = new KPasswordDialog(nullptr, KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowKeepPassword);
-    dlg->setRevealPasswordMode(KAuthorized::authorize(u"lineedit_reveal_password"_s) ? KPassword::RevealMode::OnlyNew : KPassword::RevealMode::Never);
-    dlg->setUsername(url.userName());
-    dlg->setPassword(url.password());
-    dlg->setKeepPassword(true);
-    dlg->setWindowTitle(i18nc("@title:window", "Sieve Authentication Details"));
-    dlg->addCommentLine(QString(),
-                        i18n("Please enter your authentication details for your sieve account \"%1\""
-                             " (usually the same as your email password):",
-                             url.host()));
-
-    AuthDetails ad;
-    ad.valid = false;
-    if (dlg->exec()) {
-        ad.username = dlg->username();
-        ad.password = dlg->password();
-        ad.valid = true;
-    }
-    delete dlg;
+    AuthDetails ad{url.userName(), url.password(), false};
+    ad.valid = s_uiProxy->requestCredentials(url.host(), ad.username, ad.password);
     return ad;
 }
 
@@ -316,16 +293,18 @@ void Session::authenticationDone()
 
 void Session::sslError(const QSslSocket *socket)
 {
-    if (!sslErrorHandler) {
-        QStringList messages;
-        const auto errors = socket->sslHandshakeErrors();
-        for (const auto &error : errors) {
-            messages.append(error.errorString());
-        }
-        setErrorMessage(QAbstractSocket::SslHandshakeFailedError, i18n("The identity of the server could not be verified:\n%1", messages.join(u'\n')));
-    } else if (sslErrorHandler(socket)) {
+    if (s_uiProxy->ignoreSslErrors(socket)) {
         sslDone();
         return;
+    }
+    QStringList messages;
+    const auto errors = socket->sslHandshakeErrors();
+    for (const auto &error : errors) {
+        messages.append(error.errorString());
+    }
+    // Only for the jobs, the user already knows when rejecting the certificate.
+    for (SieveJob *job : std::as_const(m_jobs)) {
+        job->setErrorMessage(i18n("The identity of the server could not be verified:\n%1", messages.join(u'\n')));
     }
     m_thread->disconnectFromHost(true);
 }
@@ -353,7 +332,7 @@ void Session::setErrorMessage(int error, const QString &msg)
         // Don't bother the user about idle timeout
         if (error != QAbstractSocket::RemoteHostClosedError && error != QAbstractSocket::SocketTimeoutError) {
             qCWarning(KMANAGERSIEVE_LOG) << objectName() << "No job for reporting this error message!" << msg << "host" << m_url.host() << "error" << error;
-            KMessageBox::error(nullptr, i18n("The Sieve server on %1 has reported an error:\n%2", m_url.host(), msg), i18nc("@title:window", "Sieve Manager"));
+            s_uiProxy->showError(m_url.host(), msg);
         }
     }
 }

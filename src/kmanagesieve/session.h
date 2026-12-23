@@ -8,7 +8,6 @@
 #pragma once
 
 #include "response.h"
-#include "sievejob.h"
 
 #include <KJob>
 #include <QObject>
@@ -16,9 +15,15 @@
 #include <QStringList>
 #include <QUrl>
 
+#include <memory>
+
+class QSslSocket;
+
 namespace KManageSieve
 {
 class SessionThread;
+class SessionUiProxy;
+class SieveJob;
 
 struct AuthDetails {
     QString username;
@@ -51,7 +56,7 @@ public:
      */
     [[nodiscard]] bool disconnected() const;
 
-    static SieveJob::SslErrorHandler sslErrorHandler;
+    static void setUiProxy(std::unique_ptr<SessionUiProxy> proxy);
 
 private:
     [[nodiscard]] bool requestCapabilitiesAfterStartTls() const;

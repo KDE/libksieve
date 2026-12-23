@@ -2,21 +2,17 @@
 // SPDX-License-Identifier: LGPL-2.0-or-later
 
 #include "../sievejob.h"
+#include "../sessionuiproxy.h"
 
-#include <KMessageBox>
-
-#include <QApplication>
 #include <QHostAddress>
 #include <QMap>
 #include <QSignalSpy>
 #include <QSslCertificate>
 #include <QSslKey>
 #include <QSslSocket>
-#include <QStandardPaths>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTest>
-#include <QTimer>
 
 using KManageSieve::SieveJob;
 using namespace Qt::Literals::StringLiterals;
@@ -101,33 +97,69 @@ protected:
     }
 };
 
+struct Answers {
+    bool ignoreSslErrors = false;
+    bool startTls = false;
+    QString password;
+    int sslErrors = 0;
+    int credentials = 0;
+    QStringList errors;
+};
+
+class TestUiProxy : public KManageSieve::SessionUiProxy
+{
+public:
+    explicit TestUiProxy(Answers &answers)
+        : m_answers(answers)
+    {
+    }
+
+    bool ignoreSslErrors(const QSslSocket *socket) override
+    {
+        ++m_answers.sslErrors;
+        return m_answers.ignoreSslErrors && socket->peerName() == "127.0.0.1"_L1 && socket->peerCertificate() == QSslCertificate(certificate)
+            && !socket->sslHandshakeErrors().isEmpty();
+    }
+
+    bool startTlsNonetheless(const QString &) override
+    {
+        return m_answers.startTls;
+    }
+
+    bool requestCredentials(const QString &, QString &username, QString &password) override
+    {
+        ++m_answers.credentials;
+        password = m_answers.password;
+        return !username.isEmpty() && !password.isEmpty();
+    }
+
+    void showError(const QString &, const QString &message) override
+    {
+        m_answers.errors.append(message);
+    }
+
+private:
+    Answers &m_answers;
+};
+
 class SieveJobTest : public QObject
 {
     Q_OBJECT
 
 private Q_SLOTS:
-    void initTestCase();
+    void cleanup();
     void listAndGet();
     void connectionRefused();
     void connectionLost_data();
     void connectionLost();
     void neverSkipsTls();
     void certificateErrors();
+    void credentials();
 };
 
-void SieveJobTest::initTestCase()
+void SieveJobTest::cleanup()
 {
-    QStandardPaths::setTestModeEnabled(true);
-
-    // The session also shows errors in a message box.
-    auto closeDialogs = new QTimer(this);
-    connect(closeDialogs, &QTimer::timeout, this, [] {
-        if (auto dialog = QApplication::activeModalWidget()) {
-            qInfo() << "Closing" << dialog->windowTitle();
-            dialog->close();
-        }
-    });
-    closeDialogs->start(50);
+    SieveJob::setUiProxy(nullptr);
 }
 
 void SieveJobTest::listAndGet()
@@ -165,9 +197,12 @@ void SieveJobTest::connectionRefused()
     const auto url = server.url();
     server.close();
 
+    Answers answers;
+    SieveJob::setUiProxy(std::make_unique<TestUiProxy>(answers));
     QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
     QVERIFY(list.wait());
     QVERIFY(!list.first().at(1).toBool());
+    QCOMPARE(answers.errors.size(), 1);
 }
 
 void SieveJobTest::connectionLost_data()
@@ -213,8 +248,15 @@ void SieveJobTest::neverSkipsTls()
     QVERIFY(server.listen(QHostAddress::LocalHost));
     server.replies = {{"STARTTLS", QByteArray()}};
 
-    // Choose to start TLS although the server doesn't advertise it.
-    KMessageBox::saveDontShowAgainContinue(u"ask_starttls_127.0.0.1"_s);
+    // Rejected without a proxy
+    QSignalSpy list(SieveJob::list(server.url({}, false)), &SieveJob::gotList);
+    QVERIFY(list.wait());
+    QVERIFY(!list.first().at(1).toBool());
+    QVERIFY(!server.requests.contains("STARTTLS"));
+    server.requests.clear();
+
+    Answers answers{.startTls = true};
+    SieveJob::setUiProxy(std::make_unique<TestUiProxy>(answers));
     SieveJob::list(server.url({}, false));
     QTRY_VERIFY(!server.requests.isEmpty());
     QCOMPARE(server.requests, QList<QByteArray>{"STARTTLS"});
@@ -228,34 +270,58 @@ void SieveJobTest::certificateErrors()
     QVERIFY(server.listen(QHostAddress::LocalHost));
     const auto url = server.url({}, false);
 
-    // Rejected without a handler
-    QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
-    QVERIFY(list.wait());
-    QVERIFY(!list.first().at(1).toBool());
+    // Rejected without a proxy
+    QString error;
+    bool finished = false;
+    connect(SieveJob::list(url), &SieveJob::gotList, this, [&](SieveJob *job, bool success) {
+        QVERIFY(!success);
+        error = job->errorString();
+        finished = true;
+    });
+    QTRY_VERIFY(finished);
+    QVERIFY2(error.contains(u"identity"_s), qPrintable(error));
     QVERIFY(!server.requests.contains("LISTSCRIPTS"));
 
-    bool accept = false;
-    int calls = 0;
-    SieveJob::setSslErrorHandler([&](const QSslSocket *socket) {
-        ++calls;
-        return accept && socket->peerName() == "127.0.0.1"_L1 && socket->peerCertificate() == QSslCertificate(certificate)
-            && !socket->sslHandshakeErrors().isEmpty();
-    });
+    Answers answers;
+    SieveJob::setUiProxy(std::make_unique<TestUiProxy>(answers));
     QSignalSpy rejected(SieveJob::list(url), &SieveJob::gotList);
     QVERIFY(rejected.wait());
     QVERIFY(!rejected.first().at(1).toBool());
-    QCOMPARE(calls, 1);
+    QCOMPARE(answers.sslErrors, 1);
+    QVERIFY(answers.errors.isEmpty());
     QVERIFY(!server.requests.contains("LISTSCRIPTS"));
 
-    accept = true;
+    answers.ignoreSslErrors = true;
     QSignalSpy accepted(SieveJob::list(url), &SieveJob::gotList);
     QVERIFY(accepted.wait());
     QVERIFY(accepted.first().at(1).toBool());
     QCOMPARE(accepted.first().at(2).toStringList(), QStringList{u"main"_s});
-    QCOMPARE(calls, 2);
-    SieveJob::setSslErrorHandler({});
+    QCOMPARE(answers.sslErrors, 2);
 }
 
-QTEST_MAIN(SieveJobTest)
+void SieveJobTest::credentials()
+{
+    FakeServer server;
+    server.replies = {{"LISTSCRIPTS", "OK\r\n"}};
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    auto url = server.url();
+    url.setPassword({});
+
+    // Fails without a proxy
+    QSignalSpy failed(SieveJob::list(url), &SieveJob::gotList);
+    QVERIFY(failed.wait());
+    QVERIFY(!failed.first().at(1).toBool());
+    QVERIFY(!server.requests.contains("LISTSCRIPTS"));
+
+    Answers answers{.password = u"secret"_s};
+    SieveJob::setUiProxy(std::make_unique<TestUiProxy>(answers));
+    QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
+    QVERIFY(list.wait());
+    QVERIFY(list.first().at(1).toBool());
+    QCOMPARE(answers.credentials, 1);
+    QVERIFY(server.requests.contains("AUTHENTICATE \"PLAIN\" \"" + QByteArray("test\0test\0secret", 16).toBase64() + '"'));
+}
+
+QTEST_GUILESS_MAIN(SieveJobTest)
 
 #include "sievejobtest.moc"
