@@ -6,6 +6,7 @@
 #include "ksieve_export.h"
 
 #include <QByteArray>
+#include <QDate>
 #include <QList>
 #include <QString>
 #include <QStringList>
@@ -57,6 +58,7 @@ struct KSIEVE_EXPORT Rule {
     bool editable = true;
     bool enabled = true;
     bool matchAll = true;
+    /*! The rule applies to all messages if empty. */
     QList<Condition> conditions = {};
 
     bool markRead = false;
@@ -77,6 +79,12 @@ struct KSIEVE_EXPORT Rule {
     QStringList replyAddresses = {};
     /*! Minimum number of days between two replies to the same sender, 0 for the default of the server. */
     int replyDays = 0;
+    /*!
+     * First and last day of the automatic reply, in the time zone of the server. Null if unlimited,
+     * only used by rules without conditions.
+     */
+    QDate startDate = {};
+    QDate endDate = {};
 
     /*! Comments preceding the rule, without the name. */
     QByteArray comment = {};

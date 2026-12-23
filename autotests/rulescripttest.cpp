@@ -64,6 +64,16 @@ void RuleScriptTest::roundTrip_data()
                                    .replySubject = u"Away"_s,
                                    .replyAddresses = {u"a@kde.org"_s},
                                    .replyDays = 7};
+    for (const bool enabled : {true, false}) {
+        const Rule reply{.enabled = enabled, .continueProcessing = true, .replyMessage = u"Away"_s};
+        auto limited = reply;
+        QTest::addRow("always reply enabled %d", enabled) << reply;
+        limited.endDate = QDate(2027, 1, 2);
+        QTest::addRow("reply until enabled %d", enabled) << limited;
+        limited.startDate = QDate(2026, 12, 24);
+        QTest::addRow("reply period enabled %d", enabled) << limited;
+    }
+    QTest::newRow("all messages") << Rule{.folder = u"Archive"_s};
 }
 
 void RuleScriptTest::roundTrip()
@@ -79,7 +89,9 @@ void RuleScriptTest::roundTrip()
     QCOMPARE(result.name, rule.name);
     QCOMPARE(result.enabled, rule.enabled);
     QCOMPARE(result.conditions, rule.conditions);
-    QVERIFY(rule.conditions.size() == 1 || result.matchAll == rule.matchAll);
+    QCOMPARE(result.startDate, rule.startDate);
+    QCOMPARE(result.endDate, rule.endDate);
+    QVERIFY(rule.conditions.size() <= 1 || result.matchAll == rule.matchAll);
     QCOMPARE(result.markRead, rule.markRead);
     QCOMPARE(result.flag, rule.flag);
     QCOMPARE(result.discard, rule.discard);
@@ -174,6 +186,11 @@ void RuleScriptTest::customRules_data()
     QTest::newRow("fileinto tag") << u"if header :contains \"subject\" \"a\" { fileinto :copy \"x\"; }"_s << 1;
     QTest::newRow("two values") << u"if header :contains \"subject\" [\"a\", \"b\"] { stop; }"_s << 1;
     QTest::newRow("regex") << u"if header :regex \"subject\" \"a*\" { stop; }"_s << 1;
+    QTest::newRow("date without reply") << u"if currentdate :value \"ge\" \"date\" \"2026-12-24\" { stop; }"_s << 1;
+    QTest::newRow("date and condition")
+        << u"if allof (currentdate :value \"ge\" \"date\" \"2026-12-24\", header :is \"subject\" \"a\") { vacation \"away\"; }"_s << 1;
+    QTest::newRow("time zone") << u"if currentdate :zone \"+0100\" :value \"ge\" \"date\" \"2026-12-24\" { vacation \"away\"; }"_s << 1;
+    QTest::newRow("invalid date") << u"if currentdate :value \"ge\" \"date\" \"2026-13-24\" { vacation \"away\"; }"_s << 1;
     QTest::newRow("size") << u"if size :over 100K { stop; }"_s << 1;
     QTest::newRow("nested anyof") << u"if allof (anyof (header :is \"subject\" \"a\", header :is \"subject\" \"b\")) { stop; }"_s << 1;
 }

@@ -417,8 +417,44 @@ bool parseReply(const Node &command, Rule &rule)
     return !rule.replyMessage.isEmpty();
 }
 
+bool parseDate(const Node &test, Rule &rule)
+{
+    const auto arguments = test.identifier == "currentdate"_L1 ? testArguments(test) : std::nullopt;
+    if (!arguments || arguments->tags != QStringList{u"value"_s} || arguments->strings.size() != 3
+        || std::ranges::any_of(arguments->strings, [](const QStringList &values) {
+               return values.size() != 1;
+           })) {
+        return false;
+    }
+    const auto comparison = arguments->strings[0].first().toLower();
+    const auto date = QDate::fromString(arguments->strings[2].first(), u"yyyy-MM-dd"_s);
+    if (arguments->strings[1].first().compare("date"_L1, Qt::CaseInsensitive) != 0 || !date.isValid()) {
+        return false;
+    }
+    if (comparison == "ge"_L1 && rule.startDate.isNull()) {
+        rule.startDate = date;
+        return true;
+    }
+    if (comparison == "le"_L1 && rule.endDate.isNull()) {
+        rule.endDate = date;
+        return true;
+    }
+    return false;
+}
+
 bool parseTests(const Node &test, Rule &rule)
 {
+    if (test.identifier == "true"_L1) {
+        return test.arguments.isEmpty() && test.tests.isEmpty();
+    }
+    if (test.identifier == "currentdate"_L1) {
+        return parseDate(test, rule);
+    }
+    if (test.identifier == "allof"_L1 && test.arguments.isEmpty() && !test.tests.isEmpty() && test.tests.first().identifier == "currentdate"_L1) {
+        return std::ranges::all_of(test.tests, [&rule](const Node &child) {
+            return parseDate(child, rule);
+        });
+    }
     if (const auto condition = parseCondition(test)) {
         rule.conditions = {*condition};
         return true;
@@ -484,7 +520,7 @@ bool parseActions(const QList<Node> &commands, Rule &rule)
             return false;
         }
     }
-    return true;
+    return !rule.replyMessage.isEmpty() || (rule.startDate.isNull() && rule.endDate.isNull());
 }
 
 bool parseRule(const Node &command, Rule &rule)
@@ -546,6 +582,9 @@ QStringList Rule::requiredExtensions() const
     if (!replyMessage.isEmpty()) {
         result.append(u"vacation"_s);
     }
+    if (conditions.isEmpty() && (!startDate.isNull() || !endDate.isNull())) {
+        result.append({u"date"_s, u"relational"_s});
+    }
     return result;
 }
 
@@ -602,6 +641,15 @@ QByteArray Rule::toSieve() const
         }
         tests.append(negated ? "not " + test : test);
     }
+    if (conditions.isEmpty()) {
+        if (!startDate.isNull()) {
+            tests.append("currentdate :value \"ge\" \"date\" " + quoted(startDate.toString(Qt::ISODate)));
+        }
+        if (!endDate.isNull()) {
+            tests.append("currentdate :value \"le\" \"date\" " + quoted(endDate.toString(Qt::ISODate)));
+        }
+    }
+    const QByteArray test = tests.isEmpty() ? "true"_ba : (matchAll || conditions.isEmpty() ? "allof (" : "anyof (") + tests.join(", ") + ')';
 
     QByteArray result;
     if (!comment.isEmpty()) {
@@ -610,7 +658,7 @@ QByteArray Rule::toSieve() const
     if (!name.isEmpty()) {
         result += "# rule:[" + QString(name).replace(u'\n', u' ').remove(u'\r').toUtf8() + "]\n";
     }
-    result += (enabled ? "if " : "if false # ") + QByteArray(matchAll ? "allof (" : "anyof (") + tests.join(", ") + ")\n{\n";
+    result += (enabled ? "if " : "if false # ") + test + "\n{\n";
     QStringList flags;
     if (markRead) {
         flags.append(u"\\Seen"_s);
