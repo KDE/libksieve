@@ -36,7 +36,7 @@ public:
 
     void sendData(const QByteArray &data);
 
-    void startAuthentication();
+    void startAuthentication(const QStringList &mechanisms);
     void continueAuthentication(const Response &response, const QByteArray &data);
 
     void startSsl();
@@ -57,7 +57,8 @@ private Q_SLOTS:
     void doConnectToHost(const QUrl &url);
     void doDisconnectFromHost(bool sendLogout);
     void doSendData(const QByteArray &data);
-    void doStartAuthentication();
+    void write(const QByteArray &data);
+    void doStartAuthentication(const QStringList &mechanisms);
     void doContinueAuthentication(const KManageSieve::Response &response, const QByteArray &data);
     void doStartSsl();
 
@@ -81,6 +82,8 @@ private:
     sasl_conn_t *m_sasl_conn = nullptr;
     sasl_interact_t *m_sasl_client_interact = nullptr;
 
+    QByteArray m_authUsername;
+    QByteArray m_authPassword;
     QByteArray m_data;
     Response m_lastResponse;
     qint64 m_pendingQuantity = -1;

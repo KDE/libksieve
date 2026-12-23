@@ -113,11 +113,11 @@ void Session::processResponse(const KManageSieve::Response &response, const QByt
                         sendData("STARTTLS");
                     } else {
                         m_state = Authenticating;
-                        m_thread->startAuthentication();
+                        m_thread->startAuthentication(requestedSaslMethod());
                     }
                 } else {
                     m_state = Authenticating;
-                    m_thread->startAuthentication();
+                    m_thread->startAuthentication(requestedSaslMethod());
                 }
             } else {
                 qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Unknown action " << response.action() << ".";

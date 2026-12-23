@@ -20,7 +20,6 @@
 #include <KIO/Job>
 
 #include "sasl-common.h"
-#include <cstring> // strlen()
 
 using namespace KManageSieve;
 
@@ -78,6 +77,7 @@ void SessionThread::doDestroy()
     Q_ASSERT(QThread::currentThread() == thread());
 
     doDisconnectFromHost(false);
+    sasl_dispose(&m_sasl_conn);
     m_socket.reset();
     delete m_sslCheck;
 
@@ -150,6 +150,12 @@ void SessionThread::doSendData(const QByteArray &data)
     Q_ASSERT(QThread::currentThread() == thread());
 
     qCDebug(KMANAGERSIEVE_LOG) << "C: " << data;
+    write(data);
+}
+
+// Called in secondary thread, directly for the credentials which must not be logged
+void SessionThread::write(const QByteArray &data)
+{
     m_socket->write(data);
     m_socket->write("\r\n");
 }
@@ -214,9 +220,14 @@ void SessionThread::slotSocketError()
 }
 
 // Called in main thread
-void SessionThread::startAuthentication()
+void SessionThread::startAuthentication(const QStringList &mechanisms)
 {
-    QMetaObject::invokeMethod(this, &SessionThread::doStartAuthentication, Qt::QueuedConnection);
+    QMetaObject::invokeMethod(
+        this,
+        [this, mechanisms]() {
+            doStartAuthentication(mechanisms);
+        },
+        Qt::QueuedConnection);
 }
 
 // Called in secondary thread
@@ -227,12 +238,12 @@ void SessionThread::handleSaslAuthError()
 }
 
 // Called in secondary thread
-void SessionThread::doStartAuthentication()
+void SessionThread::doStartAuthentication(const QStringList &mechanisms)
 {
     Q_ASSERT(QThread::currentThread() == thread());
 
     int result;
-    m_sasl_conn = nullptr;
+    sasl_dispose(&m_sasl_conn);
     m_sasl_client_interact = nullptr;
     const char *out = nullptr;
     uint outlen;
@@ -245,12 +256,7 @@ void SessionThread::doStartAuthentication()
     }
 
     do {
-        result = sasl_client_start(m_sasl_conn,
-                                   m_session->requestedSaslMethod().join(u' ').toLatin1().constData(),
-                                   &m_sasl_client_interact,
-                                   &out,
-                                   &outlen,
-                                   &mechusing);
+        result = sasl_client_start(m_sasl_conn, mechanisms.join(u' ').toLatin1().constData(), &m_sasl_client_interact, &out, &outlen, &mechusing);
         if (result == SASL_INTERACT) {
             if (!saslInteract(m_sasl_client_interact)) {
                 handleSaslAuthError();
@@ -275,7 +281,7 @@ void SessionThread::doStartAuthentication()
         authCommand += challenge;
         authCommand += '\"';
     }
-    doSendData(authCommand);
+    write(authCommand);
 }
 
 // Called in main thread
@@ -290,8 +296,10 @@ void SessionThread::doContinueAuthentication(const Response &response, const QBy
     Q_ASSERT(QThread::currentThread() == thread());
 
     if (response.operationResult() == Response::Other) {
-        if (!saslClientStep(data)) {
+        const auto challenge = response.type() == Response::KeyValuePair ? response.key() : data;
+        if (!saslClientStep(challenge)) {
             handleSaslAuthError();
+            sasl_dispose(&m_sasl_conn);
             return;
         }
     } else {
@@ -303,7 +311,7 @@ void SessionThread::doContinueAuthentication(const Response &response, const QBy
             Q_EMIT error(QAbstractSocket::UnknownSocketError,
                          KIO::buildErrorString(KIO::ERR_CANNOT_AUTHENTICATE,
                                                i18n("Authentication failed.\nMost likely the password is wrong.\nThe server responded:\n%1",
-                                                    QString::fromLatin1(response.action()))));
+                                                    QString::fromUtf8(response.action()))));
             doDisconnectFromHost(true);
         }
     }
@@ -340,6 +348,8 @@ bool SessionThread::saslInteract(void *in)
         }
     }
 
+    m_authUsername = m_url.userName().toUtf8();
+    m_authPassword = m_url.password().toUtf8();
     interact = (sasl_interact_t *)in;
     while (interact->id != SASL_CB_LIST_END) {
         qCDebug(KMANAGERSIEVE_LOG) << "SASL_INTERACT id: " << interact->id;
@@ -347,21 +357,13 @@ bool SessionThread::saslInteract(void *in)
         case SASL_CB_USER:
         case SASL_CB_AUTHNAME:
             qCDebug(KMANAGERSIEVE_LOG) << "SASL_CB_[AUTHNAME|USER]: '" << m_url.userName() << "'";
-            interact->result = strdup(m_url.userName().toUtf8().constData());
-            if (interact->result) {
-                interact->len = strlen((const char *)interact->result);
-            } else {
-                interact->len = 0;
-            }
+            interact->result = m_authUsername.constData();
+            interact->len = m_authUsername.size();
             break;
         case SASL_CB_PASS:
             qCDebug(KMANAGERSIEVE_LOG) << "SASL_CB_PASS: [hidden] ";
-            interact->result = strdup(m_url.password().toUtf8().constData());
-            if (interact->result) {
-                interact->len = strlen((const char *)interact->result);
-            } else {
-                interact->len = 0;
-            }
+            interact->result = m_authPassword.constData();
+            interact->len = m_authPassword.size();
             break;
         default:
             interact->result = nullptr;
@@ -390,7 +392,6 @@ bool SessionThread::saslClientStep(const QByteArray &challenge)
                                   &outlen);
         if (result == SASL_INTERACT) {
             if (!saslInteract(m_sasl_client_interact)) {
-                sasl_dispose(&m_sasl_conn);
                 return false;
             }
         }
@@ -399,11 +400,10 @@ bool SessionThread::saslClientStep(const QByteArray &challenge)
     qCDebug(KMANAGERSIEVE_LOG) << "sasl_client_step: " << result;
     if (result != SASL_CONTINUE && result != SASL_OK) {
         qCDebug(KMANAGERSIEVE_LOG) << "sasl_client_step failed with: " << result << QString::fromUtf8(sasl_errdetail(m_sasl_conn));
-        sasl_dispose(&m_sasl_conn);
         return false;
     }
 
-    doSendData('\"' + QByteArray::fromRawData(out, outlen).toBase64() + '\"');
+    write('\"' + QByteArray::fromRawData(out, outlen).toBase64() + '\"');
     return true;
 }
 
