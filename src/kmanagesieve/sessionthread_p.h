@@ -11,7 +11,6 @@
 #include <QUrl>
 #include <memory>
 
-#include <KSslErrorUiData>
 #include <QSslSocket>
 
 #include "response.h"
@@ -46,7 +45,7 @@ Q_SIGNALS:
     void error(int errorCode, const QString &error);
     void authenticationDone();
     void sslDone();
-    void sslError(const KSslErrorUiData &data);
+    void sslError(const QSslSocket *socket);
 
     void socketConnected();
     void socketDisconnected();

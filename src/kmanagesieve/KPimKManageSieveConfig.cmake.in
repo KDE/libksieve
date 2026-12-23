@@ -5,7 +5,7 @@
 
 include(CMakeFindDependencyMacro)
 find_dependency(
-    KF6SyntaxHighlighting
+    KF6CoreAddons
     "@KF_MIN_VERSION@"
 )
 

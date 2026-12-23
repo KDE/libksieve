@@ -257,6 +257,11 @@ SieveJob::~SieveJob()
     delete d;
 }
 
+void SieveJob::setSslErrorHandler(const SslErrorHandler &handler)
+{
+    Session::sslErrorHandler = handler;
+}
+
 void SieveJob::kill(KJob::KillVerbosity verbosity)
 {
     if (d->mCommands.isEmpty()) {

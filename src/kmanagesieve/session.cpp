@@ -12,8 +12,6 @@
 
 #include "kmanagersieve_debug.h"
 #include <KAuthorized>
-#include <KIO/AuthInfo>
-#include <KIO/SslUi>
 #include <KLocalizedString>
 #include <KMessageBox>
 #include <KPasswordDialog>
@@ -26,7 +24,8 @@ using namespace KManageSieve;
 
 Q_DECLARE_METATYPE(KManageSieve::AuthDetails)
 Q_DECLARE_METATYPE(KManageSieve::Response)
-Q_DECLARE_METATYPE(KSslErrorUiData)
+
+SieveJob::SslErrorHandler Session::sslErrorHandler;
 
 Session::Session(QObject *parent)
     : QObject(parent)
@@ -34,7 +33,6 @@ Session::Session(QObject *parent)
 {
     qRegisterMetaType<KManageSieve::AuthDetails>();
     qRegisterMetaType<KManageSieve::Response>();
-    qRegisterMetaType<KSslErrorUiData>();
 
     static int counter = 0;
     setObjectName(QLatin1StringView("session") + QString::number(++counter));
@@ -42,7 +40,7 @@ Session::Session(QObject *parent)
     connect(m_thread, &SessionThread::responseReceived, this, &Session::processResponse);
     connect(m_thread, &SessionThread::error, this, &Session::setErrorMessage);
     connect(m_thread, &SessionThread::authenticationDone, this, &Session::authenticationDone);
-    connect(m_thread, &SessionThread::sslError, this, &Session::sslError);
+    connect(m_thread, &SessionThread::sslError, this, &Session::sslError, Qt::BlockingQueuedConnection);
     connect(m_thread, &SessionThread::sslDone, this, &Session::sslDone);
     connect(m_thread, &SessionThread::socketDisconnected, this, [this]() {
         m_state = None;
@@ -286,26 +284,16 @@ QStringList Session::requestedSaslMethod() const
 
 KManageSieve::AuthDetails Session::requestAuthDetails(const QUrl &url)
 {
-    KIO::AuthInfo ai;
-    ai.url = url;
-    ai.username = url.userName();
-    ai.password = url.password();
-    ai.keepPassword = true;
-    ai.caption = i18n("Sieve Authentication Details");
-    ai.comment = i18n(
-        "Please enter your authentication details for your sieve account \"%1\""
-        " (usually the same as your email password):",
-        url.host());
-
     QPointer<KPasswordDialog> dlg = new KPasswordDialog(nullptr, KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowKeepPassword);
     dlg->setRevealPasswordMode(KAuthorized::authorize(u"lineedit_reveal_password"_s) ? KPassword::RevealMode::OnlyNew : KPassword::RevealMode::Never);
-    dlg->setUsername(ai.username);
-    dlg->setPassword(ai.password);
-    dlg->setKeepPassword(ai.keepPassword);
-    dlg->setPrompt(ai.prompt);
-    dlg->setUsernameReadOnly(ai.readOnly);
-    dlg->setWindowTitle(ai.caption);
-    dlg->addCommentLine(ai.commentLabel, ai.comment);
+    dlg->setUsername(url.userName());
+    dlg->setPassword(url.password());
+    dlg->setKeepPassword(true);
+    dlg->setWindowTitle(i18nc("@title:window", "Sieve Authentication Details"));
+    dlg->addCommentLine(QString(),
+                        i18n("Please enter your authentication details for your sieve account \"%1\""
+                             " (usually the same as your email password):",
+                             url.host()));
 
     AuthDetails ad;
     ad.valid = false;
@@ -326,14 +314,20 @@ void Session::authenticationDone()
     QMetaObject::invokeMethod(this, &Session::executeNextJob, Qt::QueuedConnection);
 }
 
-void Session::sslError(const KSslErrorUiData &data)
+void Session::sslError(const QSslSocket *socket)
 {
-    const bool ignore = KIO::SslUi::askIgnoreSslErrors(data);
-    if (ignore) {
+    if (!sslErrorHandler) {
+        QStringList messages;
+        const auto errors = socket->sslHandshakeErrors();
+        for (const auto &error : errors) {
+            messages.append(error.errorString());
+        }
+        setErrorMessage(QAbstractSocket::SslHandshakeFailedError, i18n("The identity of the server could not be verified:\n%1", messages.join(u'\n')));
+    } else if (sslErrorHandler(socket)) {
         sslDone();
-    } else {
-        m_thread->disconnectFromHost(true);
+        return;
     }
+    m_thread->disconnectFromHost(true);
 }
 
 void Session::sslDone()

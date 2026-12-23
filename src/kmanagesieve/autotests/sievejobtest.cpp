@@ -9,6 +9,9 @@
 #include <QHostAddress>
 #include <QMap>
 #include <QSignalSpy>
+#include <QSslCertificate>
+#include <QSslKey>
+#include <QSslSocket>
 #include <QStandardPaths>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -17,6 +20,26 @@
 
 using KManageSieve::SieveJob;
 using namespace Qt::Literals::StringLiterals;
+
+static const QByteArray certificate = R"(-----BEGIN CERTIFICATE-----
+MIIBjzCCATWgAwIBAgIUX2TRsOKjWWw7fgiaRX00iGuDsxMwCgYIKoZIzj0EAwIw
+HDEaMBgGA1UEAwwRc2lldmUuZXhhbXBsZS5vcmcwIBcNMjYxMjIzMDg0NDAwWhgP
+MjEyNjExMjkwODQ0MDBaMBwxGjAYBgNVBAMMEXNpZXZlLmV4YW1wbGUub3JnMFkw
+EwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEzkD7T4sur6nwmI2ZsxPpe58ZjathNqes
+u/0zPHYiSIblUGrf2I41mt3UJ50S4gPgcKHgcai8umFJz3JuRzZtzqNTMFEwHQYD
+VR0OBBYEFBgapeS3wjpd6nURwBIXTFnbCqx1MB8GA1UdIwQYMBaAFBgapeS3wjpd
+6nURwBIXTFnbCqx1MA8GA1UdEwEB/wQFMAMBAf8wCgYIKoZIzj0EAwIDSAAwRQIg
+DIe7HZWwi9Zb7No5HZ8wOVRXm54+PQ9T0hDtSizxSB0CIQD/XdFIkJNyjbjOK/WK
+ImuzWcwleDTRazV6Lqh4O1T8pQ==
+-----END CERTIFICATE-----
+)";
+
+static const QByteArray privateKey = R"(-----BEGIN PRIVATE KEY-----
+MIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgXBdW+xfzWjQDvl2W
+vb4vh2w6O8t0h66ChmQAhXWbwiChRANCAATOQPtPiy6vqfCYjZmzE+l7nxmNq2E2
+p6y7/TM8diJIhuVQat/YjjWa3dQnnRLiA+BwoeBxqLy6YUnPcm5HNm3O
+-----END PRIVATE KEY-----
+)";
 
 class FakeServer : public QTcpServer
 {
@@ -27,13 +50,21 @@ public:
     {
         connect(this, &QTcpServer::newConnection, this, [this] {
             ++connections;
-            auto socket = nextPendingConnection();
-            socket->write("\"SASL\" \"PLAIN\"\r\nOK\r\n");
+            auto socket = static_cast<QSslSocket *>(nextPendingConnection());
+            socket->write(tls ? "\"STARTTLS\"\r\nOK\r\n" : "\"SASL\" \"PLAIN\"\r\nOK\r\n");
+            connect(socket, &QSslSocket::encrypted, this, [socket] {
+                socket->write("\"SASL\" \"PLAIN\"\r\nOK\r\n");
+            });
             connect(socket, &QTcpSocket::readyRead, this, [this, socket] {
                 while (socket->canReadLine()) {
                     const auto line = socket->readLine().trimmed();
                     requests.append(line);
-                    if (line.startsWith("AUTHENTICATE")) {
+                    if (tls && line == "STARTTLS") {
+                        socket->write("OK\r\n");
+                        socket->setLocalCertificate(QSslCertificate(certificate));
+                        socket->setPrivateKey(QSslKey(privateKey, QSsl::Ec));
+                        socket->startServerEncryption();
+                    } else if (line.startsWith("AUTHENTICATE")) {
                         socket->write("OK\r\n");
                     } else if (replies.contains(line)) {
                         socket->write(replies.value(line));
@@ -56,9 +87,18 @@ public:
         return url;
     }
 
+    bool tls = false;
     int connections = 0;
     QList<QByteArray> requests;
     QMap<QByteArray, QByteArray> replies;
+
+protected:
+    void incomingConnection(qintptr handle) override
+    {
+        auto socket = new QSslSocket(this);
+        socket->setSocketDescriptor(handle);
+        addPendingConnection(socket);
+    }
 };
 
 class SieveJobTest : public QObject
@@ -72,11 +112,22 @@ private Q_SLOTS:
     void connectionLost_data();
     void connectionLost();
     void neverSkipsTls();
+    void certificateErrors();
 };
 
 void SieveJobTest::initTestCase()
 {
     QStandardPaths::setTestModeEnabled(true);
+
+    // The session also shows errors in a message box.
+    auto closeDialogs = new QTimer(this);
+    connect(closeDialogs, &QTimer::timeout, this, [] {
+        if (auto dialog = QApplication::activeModalWidget()) {
+            qInfo() << "Closing" << dialog->windowTitle();
+            dialog->close();
+        }
+    });
+    closeDialogs->start(50);
 }
 
 void SieveJobTest::listAndGet()
@@ -113,15 +164,6 @@ void SieveJobTest::connectionRefused()
     QVERIFY(server.listen(QHostAddress::LocalHost));
     const auto url = server.url();
     server.close();
-
-    // The session also shows the error in a message box.
-    QTimer closeDialogs;
-    connect(&closeDialogs, &QTimer::timeout, this, [] {
-        if (auto dialog = QApplication::activeModalWidget()) {
-            dialog->close();
-        }
-    });
-    closeDialogs.start(50);
 
     QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
     QVERIFY(list.wait());
@@ -176,6 +218,42 @@ void SieveJobTest::neverSkipsTls()
     SieveJob::list(server.url({}, false));
     QTRY_VERIFY(!server.requests.isEmpty());
     QCOMPARE(server.requests, QList<QByteArray>{"STARTTLS"});
+}
+
+void SieveJobTest::certificateErrors()
+{
+    FakeServer server;
+    server.tls = true;
+    server.replies = {{"LISTSCRIPTS", "\"main\"\r\nOK\r\n"}};
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    const auto url = server.url({}, false);
+
+    // Rejected without a handler
+    QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
+    QVERIFY(list.wait());
+    QVERIFY(!list.first().at(1).toBool());
+    QVERIFY(!server.requests.contains("LISTSCRIPTS"));
+
+    bool accept = false;
+    int calls = 0;
+    SieveJob::setSslErrorHandler([&](const QSslSocket *socket) {
+        ++calls;
+        return accept && socket->peerName() == "127.0.0.1"_L1 && socket->peerCertificate() == QSslCertificate(certificate)
+            && !socket->sslHandshakeErrors().isEmpty();
+    });
+    QSignalSpy rejected(SieveJob::list(url), &SieveJob::gotList);
+    QVERIFY(rejected.wait());
+    QVERIFY(!rejected.first().at(1).toBool());
+    QCOMPARE(calls, 1);
+    QVERIFY(!server.requests.contains("LISTSCRIPTS"));
+
+    accept = true;
+    QSignalSpy accepted(SieveJob::list(url), &SieveJob::gotList);
+    QVERIFY(accepted.wait());
+    QVERIFY(accepted.first().at(1).toBool());
+    QCOMPARE(accepted.first().at(2).toStringList(), QStringList{u"main"_s});
+    QCOMPARE(calls, 2);
+    SieveJob::setSslErrorHandler({});
 }
 
 QTEST_MAIN(SieveJobTest)

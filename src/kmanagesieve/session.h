@@ -8,6 +8,7 @@
 #pragma once
 
 #include "response.h"
+#include "sievejob.h"
 
 #include <KJob>
 #include <QObject>
@@ -15,11 +16,8 @@
 #include <QStringList>
 #include <QUrl>
 
-class KSslErrorUiData;
-
 namespace KManageSieve
 {
-class SieveJob;
 class SessionThread;
 
 struct AuthDetails {
@@ -53,6 +51,8 @@ public:
      */
     [[nodiscard]] bool disconnected() const;
 
+    static SieveJob::SslErrorHandler sslErrorHandler;
+
 private:
     [[nodiscard]] bool requestCapabilitiesAfterStartTls() const;
 
@@ -64,7 +64,7 @@ private Q_SLOTS:
     void processResponse(const KManageSieve::Response &response, const QByteArray &data);
     [[nodiscard]] KManageSieve::AuthDetails requestAuthDetails(const QUrl &url);
     void authenticationDone();
-    void sslError(const KSslErrorUiData &data);
+    void sslError(const QSslSocket *socket);
     void sslDone();
 
     void executeNextJob();

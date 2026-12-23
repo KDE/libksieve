@@ -14,6 +14,9 @@
 
 #include <KJob>
 
+#include <functional>
+
+class QSslSocket;
 class QUrl;
 
 namespace KManageSieve
@@ -79,6 +82,20 @@ public:
      * Not supported by all sieve server
      */
     static SieveJob *check(const QUrl &url, const QString &script);
+
+    /*!
+     * Decides whether to use the connection of \a socket despite its TLS handshake errors.
+     */
+    using SslErrorHandler = std::function<bool(const QSslSocket *socket)>;
+
+    /*!
+     * Sets the \a handler for TLS errors, called in the main thread.
+     * The thread of the socket is blocked meanwhile, so the socket can be read safely.
+     *
+     * Connections with TLS errors are rejected when there is no handler. KSieveUi
+     * installs one that asks the user.
+     */
+    static void setSslErrorHandler(const SslErrorHandler &handler);
 
     /*!
      * Kills the sieve job.

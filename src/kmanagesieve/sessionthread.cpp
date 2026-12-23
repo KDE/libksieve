@@ -16,9 +16,6 @@
 
 #include <KLocalizedString>
 
-#include <KIO/Global>
-#include <KIO/Job>
-
 #include "sasl-common.h"
 
 using namespace KManageSieve;
@@ -240,7 +237,7 @@ void SessionThread::startAuthentication(const QStringList &mechanisms)
 // Called in secondary thread
 void SessionThread::handleSaslAuthError()
 {
-    Q_EMIT error(QAbstractSocket::UnknownSocketError, KIO::buildErrorString(KIO::ERR_CANNOT_AUTHENTICATE, QString::fromUtf8(sasl_errdetail(m_sasl_conn))));
+    Q_EMIT error(QAbstractSocket::UnknownSocketError, i18n("Could not authenticate with the server.\n%1", QString::fromUtf8(sasl_errdetail(m_sasl_conn))));
     doDisconnectFromHost(true);
 }
 
@@ -316,9 +313,7 @@ void SessionThread::doContinueAuthentication(const Response &response, const QBy
             Q_EMIT authenticationDone();
         } else {
             Q_EMIT error(QAbstractSocket::UnknownSocketError,
-                         KIO::buildErrorString(KIO::ERR_CANNOT_AUTHENTICATE,
-                                               i18n("Authentication failed.\nMost likely the password is wrong.\nThe server responded:\n%1",
-                                                    QString::fromUtf8(response.action()))));
+                         i18n("Authentication failed.\nMost likely the password is wrong.\nThe server responded:\n%1", QString::fromUtf8(response.action())));
             doDisconnectFromHost(true);
         }
     }
@@ -469,12 +464,12 @@ void SessionThread::sslResult(bool encrypted)
                                    << ", the socket says:" << m_socket->errorString() << "and the list of SSL errors contains" << numberOfSslError << "items.";
 
         if (numberOfSslError == 0) {
-            // KIO::SslUi would accept the connection as there is nothing to ignore.
+            // There is no error that could be ignored.
             Q_EMIT error(QAbstractSocket::SslHandshakeFailedError, i18n("The TLS negotiation with the server failed."));
             doDisconnectFromHost(false);
             return;
         }
-        Q_EMIT sslError(KSslErrorUiData(m_socket.get()));
+        Q_EMIT sslError(m_socket.get());
     } else {
         Q_EMIT sslDone();
     }

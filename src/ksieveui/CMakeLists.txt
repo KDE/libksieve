@@ -65,6 +65,7 @@ endif()
 target_sources(
     KPim6KSieveUi
     PRIVATE
+        sslerrorhandler.cpp
         vacation/vacationmaillineedit.cpp
         vacation/vacationeditwidget.cpp
         vacation/multiimapvacationdialog.cpp

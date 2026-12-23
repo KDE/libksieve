@@ -8,7 +8,7 @@ ecm_add_test(responsetest.cpp ../response.cpp
 ecm_add_test(sievejobtest.cpp
     TEST_NAME sievejobtest
     NAME_PREFIX "libksieve-kmanagesieve-"
-    LINK_LIBRARIES KPim6::KManageSieve KF6::CoreAddons KF6::WidgetsAddons Qt::Network Qt::Test
+    LINK_LIBRARIES KPim6::KManageSieve KF6::WidgetsAddons Qt::Network Qt::Test
 )
 set_tests_properties(
     libksieve-kmanagesieve-sievejobtest

@@ -47,10 +47,13 @@ endif()
 
 target_link_libraries(
     KPim6KManageSieve
+    PUBLIC
+        KF6::CoreAddons
     PRIVATE
+        KF6::ConfigCore
         KF6::I18n
-        KF6::KIOCore
-        KF6::KIOWidgets
+        KF6::WidgetsAddons
+        Qt::Network
         Sasl2::Sasl2
         ${extra_LIBS}
 )
