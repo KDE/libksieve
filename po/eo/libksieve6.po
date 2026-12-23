@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2024-08-02 22:29+0200\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: esperanto <kde-i18n-eo@kde.org>\n"
@@ -334,6 +334,12 @@ msgstr "Malobservo de limigo de la retejo: Tro da Agoj petitaj (maks. %1)"
 #, kde-format
 msgid "Unknown error"
 msgstr "Nekonata eraro"
+
+#: ksieve/rulescript.cpp:159
+#, kde-format
+msgctxt "@info"
+msgid "Line %1: %2"
+msgstr ""
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:65
 #, kde-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2013-04-13 16:36+0530\n"
 "Last-Translator: Chetan Khona <chetan@kompkin.com>\n"
 "Language-Team: Marathi <kde-i18n-doc@kde.org>\n"
@@ -309,6 +309,12 @@ msgstr ""
 #, kde-format
 msgid "Unknown error"
 msgstr "अपरिचीत त्रुटी"
+
+#: ksieve/rulescript.cpp:159
+#, kde-format
+msgctxt "@info"
+msgid "Line %1: %2"
+msgstr ""
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:65
 #, kde-format

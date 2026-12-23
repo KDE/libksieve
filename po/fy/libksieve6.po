@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2007-04-25 13:39+0100\n"
 "Last-Translator: Douwe VDM <dvandermeulen@hetnet.nl>\n"
 "Language-Team: Nederlands <kde-i18n-nl@kde.org>\n"
@@ -317,6 +317,12 @@ msgstr "Oer de omjouwingslimyt hinne: tefolle oanfrege aksjes (maks. %1)."
 #, kde-format
 msgid "Unknown error"
 msgstr "Unbekende fout."
+
+#: ksieve/rulescript.cpp:159
+#, kde-format
+msgctxt "@info"
+msgid "Line %1: %2"
+msgstr ""
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:65
 #, kde-format

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2026-12-15 09:12+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -327,6 +327,12 @@ msgstr "הפרת מגבלת מדיניות אתר: התבקשו יותר מדי 
 #, kde-format
 msgid "Unknown error"
 msgstr "שגיאה לא ידועה"
+
+#: ksieve/rulescript.cpp:159
+#, kde-format
+msgctxt "@info"
+msgid "Line %1: %2"
+msgstr ""
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:65
 #, kde-format

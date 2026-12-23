@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-22 01:03+0000\n"
+"POT-Creation-Date: 2026-12-23 01:10+0000\n"
 "PO-Revision-Date: 2008-08-12 15:17+0300\n"
 "Last-Translator: Viesturs Zariņš <viesturs.zarins@algorego.com>\n"
 "Language-Team: lv <locale@laka.lv>\n"
@@ -323,6 +323,12 @@ msgstr ""
 #, kde-format
 msgid "Unknown error"
 msgstr "Neiznāma kļūda"
+
+#: ksieve/rulescript.cpp:159
+#, kde-format
+msgctxt "@info"
+msgid "Line %1: %2"
+msgstr ""
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:65
 #, kde-format
