@@ -46,6 +46,8 @@ public:
     };
 
     static Session *sessionForUrl(const QUrl &url);
+    static void deleteSessions();
+    [[nodiscard]] QString scriptName() const;
 
     void run(Session *session);
     [[nodiscard]] bool handleResponse(const Response &response, const QByteArray &data);
@@ -56,6 +58,7 @@ public:
     QString mScript;
     QString mActiveScriptName;
     QString mErrorMessage;
+    QString mWarning;
     QString mNewName;
     QStack<Command> mCommands;
 

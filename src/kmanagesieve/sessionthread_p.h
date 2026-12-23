@@ -32,6 +32,7 @@ public:
 
     void connectToHost(const QUrl &url);
     void disconnectFromHost(bool sendLogout);
+    void abort();
 
     void sendData(const QByteArray &data);
 
@@ -49,12 +50,14 @@ Q_SIGNALS:
 
     void socketConnected();
     void socketDisconnected();
+    void aborted();
 
 private Q_SLOTS:
     void doInit();
     void doDestroy();
     void doConnectToHost(const QUrl &url);
     void doDisconnectFromHost(bool sendLogout);
+    void doAbort();
     void doSendData(const QByteArray &data);
     void write(const QByteArray &data);
     void doStartAuthentication(const QStringList &mechanisms);

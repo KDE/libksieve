@@ -76,6 +76,7 @@ private Q_SLOTS:
 
 private:
     void failJobs();
+    void abort();
 
 private:
     SessionThread *const m_thread;
@@ -96,6 +97,7 @@ private:
     bool m_supportsStartTls = false;
     bool m_connected = false;
     bool m_disconnected = true;
+    bool m_aborting = false;
 
     friend class SessionThread;
 };

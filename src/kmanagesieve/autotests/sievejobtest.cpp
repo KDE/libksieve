@@ -155,6 +155,9 @@ private Q_SLOTS:
     void neverSkipsTls();
     void certificateErrors();
     void credentials();
+    void killRunningJob();
+    void warnings();
+    void slashInName();
 };
 
 void SieveJobTest::cleanup()
@@ -255,7 +258,8 @@ void SieveJobTest::neverSkipsTls()
     QVERIFY(!server.requests.contains("STARTTLS"));
     server.requests.clear();
 
-    Answers answers{.startTls = true};
+    Answers answers;
+    answers.startTls = true;
     SieveJob::setUiProxy(std::make_unique<TestUiProxy>(answers));
     SieveJob::list(server.url({}, false));
     QTRY_VERIFY(!server.requests.isEmpty());
@@ -313,13 +317,68 @@ void SieveJobTest::credentials()
     QVERIFY(!failed.first().at(1).toBool());
     QVERIFY(!server.requests.contains("LISTSCRIPTS"));
 
-    Answers answers{.password = u"secret"_s};
+    Answers answers;
+    answers.password = u"secret"_s;
     SieveJob::setUiProxy(std::make_unique<TestUiProxy>(answers));
     QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
     QVERIFY(list.wait());
     QVERIFY(list.first().at(1).toBool());
     QCOMPARE(answers.credentials, 1);
     QVERIFY(server.requests.contains("AUTHENTICATE \"PLAIN\" \"" + QByteArray("test\0test\0secret", 16).toBase64() + '"'));
+}
+
+void SieveJobTest::killRunningJob()
+{
+    FakeServer server;
+    server.replies = {{"LISTSCRIPTS", QByteArray()}};
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+
+    // Without waiting for the connection
+    auto connecting = SieveJob::list(server.url());
+    QSignalSpy connectingDestroyed(connecting, &QObject::destroyed);
+    connecting->kill();
+    QTRY_COMPARE(connectingDestroyed.size(), 1);
+
+    auto running = SieveJob::list(server.url());
+    QSignalSpy destroyed(running, &QObject::destroyed);
+    QTRY_VERIFY(server.requests.contains("LISTSCRIPTS"));
+    const int connections = server.connections;
+    running->kill();
+
+    // The next job must not wait for the response of the previous one.
+    server.replies = {{"LISTSCRIPTS", "\"main\"\r\nOK\r\n"}};
+    QSignalSpy list(SieveJob::list(server.url()), &SieveJob::gotList);
+    QVERIFY(list.wait());
+    QVERIFY(list.first().at(1).toBool());
+    QCOMPARE(destroyed.size(), 1);
+    QCOMPARE(server.connections, connections + 1);
+}
+
+void SieveJobTest::warnings()
+{
+    FakeServer server;
+    server.replies = {{"CHECKSCRIPT {5+}", QByteArray()}, {"keep;", "OK (WARNINGS) \"line 1: \\\"keep\\\"\"\r\n"}};
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+
+    QString warning;
+    connect(SieveJob::check(server.url(), u"keep;"_s), &SieveJob::result, this, [&](SieveJob *job, bool success) {
+        QVERIFY(success);
+        warning = job->warningString();
+    });
+    QTRY_COMPARE(warning, u"line 1: \"keep\""_s);
+}
+
+void SieveJobTest::slashInName()
+{
+    FakeServer server;
+    server.replies = {{R"(DELETESCRIPT "a/b%2F")", "OK\r\n"}};
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+
+    auto url = server.url();
+    url.setPath(u'/' + QString::fromLatin1(QUrl::toPercentEncoding(u"a/b%2F"_s)), QUrl::TolerantMode);
+    QSignalSpy result(SieveJob::del(url), &SieveJob::result);
+    QVERIFY(result.wait());
+    QVERIFY(result.first().at(1).toBool());
 }
 
 QTEST_GUILESS_MAIN(SieveJobTest)

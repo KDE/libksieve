@@ -132,6 +132,24 @@ void SessionThread::doDisconnectFromHost(bool sendLogout)
 }
 
 // Called in main thread
+void SessionThread::abort()
+{
+    QMetaObject::invokeMethod(this, &SessionThread::doAbort, Qt::QueuedConnection);
+}
+
+// Called in secondary thread
+void SessionThread::doAbort()
+{
+    Q_ASSERT(QThread::currentThread() == thread());
+
+    if (m_sslCheck) {
+        m_sslCheck->stop();
+    }
+    m_socket->abort();
+    Q_EMIT aborted();
+}
+
+// Called in main thread
 void SessionThread::sendData(const QByteArray &data)
 {
     QMetaObject::invokeMethod(

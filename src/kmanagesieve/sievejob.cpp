@@ -14,11 +14,26 @@
 
 #include "kmanagersieve_debug.h"
 #include <KLocalizedString>
+#include <QCoreApplication>
 #include <QPointer>
 
 using namespace KManageSieve;
 
 QHash<QUrl, QPointer<Session>> SieveJob::Private::m_sessionPool;
+
+void SieveJob::Private::deleteSessions()
+{
+    const auto sessions = std::exchange(m_sessionPool, {});
+    for (const auto &session : sessions) {
+        delete session;
+    }
+}
+
+QString SieveJob::Private::scriptName() const
+{
+    // Slashes in the name of the script are percent-encoded.
+    return QUrl::fromPercentEncoding(mUrl.path(QUrl::FullyEncoded).section(u'/', -1).toLatin1());
+}
 
 Session *SieveJob::Private::sessionForUrl(const QUrl &url)
 {
@@ -26,6 +41,9 @@ Session *SieveJob::Private::sessionForUrl(const QUrl &url)
     hostUrl.setPath(QString()); // remove parts not required to identify the server
     QPointer<Session> sessionPtr = m_sessionPool.value(hostUrl);
     if (!sessionPtr) {
+        if (m_sessionPool.isEmpty()) {
+            qAddPostRoutine(&Private::deleteSessions);
+        }
         sessionPtr = QPointer<Session>(new Session());
         m_sessionPool.insert(hostUrl, sessionPtr);
         sessionPtr->connectToHost(hostUrl);
@@ -72,12 +90,12 @@ void SieveJob::Private::run(Session *session)
 {
     switch (mCommands.top()) {
     case Get: {
-        const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
+        const QString filename = scriptName();
         session->sendData("GETSCRIPT " + quoted(filename));
         break;
     }
     case Put: {
-        const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
+        const QString filename = scriptName();
         QByteArray encodedData;
         append_lf2crlf(encodedData, mScript.toUtf8());
         session->sendData("PUTSCRIPT " + quoted(filename) + " {" + QByteArray::number(encodedData.size()) + "+}");
@@ -85,7 +103,7 @@ void SieveJob::Private::run(Session *session)
         break;
     }
     case Activate: {
-        const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
+        const QString filename = scriptName();
         session->sendData("SETACTIVE " + quoted(filename));
         break;
     }
@@ -97,12 +115,12 @@ void SieveJob::Private::run(Session *session)
         session->sendData("LISTSCRIPTS");
         break;
     case Delete: {
-        const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
+        const QString filename = scriptName();
         session->sendData("DELETESCRIPT " + quoted(filename));
         break;
     }
     case Rename: {
-        const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
+        const QString filename = scriptName();
         const QByteArray ba = "RENAMESCRIPT " + quoted(filename) + ' ' + quoted(mNewName);
         session->sendData(ba);
         break;
@@ -143,7 +161,7 @@ bool SieveJob::Private::handleResponse(const Response &response, const QByteArra
                 mActiveScriptName = filename;
             }
 
-            if (mFileExists == DontKnow && filename == mUrl.fileName()) {
+            if (mFileExists == DontKnow && filename == scriptName()) {
                 mFileExists = Yes;
             }
 
@@ -178,7 +196,7 @@ bool SieveJob::Private::handleResponse(const Response &response, const QByteArra
     }
 
     // First, let's see if we come back from a SearchActive. If so, set
-    // mFileExists to No if we didn't see the mUrl.fileName() during
+    // mFileExists to No if we didn't see the scriptName() during
     // listDir...
     if (lastCmd == SearchActive && mFileExists == DontKnow && response.operationSuccessful()) {
         mFileExists = No;
@@ -197,15 +215,25 @@ bool SieveJob::Private::handleResponse(const Response &response, const QByteArra
                 mErrorMessage = QString::fromUtf8(response.key());
             }
         }
-        Q_EMIT q->result(q, false, mScript, (mUrl.fileName() == mActiveScriptName));
+        Q_EMIT q->result(q, false, mScript, (scriptName() == mActiveScriptName));
 
         if (lastCmd == List) {
             Q_EMIT q->gotList(q, false, mAvailableScripts, mActiveScriptName);
         } else {
-            Q_EMIT q->gotScript(q, false, mScript, (mUrl.fileName() == mActiveScriptName));
+            Q_EMIT q->gotScript(q, false, mScript, (scriptName() == mActiveScriptName));
         }
         q->deleteLater();
         return true;
+    }
+
+    const QByteArray warnings = "OK (WARNINGS)";
+    if (response.action().left(warnings.size()).toUpper() == warnings) {
+        Response message;
+        if (!data.isEmpty()) {
+            mWarning = QString::fromUtf8(data);
+        } else if (message.parseResponse(response.action().sliced(warnings.size()).trimmed())) {
+            mWarning = QString::fromUtf8(message.key());
+        }
     }
 
     // check for new tasks:
@@ -219,11 +247,11 @@ bool SieveJob::Private::handleResponse(const Response &response, const QByteArra
 
     if (mCommands.empty()) {
         // was last command; report success and delete this object:
-        Q_EMIT q->result(q, true, mScript, (mUrl.fileName() == mActiveScriptName));
+        Q_EMIT q->result(q, true, mScript, (scriptName() == mActiveScriptName));
         if (lastCmd == List) {
             Q_EMIT q->gotList(q, true, mAvailableScripts, mActiveScriptName);
         } else {
-            Q_EMIT q->gotScript(q, true, mScript, (mUrl.fileName() == mActiveScriptName));
+            Q_EMIT q->gotScript(q, true, mScript, (scriptName() == mActiveScriptName));
         }
 
         q->deleteLater();
@@ -237,11 +265,11 @@ bool SieveJob::Private::handleResponse(const Response &response, const QByteArra
 
 void SieveJob::Private::killed()
 {
-    Q_EMIT q->result(q, false, mScript, (mUrl.fileName() == mActiveScriptName));
+    Q_EMIT q->result(q, false, mScript, (scriptName() == mActiveScriptName));
     if (mCommands.top() == List) {
         Q_EMIT q->gotList(q, false, mAvailableScripts, mActiveScriptName);
     } else {
-        Q_EMIT q->gotScript(q, false, mScript, (mUrl.fileName() == mActiveScriptName));
+        Q_EMIT q->gotScript(q, false, mScript, (scriptName() == mActiveScriptName));
     }
 }
 
@@ -288,6 +316,11 @@ bool SieveJob::fileExists() const
 QString SieveJob::errorString() const
 {
     return d->mErrorMessage;
+}
+
+QString SieveJob::warningString() const
+{
+    return d->mWarning;
 }
 
 void SieveJob::setErrorMessage(const QString &str)

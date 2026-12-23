@@ -28,6 +28,9 @@ class SessionUiProxy;
  *
  * This class provides functionality to manage sieve scripts
  * on an IMAP server.
+ *
+ * The name of the script is the last part of the path of the URL. Slashes in the
+ * name have to be percent-encoded.
  */
 class KMANAGESIEVE_EXPORT SieveJob : public QObject
 {
@@ -91,7 +94,7 @@ public:
     static void setUiProxy(std::unique_ptr<SessionUiProxy> proxy);
 
     /*!
-     * Kills the sieve job.
+     * Kills the sieve job. The connection is closed if the job was already running.
      */
     void kill(KJob::KillVerbosity verbosity = KJob::Quietly);
 
@@ -110,6 +113,11 @@ public:
      * A human-readable error message.
      */
     [[nodiscard]] QString errorString() const;
+
+    /*!
+     * Returns the warnings of the server about a script that was accepted.
+     */
+    [[nodiscard]] QString warningString() const;
 
 Q_SIGNALS:
     /*!

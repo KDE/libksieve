@@ -46,10 +46,20 @@ Session::Session(QObject *parent)
     connect(m_thread, &SessionThread::sslError, this, &Session::sslError, Qt::BlockingQueuedConnection);
     connect(m_thread, &SessionThread::sslDone, this, &Session::sslDone);
     connect(m_thread, &SessionThread::socketDisconnected, this, [this]() {
+        if (m_aborting) {
+            return;
+        }
         m_state = None;
         m_connected = false;
         m_disconnected = true;
         failJobs();
+    });
+    connect(m_thread, &SessionThread::aborted, this, [this]() {
+        m_aborting = false;
+        m_disconnected = true;
+        if (!m_jobs.isEmpty()) {
+            connectToHost(m_url);
+        }
     });
 }
 
@@ -57,6 +67,13 @@ Session::~Session()
 {
     qCDebug(KMANAGERSIEVE_LOG) << objectName() << Q_FUNC_INFO;
     delete m_thread;
+    if (m_currentJob) {
+        m_jobs.prepend(m_currentJob);
+    }
+    for (SieveJob *job : std::as_const(m_jobs)) {
+        job->d->mCommands.clear();
+        delete job;
+    }
 }
 
 void Session::connectToHost(const QUrl &url)
@@ -104,6 +121,9 @@ void Session::failJobs()
 
 void Session::processResponse(const KManageSieve::Response &response, const QByteArray &data)
 {
+    if (m_aborting) {
+        return;
+    }
     if (response.operationResult() == Response::Bye) {
         // Servers also say goodbye to idle clients.
         if (m_currentJob || !m_jobs.isEmpty()) {
@@ -207,19 +227,32 @@ void Session::scheduleJob(SieveJob *job)
 void Session::killJob(SieveJob *job, KJob::KillVerbosity verbosity)
 {
     qCDebug(KMANAGERSIEVE_LOG) << objectName() << Q_FUNC_INFO << "job " << job << " m_currentJob " << m_currentJob << " verbosity " << verbosity;
-    if (m_currentJob == job) {
-        if (verbosity == KJob::EmitResult) {
-            m_currentJob->d->killed();
-        }
+    const bool running = m_currentJob == job;
+    if (running) {
         m_currentJob = nullptr;
     } else {
         m_jobs.removeAll(job);
-        if (verbosity == KJob::EmitResult) {
-            job->d->killed();
-        } else {
-            job->deleteLater();
-        }
     }
+    if (verbosity == KJob::EmitResult) {
+        job->d->killed();
+    }
+    job->d->mCommands.clear();
+    job->deleteLater();
+    // The response could be mistaken for the one of the next job, or never arrive.
+    if (running || (!m_connected && !m_disconnected && m_jobs.isEmpty())) {
+        abort();
+    }
+}
+
+void Session::abort()
+{
+    if (m_aborting) {
+        return;
+    }
+    m_aborting = true;
+    m_connected = false;
+    m_state = None;
+    m_thread->abort();
 }
 
 void Session::executeNextJob()
@@ -279,12 +312,15 @@ QStringList Session::requestedSaslMethod() const
 KManageSieve::AuthDetails Session::requestAuthDetails(const QUrl &url)
 {
     AuthDetails ad{url.userName(), url.password(), false};
-    ad.valid = s_uiProxy->requestCredentials(url.host(), ad.username, ad.password);
+    ad.valid = !m_aborting && s_uiProxy->requestCredentials(url.host(), ad.username, ad.password);
     return ad;
 }
 
 void Session::authenticationDone()
 {
+    if (m_aborting) {
+        return;
+    }
     m_state = None;
     m_connected = true;
     qCDebug(KMANAGERSIEVE_LOG) << objectName() << "authentication done, ready to execute jobs";
@@ -293,6 +329,9 @@ void Session::authenticationDone()
 
 void Session::sslError(const QSslSocket *socket)
 {
+    if (m_aborting) {
+        return;
+    }
     if (s_uiProxy->ignoreSslErrors(socket)) {
         sslDone();
         return;
@@ -311,6 +350,9 @@ void Session::sslError(const QSslSocket *socket)
 
 void Session::sslDone()
 {
+    if (m_aborting) {
+        return;
+    }
     qCDebug(KMANAGERSIEVE_LOG) << objectName() << "TLS negotiation done.";
     // The capabilities received without encryption can't be trusted.
     m_saslMethods.clear();
@@ -323,6 +365,9 @@ void Session::sslDone()
 
 void Session::setErrorMessage(int error, const QString &msg)
 {
+    if (m_aborting) {
+        return;
+    }
     if (m_currentJob) {
         m_currentJob->setErrorMessage(msg);
     } else {
