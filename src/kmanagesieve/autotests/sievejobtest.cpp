@@ -330,13 +330,22 @@ void SieveJobTest::credentials()
     QVERIFY(!failed.first().at(1).toBool());
     QVERIFY(!server.requests.contains("LISTSCRIPTS"));
 
+    // Canceled by the user
     Answers answers;
-    answers.password = u"secret"_s;
     SieveJob::setUiProxy(std::make_unique<TestUiProxy>(answers));
+    QString error;
+    connect(SieveJob::list(url), &SieveJob::gotList, this, [&](SieveJob *job) {
+        error = job->errorString();
+    });
+    QTRY_VERIFY(!error.isEmpty());
+    QVERIFY2(error.contains(u"password"_s), qPrintable(error));
+    QVERIFY(answers.errors.isEmpty());
+
+    answers.password = u"secret"_s;
     QSignalSpy list(SieveJob::list(url), &SieveJob::gotList);
     QVERIFY(list.wait());
     QVERIFY(list.first().at(1).toBool());
-    QCOMPARE(answers.credentials, 1);
+    QCOMPARE(answers.credentials, 2);
     QVERIFY(server.requests.contains("AUTHENTICATE \"PLAIN\" \"" + QByteArray("test\0test\0secret", 16).toBase64() + '"'));
 }
 

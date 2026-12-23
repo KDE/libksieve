@@ -68,7 +68,7 @@ private Q_SLOTS:
     void slotEncryptedDone();
 
 private:
-    [[nodiscard]] bool saslInteract(void *in);
+    void saslInteract(void *in);
     [[nodiscard]] bool saslClientStep(const QByteArray &challenge);
     void sslResult(bool encrypted);
     void handleSaslAuthError();
@@ -82,6 +82,7 @@ private:
     sasl_conn_t *m_sasl_conn = nullptr;
     sasl_interact_t *m_sasl_client_interact = nullptr;
 
+    bool m_credentialsRejected = false;
     QByteArray m_authUsername;
     QByteArray m_authPassword;
     QByteArray m_data;

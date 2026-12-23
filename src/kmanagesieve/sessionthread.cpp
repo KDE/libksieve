@@ -251,6 +251,11 @@ void SessionThread::startAuthentication(const QStringList &mechanisms)
 // Called in secondary thread
 void SessionThread::handleSaslAuthError()
 {
+    if (m_credentialsRejected) {
+        // The session already set the error of the jobs.
+        doDisconnectFromHost(true);
+        return;
+    }
     Q_EMIT error(QAbstractSocket::UnknownSocketError, i18n("Could not authenticate with the server.\n%1", QString::fromUtf8(sasl_errdetail(m_sasl_conn))));
     doDisconnectFromHost(true);
 }
@@ -262,6 +267,7 @@ void SessionThread::doStartAuthentication(const QStringList &mechanisms)
 
     int result;
     sasl_dispose(&m_sasl_conn);
+    m_credentialsRejected = false;
     m_sasl_client_interact = nullptr;
     const char *out = nullptr;
     uint outlen;
@@ -276,15 +282,11 @@ void SessionThread::doStartAuthentication(const QStringList &mechanisms)
     do {
         result = sasl_client_start(m_sasl_conn, mechanisms.join(u' ').toLatin1().constData(), &m_sasl_client_interact, &out, &outlen, &mechusing);
         if (result == SASL_INTERACT) {
-            if (!saslInteract(m_sasl_client_interact)) {
-                handleSaslAuthError();
-                sasl_dispose(&m_sasl_conn);
-                return;
-            }
+            saslInteract(m_sasl_client_interact);
         }
     } while (result == SASL_INTERACT);
 
-    if (result != SASL_CONTINUE && result != SASL_OK) {
+    if (m_credentialsRejected || (result != SASL_CONTINUE && result != SASL_OK)) {
         handleSaslAuthError();
         sasl_dispose(&m_sasl_conn);
         return;
@@ -334,7 +336,7 @@ void SessionThread::doContinueAuthentication(const Response &response, const QBy
 }
 
 // Called in secondary thread
-bool SessionThread::saslInteract(void *in)
+void SessionThread::saslInteract(void *in)
 {
     Q_ASSERT(QThread::currentThread() == thread());
 
@@ -345,7 +347,7 @@ bool SessionThread::saslInteract(void *in)
     // window for getting this info
     for (; interact->id != SASL_CB_LIST_END; ++interact) {
         if (interact->id == SASL_CB_AUTHNAME || interact->id == SASL_CB_PASS) {
-            if (m_url.userName().isEmpty() || m_url.password().isEmpty()) {
+            if (!m_credentialsRejected && (m_url.userName().isEmpty() || m_url.password().isEmpty())) {
                 AuthDetails authData;
                 QMetaObject::invokeMethod(m_session,
                                           "requestAuthDetails",
@@ -357,7 +359,8 @@ bool SessionThread::saslInteract(void *in)
                     m_url.setUserName(authData.username);
                     m_url.setPassword(authData.password);
                 } else {
-                    return false;
+                    // Continue with empty credentials, as SASL only frees the prompts once they are answered.
+                    m_credentialsRejected = true;
                 }
             }
             break;
@@ -388,7 +391,6 @@ bool SessionThread::saslInteract(void *in)
         }
         interact++;
     }
-    return true;
 }
 
 // Called in secondary thread
@@ -407,11 +409,13 @@ bool SessionThread::saslClientStep(const QByteArray &challenge)
                                   &out,
                                   &outlen);
         if (result == SASL_INTERACT) {
-            if (!saslInteract(m_sasl_client_interact)) {
-                return false;
-            }
+            saslInteract(m_sasl_client_interact);
         }
     } while (result == SASL_INTERACT);
+
+    if (m_credentialsRejected) {
+        return false;
+    }
 
     qCDebug(KMANAGERSIEVE_LOG) << "sasl_client_step: " << result;
     if (result != SASL_CONTINUE && result != SASL_OK) {

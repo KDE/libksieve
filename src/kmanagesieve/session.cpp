@@ -372,6 +372,12 @@ KManageSieve::AuthDetails Session::requestAuthDetails(const QUrl &url)
     AuthDetails ad{url.userName(), url.password(), false};
     m_timeout.stop();
     ad.valid = !m_aborting && s_uiProxy->requestCredentials(url.host(), ad.username, ad.password);
+    if (!ad.valid) {
+        // Not shown, the user knows when canceling the dialog.
+        for (SieveJob *job : std::as_const(m_jobs)) {
+            job->setErrorMessage(i18n("No username or password was provided."));
+        }
+    }
     startTimeout();
     return ad;
 }

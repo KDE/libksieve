@@ -41,11 +41,10 @@ public:
 
     bool requestCredentials(const QString &host, QString &username, QString &password) override
     {
-        QPointer<KPasswordDialog> dialog = new KPasswordDialog(nullptr, KPasswordDialog::ShowUsernameLine | KPasswordDialog::ShowKeepPassword);
+        QPointer<KPasswordDialog> dialog = new KPasswordDialog(nullptr, KPasswordDialog::ShowUsernameLine);
         dialog->setRevealPasswordMode(KAuthorized::authorize(u"lineedit_reveal_password"_s) ? KPassword::RevealMode::OnlyNew : KPassword::RevealMode::Never);
         dialog->setUsername(username);
         dialog->setPassword(password);
-        dialog->setKeepPassword(true);
         dialog->setWindowTitle(i18nc("@title:window", "Sieve Authentication Details"));
         dialog->addCommentLine(QString(),
                                i18n("Please enter your authentication details for your sieve account \"%1\""
