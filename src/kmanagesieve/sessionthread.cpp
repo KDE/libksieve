@@ -127,6 +127,9 @@ void SessionThread::doDisconnectFromHost(bool sendLogout)
     if (sendLogout) {
         doSendData("LOGOUT");
     }
+    if (m_sslCheck) {
+        m_sslCheck->stop();
+    }
     m_socket->disconnectFromHost();
 }
 
@@ -418,12 +421,13 @@ void SessionThread::doStartSsl()
     qCDebug(KMANAGERSIEVE_LOG) << "SessionThread::doStartSsl()";
     if (!m_sslCheck) {
         m_sslCheck = new QTimer(this);
+        m_sslCheck->setSingleShot(true);
         m_sslCheck->setInterval(60 * 1000);
         connect(m_sslCheck, &QTimer::timeout, this, &SessionThread::slotSslTimeout);
     }
     m_socket->setProtocol(QSsl::SecureProtocols);
     m_socket->ignoreSslErrors();
-    connect(m_socket.get(), &QSslSocket::encrypted, this, &SessionThread::slotEncryptedDone);
+    connect(m_socket.get(), &QSslSocket::encrypted, this, &SessionThread::slotEncryptedDone, Qt::UniqueConnection);
     m_sslCheck->start();
     m_socket->startClientEncryption();
 }
@@ -457,6 +461,12 @@ void SessionThread::sslResult(bool encrypted)
         qCDebug(KMANAGERSIEVE_LOG) << "Initial SSL handshake failed. cipher.isNull() is" << cipher.isNull() << ", cipher.usedBits() is" << cipher.usedBits()
                                    << ", the socket says:" << m_socket->errorString() << "and the list of SSL errors contains" << numberOfSslError << "items.";
 
+        if (numberOfSslError == 0) {
+            // KIO::SslUi would accept the connection as there is nothing to ignore.
+            Q_EMIT error(QAbstractSocket::SslHandshakeFailedError, i18n("The TLS negotiation with the server failed."));
+            doDisconnectFromHost(false);
+            return;
+        }
         Q_EMIT sslError(KSslErrorUiData(m_socket.get()));
     } else {
         Q_EMIT sslDone();

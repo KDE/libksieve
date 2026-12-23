@@ -107,7 +107,8 @@ void Session::processResponse(const KManageSieve::Response &response, const QByt
                         return;
                     }
 
-                    if (m_supportsStartTls && QSslSocket::supportsSsl()) {
+                    // Never continue unencrypted if TLS was requested.
+                    if (!allowUnencrypted() || (m_supportsStartTls && QSslSocket::supportsSsl())) {
                         m_state = StartTls;
                         sendData("STARTTLS");
                     } else {
@@ -304,6 +305,8 @@ void Session::sslError(const KSslErrorUiData &data)
 void Session::sslDone()
 {
     qCDebug(KMANAGERSIEVE_LOG) << objectName() << "TLS negotiation done.";
+    // The capabilities received without encryption can't be trusted.
+    m_saslMethods.clear();
     if (requestCapabilitiesAfterStartTls()) {
         sendData("CAPABILITY");
     }

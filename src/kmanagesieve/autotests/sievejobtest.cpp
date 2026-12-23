@@ -3,6 +3,8 @@
 
 #include "../sievejob.h"
 
+#include <KMessageBox>
+
 #include <QHostAddress>
 #include <QMap>
 #include <QSignalSpy>
@@ -64,6 +66,7 @@ class SieveJobTest : public QObject
 private Q_SLOTS:
     void initTestCase();
     void listAndGet();
+    void neverSkipsTls();
 };
 
 void SieveJobTest::initTestCase()
@@ -97,6 +100,19 @@ void SieveJobTest::listAndGet()
     QCOMPARE(quoted.first().at(2).toString(), u"stop;"_s);
     QVERIFY(quoted.first().at(3).toBool());
     QCOMPARE(server.connections, 1);
+}
+
+void SieveJobTest::neverSkipsTls()
+{
+    FakeServer server;
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    server.replies = {{"STARTTLS", QByteArray()}};
+
+    // Choose to start TLS although the server doesn't advertise it.
+    KMessageBox::saveDontShowAgainContinue(u"ask_starttls_127.0.0.1"_s);
+    SieveJob::list(server.url({}, false));
+    QTRY_VERIFY(!server.requests.isEmpty());
+    QCOMPARE(server.requests, QList<QByteArray>{"STARTTLS"});
 }
 
 QTEST_MAIN(SieveJobTest)
