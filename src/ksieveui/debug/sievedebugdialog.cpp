@@ -165,11 +165,8 @@ void SieveDebugDialog::slotDiagNextScript()
 
 void SieveDebugDialog::slotFindAccountInfoForScriptFinished(const KSieveCore::Util::AccountInfo &info)
 {
-    mUrl = info.sieveUrl;
-
-    mUrl = mUrl.adjusted(QUrl::RemoveFilename);
     const QString scriptFile = sender()->property("scriptfile").toString();
-    mUrl.setPath(mUrl.path() + u'/' + scriptFile);
+    mUrl = KManageSieve::SieveJob::scriptUrl(info.sieveUrl, scriptFile);
 
     mSieveJob = KManageSieve::SieveJob::get(mUrl);
 

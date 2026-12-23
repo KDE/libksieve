@@ -8,6 +8,7 @@
 
 #include "vacationeditwidget.h"
 #include "vacationwarningwidget.h"
+#include <KManageSieve/SieveJob>
 #include <KSieveCore/MultiImapVacationManager>
 #include <KSieveCore/VacationCreateScriptJob>
 #include <KSieveCore/VacationUtils>
@@ -108,8 +109,7 @@ void VacationPageWidget::slotGetResult(const QString &serverName,
         return;
     }
 
-    mUrl = mUrl.adjusted(QUrl::RemoveFilename);
-    mUrl.setPath(mUrl.path() + u'/' + scriptName);
+    mUrl = KManageSieve::SieveJob::scriptUrl(mUrl, scriptName);
 
     // Whether the server supports the "date" extension
     mHasDateSupport = mUrl.scheme() == QLatin1StringView("sieve") && sieveCapabilities.contains(QLatin1StringView("date"));

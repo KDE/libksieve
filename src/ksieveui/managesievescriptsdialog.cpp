@@ -194,7 +194,7 @@ void ManageSieveScriptsDialog::slotGetResult(KManageSieve::SieveJob *job, bool s
     d->mSieveEditor->setTextAutoGenerateManager(d->mManager);
 #endif
     d->mSieveEditor->show();
-    d->mSieveEditor->setScriptName(d->mCurrentURL.fileName());
+    d->mSieveEditor->setScriptName(KManageSieve::SieveJob::scriptName(d->mCurrentURL));
     d->mSieveEditor->setSieveCapabilities(d->mCurrentCapabilities);
     d->mSieveEditor->setScript(script, true); /*clear undo/redo*/
     d->mSieveEditor->setSieveImapAccountSettings(d->mSieveImapAccountSettings);

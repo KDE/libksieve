@@ -67,7 +67,7 @@ void ParseUserScriptJob::slotGetResult(KManageSieve::SieveJob *job, bool success
         return;
     }
     if (script.isEmpty()) {
-        emitError(i18n("Script is empty. (%1)", mCurrentUrl.fileName()));
+        emitError(i18n("Script is empty. (%1)", KManageSieve::SieveJob::scriptName(mCurrentUrl)));
         return;
     }
     bool result;

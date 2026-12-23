@@ -29,10 +29,23 @@ void SieveJob::Private::deleteSessions()
     }
 }
 
+QUrl SieveJob::scriptUrl(const QUrl &url, const QString &name)
+{
+    QUrl result = url;
+    const QString path = url.path(QUrl::FullyEncoded);
+    // Slashes in the name must not separate path segments.
+    result.setPath(path.left(path.lastIndexOf(u'/')) + u'/' + QString::fromLatin1(QUrl::toPercentEncoding(name)), QUrl::TolerantMode);
+    return result;
+}
+
+QString SieveJob::scriptName(const QUrl &url)
+{
+    return QUrl::fromPercentEncoding(url.path(QUrl::FullyEncoded).section(u'/', -1).toLatin1());
+}
+
 QString SieveJob::Private::scriptName() const
 {
-    // Slashes in the name of the script are percent-encoded.
-    return QUrl::fromPercentEncoding(mUrl.path(QUrl::FullyEncoded).section(u'/', -1).toLatin1());
+    return SieveJob::scriptName(mUrl);
 }
 
 Session *SieveJob::Private::sessionForUrl(const QUrl &url)

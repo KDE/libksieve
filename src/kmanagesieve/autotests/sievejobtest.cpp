@@ -76,7 +76,7 @@ public:
     {
         QUrl url(u"sieve://test:password@127.0.0.1/"_s);
         url.setPort(serverPort());
-        url.setPath(u'/' + script);
+        url = SieveJob::scriptUrl(url, script);
         if (allowUnencrypted) {
             url.setQuery(u"x-allow-unencrypted=true&x-mech=PLAIN"_s);
         }
@@ -158,6 +158,8 @@ private Q_SLOTS:
     void killRunningJob();
     void warnings();
     void slashInName();
+    void scriptUrl_data();
+    void scriptUrl();
 };
 
 void SieveJobTest::cleanup()
@@ -374,11 +376,32 @@ void SieveJobTest::slashInName()
     server.replies = {{R"(DELETESCRIPT "a/b%2F")", "OK\r\n"}};
     QVERIFY(server.listen(QHostAddress::LocalHost));
 
-    auto url = server.url();
-    url.setPath(u'/' + QString::fromLatin1(QUrl::toPercentEncoding(u"a/b%2F"_s)), QUrl::TolerantMode);
-    QSignalSpy result(SieveJob::del(url), &SieveJob::result);
+    QSignalSpy result(SieveJob::del(server.url(u"a/b%2F"_s)), &SieveJob::result);
     QVERIFY(result.wait());
     QVERIFY(result.first().at(1).toBool());
+}
+
+void SieveJobTest::scriptUrl_data()
+{
+    QTest::addColumn<QString>("name");
+    QTest::newRow("simple") << u"main"_s;
+    QTest::newRow("slash") << u"a/b"_s;
+    QTest::newRow("trailing slash") << u"a/"_s;
+    QTest::newRow("percent") << u"100%2F"_s;
+    QTest::newRow("special") << u"a b?c#d;\u00e9"_s;
+    QTest::newRow("dots") << u".."_s;
+}
+
+void SieveJobTest::scriptUrl()
+{
+    QFETCH(QString, name);
+    const QUrl server(u"sieve://test@example.org:4190?x-mech=PLAIN"_s);
+    const auto url = SieveJob::scriptUrl(server, name);
+    QCOMPARE(SieveJob::scriptName(url), name);
+    QCOMPARE(url.host(), server.host());
+    QCOMPARE(url.query(), server.query());
+    // Replaces the name of another script
+    QCOMPARE(SieveJob::scriptUrl(SieveJob::scriptUrl(server, u"other/script"_s), name), url);
 }
 
 QTEST_GUILESS_MAIN(SieveJobTest)

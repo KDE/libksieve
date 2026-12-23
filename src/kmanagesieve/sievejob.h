@@ -29,14 +29,23 @@ class SessionUiProxy;
  * This class provides functionality to manage sieve scripts
  * on an IMAP server.
  *
- * The name of the script is the last part of the path of the URL. Slashes in the
- * name have to be percent-encoded.
+ * Scripts are identified by the URL returned by scriptUrl().
  */
 class KMANAGESIEVE_EXPORT SieveJob : public QObject
 {
     Q_OBJECT
 
 public:
+    /*!
+     * Returns the URL of the script called \a name on the same server as \a url.
+     */
+    [[nodiscard]] static QUrl scriptUrl(const QUrl &url, const QString &name);
+
+    /*!
+     * Returns the name of the script identified by \a url.
+     */
+    [[nodiscard]] static QString scriptName(const QUrl &url);
+
     /*!
      * Stores a sieve script on an IMAP server.
      *

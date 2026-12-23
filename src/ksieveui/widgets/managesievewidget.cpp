@@ -269,8 +269,7 @@ void ManageSieveWidget::generateNewScript(const QString &title)
         return;
     }
 
-    u = u.adjusted(QUrl::RemoveFilename);
-    u.setPath(u.path() + u'/' + name);
+    u = KManageSieve::SieveJob::scriptUrl(u, name);
 
     QTreeWidgetItem *parentItem = currentItem;
     const int numberOfElement(parentItem->childCount());
@@ -320,8 +319,7 @@ void ManageSieveWidget::slotEditScript()
     if (url.isEmpty()) {
         return;
     }
-    url = url.adjusted(QUrl::RemoveFilename);
-    url.setPath(url.path() + u'/' + currentItem->text(0));
+    url = KManageSieve::SieveJob::scriptUrl(url, currentItem->text(0));
     const auto sieveimapaccountsettings = parent->data(0, SIEVE_SERVER_IMAP_SETTINGS).value<KSieveCore::SieveImapAccountSettings>();
     const QStringList currentCapabilities = parent->data(0, SIEVE_SERVER_CAPABILITIES).toStringList();
     const QStringList listscript = parent->data(0, SIEVE_SERVER_LIST_SCRIPT).toStringList();
@@ -393,8 +391,7 @@ void ManageSieveWidget::changeActiveScript(QTreeWidgetItem *item, bool activate,
     if (!selected) {
         return;
     }
-    u = u.adjusted(QUrl::RemoveFilename);
-    u.setPath(u.path() + u'/' + selected->text(0));
+    u = KManageSieve::SieveJob::scriptUrl(u, selected->text(0));
 
     KManageSieve::SieveJob *job = nullptr;
     if (activate) {
@@ -456,8 +453,7 @@ void ManageSieveWidget::slotRenameScript()
         return;
     }
 
-    u = u.adjusted(QUrl::RemoveFilename);
-    u.setPath(u.path() + u'/' + currentItem->text(0));
+    u = KManageSieve::SieveJob::scriptUrl(u, currentItem->text(0));
 #ifdef USE_RENAME_SIEVE_METHOD
     KManageSieve::SieveJob *job = KManageSieve::SieveJob::rename(u, newName);
     connect(job, &KManageSieve::SieveJob::result, this, &ManageSieveWidget::slotRenameResult);
@@ -517,8 +513,7 @@ void ManageSieveWidget::slotDeleteScript()
         return;
     }
 
-    u = u.adjusted(QUrl::RemoveFilename);
-    u.setPath(u.path() + u'/' + currentItem->text(0));
+    u = KManageSieve::SieveJob::scriptUrl(u, currentItem->text(0));
 
     KManageSieve::SieveJob *job = KManageSieve::SieveJob::del(u);
     connect(job, &KManageSieve::SieveJob::result, this, &ManageSieveWidget::slotDeleteResult);
@@ -610,8 +605,7 @@ void ManageSieveWidget::slotGotList(KManageSieve::SieveJob *job, bool success, c
     bool hasKep14EditorMode = KSieveCore::Util::hasKep14Support(sieveCapabilities, listScript, activeScript);
     if (hasKep14EditorMode) {
         QUrl u = mUrls[parent];
-        u = u.adjusted(QUrl::RemoveFilename);
-        u.setPath(u.path() + u'/' + u"USER"_s);
+        u = KManageSieve::SieveJob::scriptUrl(u, u"USER"_s);
         auto parseJob = new KSieveCore::ParseUserScriptJob(u, this);
         parseJob->setAutoDelete(true);
         parseJob->setProperty("parentItem", QVariant::fromValue<QTreeWidgetItem *>(parent));

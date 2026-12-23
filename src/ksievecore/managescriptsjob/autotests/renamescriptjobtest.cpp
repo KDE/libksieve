@@ -36,6 +36,9 @@ void RenameScriptJobTest::shouldBeStart_data()
 
     QTest::newRow("samefilename") << u"foo1"_s << QUrl(u"http://www.kde.org/foo1"_s) << false;
 
+    QTest::newRow("sameEndAfterSlash") << u"foo1"_s << QUrl(u"http://www.kde.org/bar%2Ffoo1"_s) << true;
+    QTest::newRow("sameNameWithSlash") << u"bar/foo1"_s << QUrl(u"http://www.kde.org/bar%2Ffoo1"_s) << false;
+
     QTest::newRow("cannotStartHasEmptyName") << u" "_s << QUrl(u"http://www.kde.org"_s) << false;
     // QTest::newRow("cannotStartHasInvalidUrl") <<  u"foo"_s << QUrl(u" "_s) << false;
 }

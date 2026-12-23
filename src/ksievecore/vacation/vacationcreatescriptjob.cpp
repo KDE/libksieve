@@ -89,8 +89,7 @@ void VacationCreateScriptJob::start()
     if (mKep14Support && mActivate && !mScriptActive) {
         mUserJobRunning = true;
         QUrl url = mUrl;
-        url = url.adjusted(QUrl::RemoveFilename);
-        url.setPath(url.path() + u'/' + QLatin1StringView("USER"));
+        url = KManageSieve::SieveJob::scriptUrl(url, QLatin1StringView("USER"));
         mParseUserJob = new KSieveCore::ParseUserScriptJob(url, this);
         connect(mParseUserJob, &KSieveCore::ParseUserScriptJob::finished, this, &VacationCreateScriptJob::slotGotActiveScripts);
         mParseUserJob->start();
@@ -168,8 +167,8 @@ void VacationCreateScriptJob::slotGotActiveScripts(KSieveCore::ParseUserScriptJo
     }
 
     QStringList list = job->activeScriptList();
-    if (!list.contains(mUrl.fileName())) {
-        list.prepend(mUrl.fileName());
+    if (!list.contains(KManageSieve::SieveJob::scriptName(mUrl))) {
+        list.prepend(KManageSieve::SieveJob::scriptName(mUrl));
     }
     mCreateJob = new KSieveCore::GenerateGlobalScriptJob(mUrl, this);
     mCreateJob->addUserActiveScripts(list);

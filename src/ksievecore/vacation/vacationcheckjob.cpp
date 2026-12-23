@@ -53,8 +53,7 @@ void VacationCheckJob::start()
 {
     if (mKep14Support) {
         QUrl url = mUrl;
-        url = url.adjusted(QUrl::RemoveFilename);
-        url.setPath(url.path() + u'/' + QLatin1StringView("USER"));
+        url = KManageSieve::SieveJob::scriptUrl(url, QLatin1StringView("USER"));
         mParseJob = new KSieveCore::ParseUserScriptJob(url, this);
         connect(mParseJob, &KSieveCore::ParseUserScriptJob::finished, this, &VacationCheckJob::slotGotActiveScripts);
         mParseJob->start();
@@ -97,7 +96,7 @@ void VacationCheckJob::slotGetResult(KManageSieve::SieveJob *job, bool success, 
             if (!success) {
                 mNoScriptFound = true;
             }
-            Q_EMIT vacationScriptActive(this, mUrl.fileName(), false);
+            Q_EMIT vacationScriptActive(this, KManageSieve::SieveJob::scriptName(mUrl), false);
             return;
         }
 
@@ -111,9 +110,9 @@ void VacationCheckJob::slotGetResult(KManageSieve::SieveJob *job, bool success, 
         }
 
         if (hasVacationActive) {
-            mActiveScripts << mUrl.fileName();
+            mActiveScripts << KManageSieve::SieveJob::scriptName(mUrl);
         }
-        Q_EMIT vacationScriptActive(this, mUrl.fileName(), hasVacationActive);
+        Q_EMIT vacationScriptActive(this, KManageSieve::SieveJob::scriptName(mUrl), hasVacationActive);
     }
 }
 
@@ -180,10 +179,9 @@ void VacationCheckJob::getNextScript()
         return;
     }
     QUrl url = mUrl;
-    url = url.adjusted(QUrl::RemoveFilename);
-    url.setPath(url.path() + u'/' + mAvailableScripts.at(mScriptPos));
+    url = KManageSieve::SieveJob::scriptUrl(url, mAvailableScripts.at(mScriptPos));
     mScriptPos += 1;
-    if (KSieveCore::Util::isKep14ProtectedName(url.fileName())) {
+    if (KSieveCore::Util::isKep14ProtectedName(KManageSieve::SieveJob::scriptName(url))) {
         getNextScript();
         return;
     }

@@ -44,7 +44,7 @@ void RenameScriptJob::setNewName(const QString &newName)
 
 bool RenameScriptJob::canStart() const
 {
-    return !d->mNewName.trimmed().isEmpty() && d->mOldUrl.isValid() && (d->mNewName.trimmed() != d->mOldUrl.fileName());
+    return !d->mNewName.trimmed().isEmpty() && d->mOldUrl.isValid() && (d->mNewName.trimmed() != KManageSieve::SieveJob::scriptName(d->mOldUrl));
 }
 
 void RenameScriptJob::start()
@@ -66,8 +66,7 @@ void RenameScriptJob::slotGetResult([[maybe_unused]] KManageSieve::SieveJob *job
         return;
     }
     QUrl u = d->mOldUrl;
-    u = u.adjusted(QUrl::RemoveFilename);
-    u.setPath(u.path() + d->mNewName.trimmed());
+    u = KManageSieve::SieveJob::scriptUrl(u, d->mNewName.trimmed());
     d->mNewUrl = std::move(u);
     KManageSieve::SieveJob *putJob = KManageSieve::SieveJob::put(d->mNewUrl, script, d->mIsActive, d->mIsActive);
     connect(putJob, &KManageSieve::SieveJob::result, this, &RenameScriptJob::slotPutScript);

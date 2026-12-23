@@ -8,6 +8,7 @@
 #include "akonadiimapsettinginterface.h"
 #include "libksievecore_debug.h"
 #include "sieveimappasswordprovider.h"
+#include <KManageSieve/SieveJob>
 #include <MailTransport/Transport>
 #include <PimCommon/PimUtil>
 #include <QUrlQuery>
@@ -203,7 +204,7 @@ void FindAccountInfoJob::slotPasswordsRequested(const QString &sievePassword, co
     }
     sieveUrl = sieveUrl.adjusted(QUrl::RemoveFilename);
     if (mWithVacationFileName) {
-        sieveUrl.setPath(sieveUrl.path() + u'/' + mCustomImapSettingsInterface->sieveVacationFilename());
+        sieveUrl = KManageSieve::SieveJob::scriptUrl(sieveUrl, mCustomImapSettingsInterface->sieveVacationFilename());
     }
     mAccountInfo.sieveUrl = std::move(sieveUrl);
     sendAccountInfo();
