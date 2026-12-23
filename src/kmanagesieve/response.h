@@ -44,6 +44,7 @@ public:
     [[nodiscard]] bool operationSuccessful() const;
 
     void clear();
+    void setExtra(const QByteArray &extra);
     [[nodiscard]] bool parseResponse(const QByteArray &line);
 
 private:

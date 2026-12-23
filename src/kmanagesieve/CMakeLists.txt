@@ -125,3 +125,7 @@ install(
     FILE KPim6KManageSieveTargets.cmake
     NAMESPACE KPim6::
 )
+
+if(BUILD_TESTING)
+    add_subdirectory(autotests)
+endif()

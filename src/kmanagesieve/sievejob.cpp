@@ -56,25 +56,36 @@ static void append_lf2crlf(QByteArray &out, const QByteArray &in)
     out.resize(d - out.begin());
 }
 
+static QByteArray quoted(const QString &name)
+{
+    QByteArray result = name.toUtf8();
+    if (result.contains('\r') || result.contains('\n')) {
+        return '{' + QByteArray::number(result.size()) + "+}\r\n" + result;
+    }
+    result.replace('\\', "\\\\");
+    result.replace('"', "\\\"");
+    return '"' + result + '"';
+}
+
 void SieveJob::Private::run(Session *session)
 {
     switch (mCommands.top()) {
     case Get: {
         const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
-        session->sendData("GETSCRIPT \"" + filename.toUtf8() + "\"");
+        session->sendData("GETSCRIPT " + quoted(filename));
         break;
     }
     case Put: {
         const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
         QByteArray encodedData;
         append_lf2crlf(encodedData, mScript.toUtf8());
-        session->sendData("PUTSCRIPT \"" + filename.toUtf8() + "\" {" + QByteArray::number(encodedData.size()) + "+}");
+        session->sendData("PUTSCRIPT " + quoted(filename) + " {" + QByteArray::number(encodedData.size()) + "+}");
         session->sendData(encodedData);
         break;
     }
     case Activate: {
         const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
-        session->sendData("SETACTIVE \"" + filename.toUtf8() + "\"");
+        session->sendData("SETACTIVE " + quoted(filename));
         break;
     }
     case Deactivate:
@@ -86,12 +97,12 @@ void SieveJob::Private::run(Session *session)
         break;
     case Delete: {
         const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
-        session->sendData("DELETESCRIPT \"" + filename.toUtf8() + "\"");
+        session->sendData("DELETESCRIPT " + quoted(filename));
         break;
     }
     case Rename: {
         const QString filename = mUrl.fileName(/*QUrl::ObeyTrailingSlash*/);
-        const QByteArray ba = QByteArray("RENAMESCRIPT \"" + filename.toUtf8() + "\" \"" + mNewName.toUtf8() + "\"");
+        const QByteArray ba = "RENAMESCRIPT " + quoted(filename) + ' ' + quoted(mNewName);
         session->sendData(ba);
         break;
     }
@@ -111,19 +122,21 @@ bool SieveJob::Private::handleResponse(const Response &response, const QByteArra
         return false;
     }
     const Command lastCmd = mCommands.top();
+    // Strings are either quoted or sent as data block
+    const QByteArray text = response.type() == Response::Quantity ? data : response.key();
 
     QString errMsg;
     // handle non-action responses
     if (response.type() != Response::Action) {
         switch (lastCmd) {
         case Get:
-            mScript = QString::fromUtf8(data);
+            mScript = QString::fromUtf8(text);
             break;
         case List:
         case SearchActive: {
-            const QString filename = QString::fromUtf8(response.key());
+            const QString filename = QString::fromUtf8(text);
             mAvailableScripts.append(filename);
-            const bool isActive = response.extra() == "ACTIVE";
+            const bool isActive = response.extra().compare("ACTIVE", Qt::CaseInsensitive) == 0;
 
             if (isActive) {
                 mActiveScriptName = filename;

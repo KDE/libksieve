@@ -6,7 +6,6 @@
 */
 
 #include "response.h"
-#include "kmanagersieve_debug.h"
 
 void KManageSieve::Response::clear()
 {
@@ -47,88 +46,91 @@ KManageSieve::Response::Type KManageSieve::Response::type() const
     return m_type;
 }
 
-static uint parseQuantity(const QByteArray &line, int start, bool *ok = nullptr)
+void KManageSieve::Response::setExtra(const QByteArray &extra)
 {
-    // expecting {quantity} at start
-    int end = line.indexOf("+}", start + 1);
-    // some older versions of Cyrus enclose the literal size just in { } instead of { +}
-    if (end == -1) {
-        end = line.indexOf('}', start + 1);
-    }
+    m_extra = extra;
+}
 
-    return QByteArrayView(line).mid(start + 1, end - start - 1).toUInt(ok);
+static uint parseQuantity(const QByteArray &line, qsizetype start, bool *ok = nullptr)
+{
+    const auto end = line.indexOf('}', start + 1);
+    if (end < 0) {
+        if (ok) {
+            *ok = false;
+        }
+        return 0;
+    }
+    auto size = line.sliced(start + 1, end - start - 1);
+    if (size.endsWith('+')) {
+        size.chop(1);
+    }
+    return size.toUInt(ok);
+}
+
+static qsizetype readQuotedString(const QByteArray &line, qsizetype start, QByteArray &value)
+{
+    for (auto index = start + 1; index < line.size(); ++index) {
+        const auto character = line.at(index);
+        if (character == '"') {
+            return index + 1;
+        }
+        if (character == '\\' && index + 1 < line.size()) {
+            value.append(line.at(++index));
+        } else {
+            value.append(character);
+        }
+    }
+    return -1;
 }
 
 bool KManageSieve::Response::parseResponse(const QByteArray &line)
 {
     clear();
+    if (line.isEmpty()) {
+        return false;
+    }
 
-    switch (line.at(0)) {
-    case '{': {
+    if (line.startsWith('{')) {
         m_type = Quantity;
         bool ok = false;
         m_quantity = parseQuantity(line, 0, &ok);
         return ok;
     }
-    case '"':
-        // expecting "key" "value" pairs
+
+    if (line.startsWith('"')) {
         m_type = KeyValuePair;
-        break;
-    default: {
-        // expecting single string
-        m_type = Action;
-        m_key = line;
-
-        // Sometimes NO is followed by a quantity (multiline error message). Ex:
-        // S:  "NO {62}"
-        // S:  "script errors:"
-        // S:  line 17: syntax error, unexpected $undefined
-        const int bracePos = line.indexOf('{');
-        if (bracePos > 0) {
-            m_quantity = parseQuantity(line, bracePos);
+        const auto end = readQuotedString(line, 0, m_key);
+        if (end < 0) {
+            return false;
         }
-        return true;
-    }
-    }
-
-    int start = 0;
-    int end = line.indexOf('"', start + 1);
-    if (end == -1) {
-        qCDebug(KMANAGERSIEVE_LOG) << "Invalid protocol in:" << line;
-        m_key = line.right(line.length() - start);
-        return true;
-    }
-    m_key = line.mid(start + 1, end - start - 1);
-
-    start = line.indexOf('"', end + 1);
-    if (start == -1) {
-        if (line.length() > end) {
-            // skip " and space
-            m_extra = line.right(line.length() - end - 2);
+        const auto remainder = line.sliced(end).trimmed();
+        if (remainder.startsWith('"')) {
+            return readQuotedString(remainder, 0, m_value) >= 0;
         }
+        m_extra = remainder;
         return true;
     }
 
-    end = line.indexOf('"', start + 1);
-    if (end == -1) {
-        qCDebug(KMANAGERSIEVE_LOG) << "Invalid protocol in:" << line;
-        m_value = line.right(line.length() - start);
-        return true;
+    m_type = Action;
+    m_key = line;
+    // A literal error message starts after the status and optional response code.
+    const auto brace = line.lastIndexOf(" {");
+    if (brace > 0 && line.endsWith('}') && !line.contains('"')) {
+        m_quantity = parseQuantity(line, brace + 1);
     }
-
-    m_value = line.mid(start + 1, end - start - 1);
     return true;
 }
 
 KManageSieve::Response::Result KManageSieve::Response::operationResult() const
 {
     if (m_type == Action) {
-        const QByteArray response = m_key.left(2);
+        const auto separator = m_key.indexOf(' ');
+        const auto response = (separator < 0 ? m_key : m_key.first(separator)).toUpper();
         if (response == "OK") {
             return Ok;
         } else if (response == "NO") {
             return No;
-        } else if (response == "BY" /*E*/) {
+        } else if (response == "BYE") {
             return Bye;
         }
     }

@@ -155,45 +155,47 @@ void SessionThread::doSendData(const QByteArray &data)
 void SessionThread::slotDataReceived()
 {
     Q_ASSERT(QThread::currentThread() == thread());
-    if (m_pendingQuantity > 0) {
-        const QByteArray buffer = m_socket->read(qMin(m_pendingQuantity, m_socket->bytesAvailable()));
-        m_data += buffer;
-        m_pendingQuantity -= buffer.size();
-        if (m_pendingQuantity <= 0) {
+    while (true) {
+        if (m_pendingQuantity >= 0) {
+            const QByteArray buffer = m_socket->read(qMin(m_pendingQuantity, m_socket->bytesAvailable()));
+            m_data += buffer;
+            m_pendingQuantity -= buffer.size();
+            if (m_pendingQuantity > 0 || !m_socket->canReadLine()) {
+                return; // waiting for more data
+            }
+            // The rest of the line, e.g. ACTIVE after the name of a script
+            m_lastResponse.setExtra(m_socket->readLine().trimmed());
+            m_pendingQuantity = -1;
             qCDebug(KMANAGERSIEVE_LOG) << "S: " << m_data.trimmed();
-            Q_EMIT responseReceived(m_lastResponse, m_data);
         } else {
-            return; // waiting for more data
-        }
-    }
-
-    while (m_socket->canReadLine()) {
-        QByteArray line = m_socket->readLine();
-        if (line.endsWith("\r\n")) { // krazy:exclude=strings
-            line.chop(2);
-        }
-        if (line.isEmpty()) {
-            continue; // ignore CRLF after data blocks
-        }
-        qCDebug(KMANAGERSIEVE_LOG) << "S: " << line;
-        Response r;
-        if (!r.parseResponse(line)) {
-            qCDebug(KMANAGERSIEVE_LOG) << "protocol violation!";
-            doDisconnectFromHost(false);
-        }
-        qCDebug(KMANAGERSIEVE_LOG) << r.type() << r.key() << r.value() << r.extra() << r.quantity();
-
-        m_lastResponse = r;
-        if (r.quantity() > 0) {
+            if (!m_socket->canReadLine()) {
+                return;
+            }
+            QByteArray line = m_socket->readLine();
+            if (line.endsWith("\r\n")) { // krazy:exclude=strings
+                line.chop(2);
+            }
+            if (line.isEmpty()) {
+                continue;
+            }
+            qCDebug(KMANAGERSIEVE_LOG) << "S: " << line;
             m_data.clear();
-            m_pendingQuantity = r.quantity();
-            slotDataReceived(); // in case the data block is already completely in the buffer
-            return;
-        } else if (r.operationResult() == Response::Bye) {
+            if (!m_lastResponse.parseResponse(line)) {
+                Q_EMIT error(QAbstractSocket::UnknownSocketError, i18n("The server sent an invalid response."));
+                doDisconnectFromHost(false);
+                return;
+            }
+            if (m_lastResponse.type() == Response::Quantity || m_lastResponse.quantity() > 0) {
+                m_pendingQuantity = m_lastResponse.quantity();
+                continue;
+            }
+        }
+
+        Q_EMIT responseReceived(m_lastResponse, m_data);
+        if (m_lastResponse.operationResult() == Response::Bye) {
             doDisconnectFromHost(false);
             return;
         }
-        Q_EMIT responseReceived(r, QByteArray());
     }
 }
 

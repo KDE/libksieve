@@ -121,17 +121,17 @@ void Session::processResponse(const KManageSieve::Response &response, const QByt
             } else {
                 qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Unknown action " << response.action() << ".";
             }
-        } else if (response.key() == "IMPLEMENTATION") {
+        } else if (response.key().compare("IMPLEMENTATION", Qt::CaseInsensitive) == 0) {
             m_implementation = QString::fromLatin1(response.value());
             qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Connected to Sieve server: " << response.value();
-        } else if (response.key() == "SASL") {
+        } else if (response.key().compare("SASL", Qt::CaseInsensitive) == 0) {
             m_saslMethods = QString::fromLatin1(response.value()).split(u' ', Qt::SkipEmptyParts);
             qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Server SASL authentication methods: " << m_saslMethods;
-        } else if (response.key() == "SIEVE") {
+        } else if (response.key().compare("SIEVE", Qt::CaseInsensitive) == 0) {
             // Save script capabilities
             m_sieveExtensions = QString::fromLatin1(response.value()).split(u' ', Qt::SkipEmptyParts);
             qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Server script capabilities: " << m_sieveExtensions;
-        } else if (response.key() == "STARTTLS") {
+        } else if (response.key().compare("STARTTLS", Qt::CaseInsensitive) == 0) {
             qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Server supports TLS";
             m_supportsStartTls = true;
         } else {
