@@ -1,6 +1,55 @@
 # SPDX-FileCopyrightText: 2011-2026 Laurent Montel <montel@kde.org>
 # SPDX-License-Identifier: BSD-3-Clause
 
+set(KTEXTADDONS_MIN_VERSION "2.3.0")
+find_package(
+    Qt6
+    ${QT_REQUIRED_VERSION}
+    CONFIG
+    REQUIRED
+    COMPONENTS
+        PrintSupport
+        WebEngineWidgets
+)
+find_package(KF6ColorScheme ${KF_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6KIO ${KF_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6Config ${KF_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6WidgetsAddons ${KF_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6IconThemes ${KF_MIN_VERSION} CONFIG REQUIRED)
+find_package(KPim6Libkdepim ${LIBKDEPIM_LIB_VERSION} CONFIG REQUIRED)
+find_package(KF6NewStuff ${KF_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6SyntaxHighlighting ${KF_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6Sonnet ${KF_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6TextEditTextToSpeech ${KTEXTADDONS_MIN_VERSION} CONFIG)
+if(TARGET KF6::TextEditTextToSpeech)
+    set(HAVE_KTEXTADDONS_TEXT_TO_SPEECH_SUPPORT TRUE)
+endif()
+find_package(KF6TextCustomEditor ${KTEXTADDONS_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6TextAddonsWidgets ${KTEXTADDONS_MIN_VERSION} CONFIG REQUIRED)
+find_package(KF6TextUtils ${KTEXTADDONS_MIN_VERSION} CONFIG REQUIRED)
+option(OPTION_ADD_AUTOGENERATETEXT "Add support for autogenerate text plugin" ON)
+if(OPTION_ADD_AUTOGENERATETEXT)
+    find_package(KF6TextAutoGenerateText ${KTEXTADDONS_MIN_VERSION} CONFIG)
+    set_package_properties(
+        KF6TextAutoGenerateText
+        PROPERTIES
+            TYPE
+                OPTIONAL
+            PURPOSE
+                "Required for building AI plugins support"
+            DESCRIPTION
+                "Use AI plugin"
+    )
+    option(OPTION_ADD_INTERNAL_PLUGIN "Add support for internal plugin (experimental)" OFF)
+endif()
+
+if(TARGET KF6::TextAutoGenerateText)
+    set(HAVE_TEXT_AUTOGENERATE_TEXT TRUE)
+    if(OPTION_ADD_INTERNAL_PLUGIN)
+        set(HAVE_TEXTAUTOGENERATE_INTERNAL_TOOLS TRUE)
+    endif()
+endif()
+
 ecm_setup_version(PROJECT VARIABLE_PREFIX LIBKSIEVEUI
                         VERSION_HEADER "${CMAKE_CURRENT_BINARY_DIR}/libksieveui_version.h"
                         PACKAGE_VERSION_FILE "${CMAKE_CURRENT_BINARY_DIR}/KPim6KSieveUiConfigVersion.cmake"

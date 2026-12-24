@@ -117,7 +117,7 @@ file(
 )
 ecm_check_outbound_license(LICENSES GPL-2.0-only  FILES ${ALL_SOURCE_FILES})
 
-set(KTEXTADDONS_MIN_VERSION "2.3.0")
+option(BUILD_KSIEVEUI "Build the KSieve UI library" ON)
 
 set(IDENTITYMANAGEMENT_LIB_VERSION "6.9.40")
 set(KMAILTRANSPORT_LIB_VERSION "6.9.40")
@@ -149,39 +149,14 @@ set_package_properties(
             REQUIRED
 )
 
-find_package(
-    Qt6
-    ${QT_REQUIRED_VERSION}
-    CONFIG
-    REQUIRED
-        Network
-        Widgets
-        PrintSupport
-        WebEngineWidgets
-)
+find_package(Qt6 ${QT_REQUIRED_VERSION} CONFIG REQUIRED Network)
 find_package(KF6I18n ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6ColorScheme ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6KIO ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6Config ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6CoreAddons ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6WidgetsAddons ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6IconThemes ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KPim6PimCommon ${PIMCOMMON_LIB_VERSION} CONFIG REQUIRED)
-find_package(KPim6Libkdepim ${LIBKDEPIM_LIB_VERSION} CONFIG REQUIRED)
-find_package(KF6NewStuff ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6SyntaxHighlighting ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6Sonnet ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6Mime ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KPim6IdentityManagementCore ${IDENTITYMANAGEMENT_LIB_VERSION} CONFIG REQUIRED)
 find_package(KPim6MailTransport ${KMAILTRANSPORT_LIB_VERSION} CONFIG REQUIRED)
 
-find_package(KF6TextEditTextToSpeech ${KTEXTADDONS_MIN_VERSION} CONFIG)
-if(TARGET KF6::TextEditTextToSpeech)
-    set(HAVE_KTEXTADDONS_TEXT_TO_SPEECH_SUPPORT TRUE)
-endif()
-find_package(KF6TextCustomEditor ${KTEXTADDONS_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6TextAddonsWidgets ${KTEXTADDONS_MIN_VERSION} CONFIG REQUIRED)
-find_package(KF6TextUtils ${KTEXTADDONS_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6DocTools ${KF_MIN_VERSION})
 set_package_properties(
     KF6DocTools
@@ -191,28 +166,6 @@ set_package_properties(
         TYPE
             OPTIONAL
 )
-option(OPTION_ADD_AUTOGENERATETEXT "Add support for autogenerate text plugin" ON)
-if(OPTION_ADD_AUTOGENERATETEXT)
-    find_package(KF6TextAutoGenerateText ${KTEXTADDONS_MIN_VERSION} CONFIG)
-    set_package_properties(
-        KF6TextAutoGenerateText
-        PROPERTIES
-            TYPE
-                OPTIONAL
-            PURPOSE
-                "Required for building AI plugins support"
-            DESCRIPTION
-                "Use AI plugin"
-    )
-    option(OPTION_ADD_INTERNAL_PLUGIN "Add support for internal plugin (experimental)" OFF)
-endif()
-
-if(TARGET KF6::TextAutoGenerateText)
-    set(HAVE_TEXT_AUTOGENERATE_TEXT TRUE)
-    if(OPTION_ADD_INTERNAL_PLUGIN)
-        set(HAVE_TEXTAUTOGENERATE_INTERNAL_TOOLS TRUE)
-    endif()
-endif()
 
 ########### Targets ###########
 ecm_set_disabled_deprecation_versions(QT 6.12.0 KF 6.33.0 )
