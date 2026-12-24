@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
 "PO-Revision-Date: 2025-09-27 11:40+0200\n"
 "Last-Translator: Iñigo Salvador Azurmendi <xalba@ni.eus>\n"
 "Language-Team: Basque <kde-i18n-eu@kde.org>\n"
@@ -22,43 +22,38 @@ msgstr ""
 "X-Generator: Lokalize 25.08.1\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: kmanagesieve/session.cpp:91
+#: kmanagesieve/session.cpp:133
+#, kde-format
+msgid "The server did not respond in time."
+msgstr ""
+
+#: kmanagesieve/session.cpp:153
+#, kde-format
+msgid "The connection to the Sieve server was lost."
+msgstr ""
+
+#: kmanagesieve/session.cpp:172
+#, kde-format
+msgid "The server closed the connection: %1"
+msgstr ""
+
+#: kmanagesieve/session.cpp:185
 #, kde-format
 msgid "Cannot use TLS since the underlying Qt library does not support it."
 msgstr ""
 "Ezin du TLS erabili azpian dagoen Qt liburutegiak ez baitu haren euskarririk."
 
-#: kmanagesieve/session.cpp:98
-#, kde-format
-msgid ""
-"TLS encryption was requested, but your Sieve server does not advertise TLS "
-"in its capabilities.\n"
-"You can choose to try to initiate TLS negotiations nonetheless, or cancel "
-"the operation."
-msgstr ""
-"TLS zifratzea eskatu da, baina zure «Sieve» zerbitzariak ez du bere "
-"gaitasunen artean TLS iragartzen.\n"
-"Hala ere, TLS negoziazioa hasten saia zaitezke, edo eragiketa bertan behera "
-"utz dezakezu."
-
-#: kmanagesieve/session.cpp:100
-#, kde-format
-msgctxt "@title:window"
-msgid "Sieve Server Does Not Advertise TLS"
-msgstr "«Sieve» zerbitzariak ez du TLS iragartzen"
-
-#: kmanagesieve/session.cpp:101
-#, kde-format
-msgctxt "@action:button"
-msgid "&Start TLS nonetheless"
-msgstr "Abiara&zi TLS hala ere"
-
-#: kmanagesieve/session.cpp:105
+#: kmanagesieve/session.cpp:197
 #, kde-format
 msgid "TLS encryption requested, but not supported by server."
 msgstr "TLS zifratzea eskatu da, baina zerbitzariak ez du onartzen."
 
-#: kmanagesieve/session.cpp:147
+#: kmanagesieve/session.cpp:216
+#, kde-format
+msgid "The server refused the connection: %1"
+msgstr ""
+
+#: kmanagesieve/session.cpp:242
 #, kde-format
 msgid ""
 "The server does not seem to support TLS. Disable TLS if you want to connect "
@@ -67,36 +62,31 @@ msgstr ""
 "Ez du ematen zerbitzariak TLS onartzen duenik. Ezgaitu TLS zifratzerik gabe "
 "konektatu nahi baduzu."
 
-#: kmanagesieve/session.cpp:259
+#: kmanagesieve/session.cpp:378
 #, kde-format
-msgid "Sieve Authentication Details"
-msgstr "«Sieve» autentifikazioaren xehetasunak"
+msgid "No username or password was provided."
+msgstr ""
 
-#: kmanagesieve/session.cpp:261
+#: kmanagesieve/session.cpp:415
 #, kde-format
 msgid ""
-"Please enter your authentication details for your sieve account "
-"\"%1\" (usually the same as your email password):"
+"The identity of the server could not be verified:\n"
+"%1"
 msgstr ""
-"Mesedez, sartu zure \"%1\" «sieve» kontuaren autentifikazio xehetasunak (e-"
-"postaren pasahitzaren berdina izan ohi da):"
 
-#: kmanagesieve/session.cpp:322
+#: kmanagesieve/sessionthread.cpp:205
+#, kde-format
+msgid "The server sent an invalid response."
+msgstr ""
+
+#: kmanagesieve/sessionthread.cpp:259
 #, kde-format
 msgid ""
-"The Sieve server on %1 has reported an error:\n"
-"%2"
+"Could not authenticate with the server.\n"
+"%1"
 msgstr ""
-"%1(e)ko «Sieve» zerbitzariak errore bat jakinarazi du:\n"
-"%2"
 
-#: kmanagesieve/session.cpp:322
-#, kde-format
-msgctxt "@title:window"
-msgid "Sieve Manager"
-msgstr "«Sieve» kudeatzailea"
-
-#: kmanagesieve/sessionthread.cpp:300
+#: kmanagesieve/sessionthread.cpp:332
 #, kde-format
 msgid ""
 "Authentication failed.\n"
@@ -109,7 +99,12 @@ msgstr ""
 "Zerbitzariaren erantzun du:\n"
 "%1"
 
-#: kmanagesieve/sievejob.cpp:143 kmanagesieve/sievejob.cpp:150
+#: kmanagesieve/sessionthread.cpp:469
+#, kde-format
+msgid "The TLS negotiation with the server failed."
+msgstr ""
+
+#: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
 msgid ""
 "The script did not upload successfully.\n"
@@ -122,7 +117,7 @@ msgstr ""
 "Zerbitzariaren erantzun du:\n"
 "%1"
 
-#: kmanagesieve/sievejob.cpp:155
+#: kmanagesieve/sievejob.cpp:200
 #, kde-format
 msgid ""
 "The script did not upload successfully.\n"
@@ -380,7 +375,7 @@ msgstr "Errore ezezagun bat aurkitu da."
 msgid "Path is not specified."
 msgstr "Bide-izena zehazteke dago."
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:96
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:95
 #, kde-format
 msgid ""
 "Error writing \"MASTER\" script on server.\n"
@@ -391,7 +386,7 @@ msgstr ""
 "Zerbitzariaren erantzuna:\n"
 "%1"
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:134
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:132
 #, kde-format
 msgid ""
 "Error writing \"User\" script on server.\n"
@@ -403,7 +398,7 @@ msgstr ""
 "%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
-#: ksieveui/debug/sievedebugdialog.cpp:186
+#: ksieveui/debug/sievedebugdialog.cpp:183
 #: ksieveui/managesievescriptsdialog.cpp:180
 #, kde-format
 msgid ""
@@ -435,12 +430,12 @@ msgstr "Lanarekin hastea ezinezkoa da"
 msgid "An error occurred during loading the sieve script."
 msgstr "«sieve» gidoia zamatzerakoan errore bat gertatu da."
 
-#: ksievecore/managescriptsjob/renamescriptjob.cpp:79
+#: ksievecore/managescriptsjob/renamescriptjob.cpp:78
 #, kde-format
 msgid "An error occurred during saving the sieve script."
 msgstr "Errore bat gertatu da «sieve» gidoia gordetzean."
 
-#: ksievecore/managescriptsjob/renamescriptjob.cpp:89
+#: ksievecore/managescriptsjob/renamescriptjob.cpp:88
 #, kde-format
 msgid "An error occurred during deleting the sieve script."
 msgstr "Errore bat gertatu da «sieve» gidoia ezabatzean."
@@ -486,12 +481,12 @@ msgid ""
 msgstr ""
 "Egiaztatu, abioan oraindik «bulegotik kanpo» erantzunik konfiguratuta dagoen."
 
-#: ksievecore/vacation/vacationcheckjob.cpp:126
+#: ksievecore/vacation/vacationcheckjob.cpp:125
 #, kde-format
 msgid "ParseUserScriptJob failed: %1"
 msgstr "«ParseUserScriptJob»ek huts egin du: %1"
 
-#: ksievecore/vacation/vacationcheckjob.cpp:141
+#: ksievecore/vacation/vacationcheckjob.cpp:140
 #, kde-format
 msgid ""
 "Failed to get the list of Sieve scripts.\n"
@@ -502,7 +497,7 @@ msgstr ""
 "Zerbitzariaren erantzun du:\n"
 "%1"
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:144
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:143
 #, kde-format
 msgid ""
 "Sieve script installed successfully on the server '%1'.\n"
@@ -511,7 +506,7 @@ msgstr ""
 "«Sieve» gidoia ondo instalatu da '%1' zerbitzarian.\n"
 "«Bulegotik kanpo» erantzuna, orain, aktibo dago."
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:147
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:146
 #, kde-format
 msgid ""
 "Sieve script installed successfully on the server '%1'.\n"
@@ -520,7 +515,7 @@ msgstr ""
 "«Sieve» gidoia ondo instalatu da '%1' zerbitzarian.\n"
 "«Bulegotik kanpo» erantzuna desaktibatu egin da."
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:151
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:150
 #, kde-format
 msgid "Impossible to install script on server '%1'"
 msgstr "Gidoia '%1' zerbitzarian instalatzea ezinezkoa da"
@@ -2343,7 +2338,7 @@ msgstr "Ezabatu gidoia"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
 #: ksieveui/widgets/managesievewidget.cpp:261
 #: ksieveui/widgets/managesievewidget.cpp:268
-#: ksieveui/widgets/managesievewidget.cpp:279
+#: ksieveui/widgets/managesievewidget.cpp:278
 #, kde-format
 msgctxt "@title:window"
 msgid "New Script"
@@ -2517,7 +2512,7 @@ msgstr ""
 msgid "Contents of script '%1':\n"
 msgstr "'%1' gidoiaren edukia:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:190
+#: ksieveui/debug/sievedebugdialog.cpp:187
 #, kde-format
 msgid ""
 "(This script is empty)\n"
@@ -2526,7 +2521,7 @@ msgstr ""
 "(Gidoi hori hutsik dago)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:193
+#: ksieveui/debug/sievedebugdialog.cpp:190
 #, kde-format
 msgid ""
 "------------------------------------------------------------\n"
@@ -2539,22 +2534,22 @@ msgstr ""
 "------------------------------------------------------------\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:211
+#: ksieveui/debug/sievedebugdialog.cpp:208
 #, kde-format
 msgid "Sieve capabilities:\n"
 msgstr "«Sieve» gaitasunak:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:214
+#: ksieveui/debug/sievedebugdialog.cpp:211
 #, kde-format
 msgid "(No special capabilities available)"
 msgstr "(Ez dago erabilgarri gaitasun berezirik)"
 
-#: ksieveui/debug/sievedebugdialog.cpp:222
+#: ksieveui/debug/sievedebugdialog.cpp:219
 #, kde-format
 msgid "Available Sieve scripts:\n"
 msgstr "«Sieve» gidoi erabilgarriak:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:225
+#: ksieveui/debug/sievedebugdialog.cpp:222
 #, kde-format
 msgid ""
 "(No Sieve scripts available on this server)\n"
@@ -2563,7 +2558,7 @@ msgstr ""
 "(Zerbitzari horretan ez dago «Sieve» gidoi erabilgarririk)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:232
+#: ksieveui/debug/sievedebugdialog.cpp:229
 #, kde-format
 msgid ""
 "Active script: '%1'\n"
@@ -2981,7 +2976,7 @@ msgstr "Desaktibatu"
 
 #: ksieveui/managesievescriptsdialog.cpp:183
 #: ksieveui/managesievescriptsdialog.cpp:275
-#: ksieveui/widgets/managesievewidget.cpp:535
+#: ksieveui/widgets/managesievewidget.cpp:530
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
@@ -3024,6 +3019,62 @@ msgstr "«Sieve»ren azterketa sintaktikoa"
 #, kde-format
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr "XML fitxategiak (*.xml);;Fitxategi guztiak (*)"
+
+#: ksieveui/sessionuiproxy.cpp:33
+#, kde-format
+msgid ""
+"TLS encryption was requested, but your Sieve server does not advertise TLS "
+"in its capabilities.\n"
+"You can choose to try to initiate TLS negotiations nonetheless, or cancel "
+"the operation."
+msgstr ""
+"TLS zifratzea eskatu da, baina zure «Sieve» zerbitzariak ez du bere "
+"gaitasunen artean TLS iragartzen.\n"
+"Hala ere, TLS negoziazioa hasten saia zaitezke, edo eragiketa bertan behera "
+"utz dezakezu."
+
+#: ksieveui/sessionuiproxy.cpp:35
+#, kde-format
+msgctxt "@title:window"
+msgid "Sieve Server Does Not Advertise TLS"
+msgstr "«Sieve» zerbitzariak ez du TLS iragartzen"
+
+#: ksieveui/sessionuiproxy.cpp:36
+#, kde-format
+msgctxt "@action:button"
+msgid "&Start TLS nonetheless"
+msgstr "Abiara&zi TLS hala ere"
+
+#: ksieveui/sessionuiproxy.cpp:48
+#, fuzzy, kde-format
+#| msgid "Sieve Authentication Details"
+msgctxt "@title:window"
+msgid "Sieve Authentication Details"
+msgstr "«Sieve» autentifikazioaren xehetasunak"
+
+#: ksieveui/sessionuiproxy.cpp:50
+#, kde-format
+msgid ""
+"Please enter your authentication details for your sieve account "
+"\"%1\" (usually the same as your email password):"
+msgstr ""
+"Mesedez, sartu zure \"%1\" «sieve» kontuaren autentifikazio xehetasunak (e-"
+"postaren pasahitzaren berdina izan ohi da):"
+
+#: ksieveui/sessionuiproxy.cpp:64
+#, kde-format
+msgid ""
+"The Sieve server on %1 has reported an error:\n"
+"%2"
+msgstr ""
+"%1(e)ko «Sieve» zerbitzariak errore bat jakinarazi du:\n"
+"%2"
+
+#: ksieveui/sessionuiproxy.cpp:64
+#, kde-format
+msgctxt "@title:window"
+msgid "Sieve Manager"
+msgstr "«Sieve» kudeatzailea"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerdialog.cpp:32
 #, kde-format
@@ -3318,7 +3369,7 @@ msgctxt "@action:button"
 msgid "Ignore"
 msgstr "Ezikusi"
 
-#: ksieveui/vacation/vacationpagewidget.cpp:47
+#: ksieveui/vacation/vacationpagewidget.cpp:48
 #, kde-format
 msgctxt "@label:textbox"
 msgid ""
@@ -3413,34 +3464,34 @@ msgstr "Hutsik dagoen izena ez da izen balioduna"
 msgid "You cannot use protected name."
 msgstr "Ezin duzu babestutako izena erabili."
 
-#: ksieveui/widgets/managesievewidget.cpp:279
+#: ksieveui/widgets/managesievewidget.cpp:278
 #, kde-format
 msgid "Script name already used \"%1\"."
 msgstr "Gidoiaren \"%1\" izena jada erabilita dago."
 
-#: ksieveui/widgets/managesievewidget.cpp:450
-#: ksieveui/widgets/managesievewidget.cpp:478
+#: ksieveui/widgets/managesievewidget.cpp:447
+#: ksieveui/widgets/managesievewidget.cpp:474
 #, kde-format
 msgid "Rename Script"
 msgstr "Berrizendatu gidoia"
 
-#: ksieveui/widgets/managesievewidget.cpp:450
+#: ksieveui/widgets/managesievewidget.cpp:447
 #, kde-format
 msgid "Script Name:"
 msgstr "Gidoiaren izena:"
 
-#: ksieveui/widgets/managesievewidget.cpp:513
+#: ksieveui/widgets/managesievewidget.cpp:509
 #, kde-format
 msgid "Really delete script \"%1\" from the server?"
 msgstr "\"%1\" gidoia zerbitzaritik benetan ezabatu?"
 
-#: ksieveui/widgets/managesievewidget.cpp:514
+#: ksieveui/widgets/managesievewidget.cpp:510
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Sieve Script Confirmation"
 msgstr "«Sieve» gidoia ezabatzeko berrespena"
 
-#: ksieveui/widgets/managesievewidget.cpp:532
+#: ksieveui/widgets/managesievewidget.cpp:527
 #, kde-format
 msgid ""
 "Deleting the script failed.\n"
@@ -3451,7 +3502,7 @@ msgstr ""
 "Zerbitzariaren erantzun du:\n"
 "%1"
 
-#: ksieveui/widgets/managesievewidget.cpp:584
+#: ksieveui/widgets/managesievewidget.cpp:579
 #, kde-format
 msgid "Failed to fetch the list of scripts"
 msgstr "Gidoien zerrenda eskuratzea huts egin du"

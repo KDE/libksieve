@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:10+0000\n"
-"PO-Revision-Date: 2026-12-11 05:57+0100\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
+"PO-Revision-Date: 2026-12-23 07:51+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -18,43 +18,39 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-#: kmanagesieve/session.cpp:91
+#: kmanagesieve/session.cpp:133
+#, kde-format
+msgid "The server did not respond in time."
+msgstr ""
+
+#: kmanagesieve/session.cpp:153
+#, kde-format
+msgid "The connection to the Sieve server was lost."
+msgstr ""
+
+#: kmanagesieve/session.cpp:172
+#, kde-format
+msgid "The server closed the connection: %1"
+msgstr ""
+
+#: kmanagesieve/session.cpp:185
 #, kde-format
 msgid "Cannot use TLS since the underlying Qt library does not support it."
 msgstr ""
 "TLS-ის გამოყენება შეუძლებელია, რადგან Qt ბიბლიოთეკას მისი მხარდაჭერა არ "
 "გააჩნია."
 
-#: kmanagesieve/session.cpp:98
-#, kde-format
-msgid ""
-"TLS encryption was requested, but your Sieve server does not advertise TLS "
-"in its capabilities.\n"
-"You can choose to try to initiate TLS negotiations nonetheless, or cancel "
-"the operation."
-msgstr ""
-"მოთხოვნილია TLS შიფრაცია, მაგრამ თქვენს Sieve-ს სერვერს მის შესაძლებლობებში "
-"TLS არ გამოუცხადებია.\n"
-"შეგიძლიათ, აირჩიოთ, TLS მოლაპარაკება მაინც დაიწყოს, ან გააუქმოთ ოპერაცია."
-
-#: kmanagesieve/session.cpp:100
-#, kde-format
-msgctxt "@title:window"
-msgid "Sieve Server Does Not Advertise TLS"
-msgstr "Sieve-ის სერვერს TLS არ გამოუცხადებია"
-
-#: kmanagesieve/session.cpp:101
-#, kde-format
-msgctxt "@action:button"
-msgid "&Start TLS nonetheless"
-msgstr "%TLS მაინც დაიწყება"
-
-#: kmanagesieve/session.cpp:105
+#: kmanagesieve/session.cpp:197
 #, kde-format
 msgid "TLS encryption requested, but not supported by server."
 msgstr "TLS დაშიფვრა მოთხოვნილია, მაგრამ სერვერის მიერ მხარდაჭერილი არაა."
 
-#: kmanagesieve/session.cpp:147
+#: kmanagesieve/session.cpp:216
+#, kde-format
+msgid "The server refused the connection: %1"
+msgstr ""
+
+#: kmanagesieve/session.cpp:242
 #, kde-format
 msgid ""
 "The server does not seem to support TLS. Disable TLS if you want to connect "
@@ -63,36 +59,31 @@ msgstr ""
 "ამ სერვერს TLS-ის მხარდაჭერა არ გააჩნია. გამორთეთ TLS, თუ კავშირი დაშიფვრის "
 "გარეშე გნებავთ."
 
-#: kmanagesieve/session.cpp:259
+#: kmanagesieve/session.cpp:378
 #, kde-format
-msgid "Sieve Authentication Details"
-msgstr "Sieve-ის ავთენტიკაციის დეტალები"
+msgid "No username or password was provided."
+msgstr ""
 
-#: kmanagesieve/session.cpp:261
+#: kmanagesieve/session.cpp:415
 #, kde-format
 msgid ""
-"Please enter your authentication details for your sieve account "
-"\"%1\" (usually the same as your email password):"
+"The identity of the server could not be verified:\n"
+"%1"
 msgstr ""
-"შეიყვანეთ თქვენი ავთენტიკაციის დეტალები თქვენი Sieve-ის ანგარიშისთვის "
-"\"%1\" (ჩვეულებრივ, იგივე, რაც თქვენი ელფოსტის პაროლი):"
 
-#: kmanagesieve/session.cpp:322
+#: kmanagesieve/sessionthread.cpp:205
+#, kde-format
+msgid "The server sent an invalid response."
+msgstr ""
+
+#: kmanagesieve/sessionthread.cpp:259
 #, kde-format
 msgid ""
-"The Sieve server on %1 has reported an error:\n"
-"%2"
+"Could not authenticate with the server.\n"
+"%1"
 msgstr ""
-"Sieve-ის სერვერმა %1-ზე შეცდომადააბრუნა:\n"
-"%2"
 
-#: kmanagesieve/session.cpp:322
-#, kde-format
-msgctxt "@title:window"
-msgid "Sieve Manager"
-msgstr "Sieve-ის მმართველი"
-
-#: kmanagesieve/sessionthread.cpp:300
+#: kmanagesieve/sessionthread.cpp:332
 #, kde-format
 msgid ""
 "Authentication failed.\n"
@@ -105,7 +96,12 @@ msgstr ""
 "სერვერის პასუხია:\n"
 "%1"
 
-#: kmanagesieve/sievejob.cpp:143 kmanagesieve/sievejob.cpp:150
+#: kmanagesieve/sessionthread.cpp:469
+#, kde-format
+msgid "The TLS negotiation with the server failed."
+msgstr ""
+
+#: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
 msgid ""
 "The script did not upload successfully.\n"
@@ -118,7 +114,7 @@ msgstr ""
 "სერვერის პასუხია:\n"
 "%1"
 
-#: kmanagesieve/sievejob.cpp:155
+#: kmanagesieve/sievejob.cpp:200
 #, kde-format
 msgid ""
 "The script did not upload successfully.\n"
@@ -352,7 +348,7 @@ msgstr "უცნობი შეცდომა"
 #, kde-format
 msgctxt "@info"
 msgid "Line %1: %2"
-msgstr ""
+msgstr "ხაზი %1: %2"
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:65
 #, kde-format
@@ -370,7 +366,7 @@ msgstr "აღმოჩენილია უცნობი შეცდომ�
 msgid "Path is not specified."
 msgstr "ბილიკი მითითებული არაა."
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:96
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:95
 #, kde-format
 msgid ""
 "Error writing \"MASTER\" script on server.\n"
@@ -381,7 +377,7 @@ msgstr ""
 "სერვერის პასუხია:\n"
 "%1"
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:134
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:132
 #, kde-format
 msgid ""
 "Error writing \"User\" script on server.\n"
@@ -393,7 +389,7 @@ msgstr ""
 "%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
-#: ksieveui/debug/sievedebugdialog.cpp:186
+#: ksieveui/debug/sievedebugdialog.cpp:183
 #: ksieveui/managesievescriptsdialog.cpp:180
 #, kde-format
 msgid ""
@@ -425,12 +421,12 @@ msgstr "დავალების გაშვება შეუძლებ�
 msgid "An error occurred during loading the sieve script."
 msgstr "შეცდომა Sieve-ის სკრიპტის ჩატვირთვისას."
 
-#: ksievecore/managescriptsjob/renamescriptjob.cpp:79
+#: ksievecore/managescriptsjob/renamescriptjob.cpp:78
 #, kde-format
 msgid "An error occurred during saving the sieve script."
 msgstr "შეცდომა Sieve-ის სკრიპტის შენახვისას."
 
-#: ksievecore/managescriptsjob/renamescriptjob.cpp:89
+#: ksievecore/managescriptsjob/renamescriptjob.cpp:88
 #, kde-format
 msgid "An error occurred during deleting the sieve script."
 msgstr "შეცდომა Sieve-ის სკრიპტის წაშლისას."
@@ -475,12 +471,12 @@ msgid ""
 "Check if there is still an active out-of-office reply configured on startup."
 msgstr "ჩართეთ, თუ გაშვებისას ოფისიდან-გასულობის პასუხი ჯერ კიდევ ჩართულია."
 
-#: ksievecore/vacation/vacationcheckjob.cpp:126
+#: ksievecore/vacation/vacationcheckjob.cpp:125
 #, kde-format
 msgid "ParseUserScriptJob failed: %1"
 msgstr "ParseUserScriptJob ჩავარდა: %1"
 
-#: ksievecore/vacation/vacationcheckjob.cpp:141
+#: ksievecore/vacation/vacationcheckjob.cpp:140
 #, kde-format
 msgid ""
 "Failed to get the list of Sieve scripts.\n"
@@ -491,7 +487,7 @@ msgstr ""
 "სერვერის პასუხია:\n"
 "%1"
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:144
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:143
 #, kde-format
 msgid ""
 "Sieve script installed successfully on the server '%1'.\n"
@@ -500,7 +496,7 @@ msgstr ""
 "Sieve-ის სკრიპტი წარმატებით დადგა სერვერზე '%1'.\n"
 "ოფისიდან-გასულობის პასუხი ახლა აქტიურია."
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:147
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:146
 #, kde-format
 msgid ""
 "Sieve script installed successfully on the server '%1'.\n"
@@ -509,7 +505,7 @@ msgstr ""
 "Sieve-ის სკრიპტის დაყენება წარმატებულია სერვერზე '%1'.\n"
 "ოფისიდან-გასულობის პასუხი ახლა აქტიური აღარაა."
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:151
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:150
 #, kde-format
 msgid "Impossible to install script on server '%1'"
 msgstr "შეცდომა სკრიპტის დაყენებისას სერვერზე '%1'"
@@ -2314,7 +2310,7 @@ msgstr "სკრიპტის წაშლა"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
 #: ksieveui/widgets/managesievewidget.cpp:261
 #: ksieveui/widgets/managesievewidget.cpp:268
-#: ksieveui/widgets/managesievewidget.cpp:279
+#: ksieveui/widgets/managesievewidget.cpp:278
 #, kde-format
 msgctxt "@title:window"
 msgid "New Script"
@@ -2488,14 +2484,14 @@ msgstr ""
 msgid "Contents of script '%1':\n"
 msgstr "შემცველობა სკრიპტისთვის '%1':\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:190
+#: ksieveui/debug/sievedebugdialog.cpp:187
 #, kde-format
 msgid ""
 "(This script is empty)\n"
 "\n"
 msgstr "(ეს სკრიპტი ცარიელია)\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:193
+#: ksieveui/debug/sievedebugdialog.cpp:190
 #, kde-format
 msgid ""
 "------------------------------------------------------------\n"
@@ -2508,22 +2504,22 @@ msgstr ""
 "------------------------------------------------------------\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:211
+#: ksieveui/debug/sievedebugdialog.cpp:208
 #, kde-format
 msgid "Sieve capabilities:\n"
 msgstr "Sieve-ის შესაძლებლობები:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:214
+#: ksieveui/debug/sievedebugdialog.cpp:211
 #, kde-format
 msgid "(No special capabilities available)"
 msgstr "(სპეციალური შესაძლებლობები ხელმისაწვდომი არაა)"
 
-#: ksieveui/debug/sievedebugdialog.cpp:222
+#: ksieveui/debug/sievedebugdialog.cpp:219
 #, kde-format
 msgid "Available Sieve scripts:\n"
 msgstr "Sieve-ის ხელმისაწვდომი სკრიპტები:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:225
+#: ksieveui/debug/sievedebugdialog.cpp:222
 #, kde-format
 msgid ""
 "(No Sieve scripts available on this server)\n"
@@ -2532,7 +2528,7 @@ msgstr ""
 "(ამ სერვერზე Sieve-ის სკრიპტები ხელმისაწვდომი არაა)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:232
+#: ksieveui/debug/sievedebugdialog.cpp:229
 #, kde-format
 msgid ""
 "Active script: '%1'\n"
@@ -2948,7 +2944,7 @@ msgstr "დეაქტივაცია"
 
 #: ksieveui/managesievescriptsdialog.cpp:183
 #: ksieveui/managesievescriptsdialog.cpp:275
-#: ksieveui/widgets/managesievewidget.cpp:535
+#: ksieveui/widgets/managesievewidget.cpp:530
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
@@ -2991,6 +2987,61 @@ msgstr "Sieve-ის დამუშავება"
 #, kde-format
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr "XML ფაილი (*.xml);;ყველა ფაილი (*)"
+
+#: ksieveui/sessionuiproxy.cpp:33
+#, kde-format
+msgid ""
+"TLS encryption was requested, but your Sieve server does not advertise TLS "
+"in its capabilities.\n"
+"You can choose to try to initiate TLS negotiations nonetheless, or cancel "
+"the operation."
+msgstr ""
+"მოთხოვნილია TLS შიფრაცია, მაგრამ თქვენს Sieve-ს სერვერს მის შესაძლებლობებში "
+"TLS არ გამოუცხადებია.\n"
+"შეგიძლიათ, აირჩიოთ, TLS მოლაპარაკება მაინც დაიწყოს, ან გააუქმოთ ოპერაცია."
+
+#: ksieveui/sessionuiproxy.cpp:35
+#, kde-format
+msgctxt "@title:window"
+msgid "Sieve Server Does Not Advertise TLS"
+msgstr "Sieve-ის სერვერს TLS არ გამოუცხადებია"
+
+#: ksieveui/sessionuiproxy.cpp:36
+#, kde-format
+msgctxt "@action:button"
+msgid "&Start TLS nonetheless"
+msgstr "%TLS მაინც დაიწყება"
+
+#: ksieveui/sessionuiproxy.cpp:48
+#, fuzzy, kde-format
+#| msgid "Sieve Authentication Details"
+msgctxt "@title:window"
+msgid "Sieve Authentication Details"
+msgstr "Sieve-ის ავთენტიკაციის დეტალები"
+
+#: ksieveui/sessionuiproxy.cpp:50
+#, kde-format
+msgid ""
+"Please enter your authentication details for your sieve account "
+"\"%1\" (usually the same as your email password):"
+msgstr ""
+"შეიყვანეთ თქვენი ავთენტიკაციის დეტალები თქვენი Sieve-ის ანგარიშისთვის "
+"\"%1\" (ჩვეულებრივ, იგივე, რაც თქვენი ელფოსტის პაროლი):"
+
+#: ksieveui/sessionuiproxy.cpp:64
+#, kde-format
+msgid ""
+"The Sieve server on %1 has reported an error:\n"
+"%2"
+msgstr ""
+"Sieve-ის სერვერმა %1-ზე შეცდომადააბრუნა:\n"
+"%2"
+
+#: ksieveui/sessionuiproxy.cpp:64
+#, kde-format
+msgctxt "@title:window"
+msgid "Sieve Manager"
+msgstr "Sieve-ის მმართველი"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerdialog.cpp:32
 #, kde-format
@@ -3283,7 +3334,7 @@ msgctxt "@action:button"
 msgid "Ignore"
 msgstr "გამოტოვება"
 
-#: ksieveui/vacation/vacationpagewidget.cpp:47
+#: ksieveui/vacation/vacationpagewidget.cpp:48
 #, kde-format
 msgctxt "@label:textbox"
 msgid ""
@@ -3377,34 +3428,34 @@ msgstr "ცარიელი სახელი სწორი სახელ
 msgid "You cannot use protected name."
 msgstr "დაცულ სახელს ვერ გაოიყენებთ."
 
-#: ksieveui/widgets/managesievewidget.cpp:279
+#: ksieveui/widgets/managesievewidget.cpp:278
 #, kde-format
 msgid "Script name already used \"%1\"."
 msgstr "სკრიპტის სახელი უკვე გამოიყენება \"%1\"."
 
-#: ksieveui/widgets/managesievewidget.cpp:450
-#: ksieveui/widgets/managesievewidget.cpp:478
+#: ksieveui/widgets/managesievewidget.cpp:447
+#: ksieveui/widgets/managesievewidget.cpp:474
 #, kde-format
 msgid "Rename Script"
 msgstr "სკრიპტის სახელის გადარქმევა"
 
-#: ksieveui/widgets/managesievewidget.cpp:450
+#: ksieveui/widgets/managesievewidget.cpp:447
 #, kde-format
 msgid "Script Name:"
 msgstr "სკრიპტის სახელი:"
 
-#: ksieveui/widgets/managesievewidget.cpp:513
+#: ksieveui/widgets/managesievewidget.cpp:509
 #, kde-format
 msgid "Really delete script \"%1\" from the server?"
 msgstr "მართლა წავშალო სკრიპტი \"%1\" სერვერიდან?"
 
-#: ksieveui/widgets/managesievewidget.cpp:514
+#: ksieveui/widgets/managesievewidget.cpp:510
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Sieve Script Confirmation"
 msgstr "Sieve-ის სკრიპტის წაშლის დადასტურება"
 
-#: ksieveui/widgets/managesievewidget.cpp:532
+#: ksieveui/widgets/managesievewidget.cpp:527
 #, kde-format
 msgid ""
 "Deleting the script failed.\n"
@@ -3415,7 +3466,7 @@ msgstr ""
 "სერვერის პასუხია:\n"
 "%1"
 
-#: ksieveui/widgets/managesievewidget.cpp:584
+#: ksieveui/widgets/managesievewidget.cpp:579
 #, kde-format
 msgid "Failed to fetch the list of scripts"
 msgstr "სკრიპტების სიის გამოთხოვა ჩავარდა"

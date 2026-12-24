@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim/libksieve.po\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-23 01:10+0000\n"
+"POT-Creation-Date: 2026-12-24 01:00+0000\n"
 "PO-Revision-Date: 2004-12-03 14:52-0500\n"
 "Last-Translator: Kevin Scannell <kscanne@gmail.com>\n"
 "Language-Team: Irish <gaeilge-gnulinux@lists.sourceforge.net>\n"
@@ -17,44 +17,38 @@ msgstr ""
 "Plural-Forms: nplurals=5; plural=n==1 ? 0 : n==2 ? 1 : n<7 ? 2 : n < 11 ? "
 "3 : 4\n"
 
-#: kmanagesieve/session.cpp:91
+#: kmanagesieve/session.cpp:133
+#, kde-format
+msgid "The server did not respond in time."
+msgstr ""
+
+#: kmanagesieve/session.cpp:153
+#, kde-format
+msgid "The connection to the Sieve server was lost."
+msgstr ""
+
+#: kmanagesieve/session.cpp:172
+#, kde-format
+msgid "The server closed the connection: %1"
+msgstr ""
+
+#: kmanagesieve/session.cpp:185
 #, fuzzy, kde-format
 #| msgid "Can not use TLS since the underlying Qt library does not support it."
 msgid "Cannot use TLS since the underlying Qt library does not support it."
 msgstr "Ní féidir TLS a úsáid toisc nach dtacaíonn an leabharlann Qt leis."
 
-#: kmanagesieve/session.cpp:98
-#, kde-format
-msgid ""
-"TLS encryption was requested, but your Sieve server does not advertise TLS "
-"in its capabilities.\n"
-"You can choose to try to initiate TLS negotiations nonetheless, or cancel "
-"the operation."
-msgstr ""
-"Iarradh criptiú TLS, ach ní mhaíonn do fhreastalaí Sieve go dtacaíonn sé le "
-"TLS.\n"
-"Is féidir caibidlí TLS a thosú mar sin féin, nó an oibríocht a chealú."
-
-#: kmanagesieve/session.cpp:100
-#, fuzzy, kde-format
-#| msgid "Server Does Not Advertise TLS"
-msgctxt "@title:window"
-msgid "Sieve Server Does Not Advertise TLS"
-msgstr "Ní Mhaíonn an Freastalaí go dTacaíonn sé le TLS"
-
-#: kmanagesieve/session.cpp:101
-#, fuzzy, kde-format
-#| msgid "&Start TLS nonetheless"
-msgctxt "@action:button"
-msgid "&Start TLS nonetheless"
-msgstr "&Tosaigh TLS mar sin féin"
-
-#: kmanagesieve/session.cpp:105
+#: kmanagesieve/session.cpp:197
 #, kde-format
 msgid "TLS encryption requested, but not supported by server."
 msgstr "Iarradh criptiú TLS, ach ní thacaíonn an freastalaí leis."
 
-#: kmanagesieve/session.cpp:147
+#: kmanagesieve/session.cpp:216
+#, kde-format
+msgid "The server refused the connection: %1"
+msgstr ""
+
+#: kmanagesieve/session.cpp:242
 #, kde-format
 msgid ""
 "The server does not seem to support TLS. Disable TLS if you want to connect "
@@ -63,38 +57,31 @@ msgstr ""
 "Dealraíonn sé nach dtacaíonn an freastalaí le TLS.  Díchumasaigh TLS más "
 "mian leat ceangal a bhunú gan chriptiú."
 
-#: kmanagesieve/session.cpp:259
+#: kmanagesieve/session.cpp:378
 #, kde-format
-msgid "Sieve Authentication Details"
-msgstr "Mionsonraí fíordheimhnithe Sieve"
-
-#: kmanagesieve/session.cpp:261
-#, fuzzy, kde-format
-#| msgid ""
-#| "Please enter your authentication details for your sieve account (usually "
-#| "the same as your email password):"
-msgid ""
-"Please enter your authentication details for your sieve account "
-"\"%1\" (usually the same as your email password):"
-msgstr ""
-"Iontráil mionsonraí fíordheimhnithe do chuntais sieve (ionann is d'fhocal "
-"faire ríomhphoist de ghnáth):"
-
-#: kmanagesieve/session.cpp:322
-#, kde-format
-msgid ""
-"The Sieve server on %1 has reported an error:\n"
-"%2"
+msgid "No username or password was provided."
 msgstr ""
 
-#: kmanagesieve/session.cpp:322
-#, fuzzy, kde-format
-#| msgid "New Sieve Script"
-msgctxt "@title:window"
-msgid "Sieve Manager"
-msgstr "Script Nua Sieve"
+#: kmanagesieve/session.cpp:415
+#, kde-format
+msgid ""
+"The identity of the server could not be verified:\n"
+"%1"
+msgstr ""
 
-#: kmanagesieve/sessionthread.cpp:300
+#: kmanagesieve/sessionthread.cpp:205
+#, kde-format
+msgid "The server sent an invalid response."
+msgstr ""
+
+#: kmanagesieve/sessionthread.cpp:259
+#, kde-format
+msgid ""
+"Could not authenticate with the server.\n"
+"%1"
+msgstr ""
+
+#: kmanagesieve/sessionthread.cpp:332
 #, kde-format
 msgid ""
 "Authentication failed.\n"
@@ -107,7 +94,12 @@ msgstr ""
 "Freagra ón fhreastalaí:\n"
 "%1"
 
-#: kmanagesieve/sievejob.cpp:143 kmanagesieve/sievejob.cpp:150
+#: kmanagesieve/sessionthread.cpp:469
+#, kde-format
+msgid "The TLS negotiation with the server failed."
+msgstr ""
+
+#: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
 msgid ""
 "The script did not upload successfully.\n"
@@ -120,7 +112,7 @@ msgstr ""
 "D'fhreagair an freastalaí:\n"
 "%1"
 
-#: kmanagesieve/sievejob.cpp:155
+#: kmanagesieve/sievejob.cpp:200
 #, kde-format
 msgid ""
 "The script did not upload successfully.\n"
@@ -362,7 +354,7 @@ msgstr ""
 msgid "Path is not specified."
 msgstr ""
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:96
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:95
 #, fuzzy, kde-format
 #| msgid ""
 #| "Authentication failed.\n"
@@ -379,7 +371,7 @@ msgstr ""
 "Freagra ón fhreastalaí:\n"
 "%1"
 
-#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:134
+#: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:132
 #, fuzzy, kde-format
 #| msgid ""
 #| "Authentication failed.\n"
@@ -397,7 +389,7 @@ msgstr ""
 "%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
-#: ksieveui/debug/sievedebugdialog.cpp:186
+#: ksieveui/debug/sievedebugdialog.cpp:183
 #: ksieveui/managesievescriptsdialog.cpp:180
 #, fuzzy, kde-format
 #| msgid ""
@@ -441,12 +433,12 @@ msgstr ""
 msgid "An error occurred during loading the sieve script."
 msgstr ""
 
-#: ksievecore/managescriptsjob/renamescriptjob.cpp:79
+#: ksievecore/managescriptsjob/renamescriptjob.cpp:78
 #, kde-format
 msgid "An error occurred during saving the sieve script."
 msgstr ""
 
-#: ksievecore/managescriptsjob/renamescriptjob.cpp:89
+#: ksievecore/managescriptsjob/renamescriptjob.cpp:88
 #, kde-format
 msgid "An error occurred during deleting the sieve script."
 msgstr ""
@@ -485,12 +477,12 @@ msgid ""
 "Check if there is still an active out-of-office reply configured on startup."
 msgstr ""
 
-#: ksievecore/vacation/vacationcheckjob.cpp:126
+#: ksievecore/vacation/vacationcheckjob.cpp:125
 #, kde-format
 msgid "ParseUserScriptJob failed: %1"
 msgstr ""
 
-#: ksievecore/vacation/vacationcheckjob.cpp:141
+#: ksievecore/vacation/vacationcheckjob.cpp:140
 #, fuzzy, kde-format
 #| msgid ""
 #| "Authentication failed.\n"
@@ -507,21 +499,21 @@ msgstr ""
 "Freagra ón fhreastalaí:\n"
 "%1"
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:144
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:143
 #, kde-format
 msgid ""
 "Sieve script installed successfully on the server '%1'.\n"
 "Out of Office reply is now active."
 msgstr ""
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:147
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:146
 #, kde-format
 msgid ""
 "Sieve script installed successfully on the server '%1'.\n"
 "Out of Office reply has been deactivated."
 msgstr ""
 
-#: ksievecore/vacation/vacationcreatescriptjob.cpp:151
+#: ksievecore/vacation/vacationcreatescriptjob.cpp:150
 #, kde-format
 msgid "Impossible to install script on server '%1'"
 msgstr ""
@@ -2211,7 +2203,7 @@ msgstr "Scrios Script"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
 #: ksieveui/widgets/managesievewidget.cpp:261
 #: ksieveui/widgets/managesievewidget.cpp:268
-#: ksieveui/widgets/managesievewidget.cpp:279
+#: ksieveui/widgets/managesievewidget.cpp:278
 #, fuzzy, kde-format
 #| msgid "New Script"
 msgctxt "@title:window"
@@ -2389,7 +2381,7 @@ msgstr ""
 msgid "Contents of script '%1':\n"
 msgstr ""
 
-#: ksieveui/debug/sievedebugdialog.cpp:190
+#: ksieveui/debug/sievedebugdialog.cpp:187
 #, fuzzy, kde-format
 #| msgid ""
 #| "(This script is empty.)\n"
@@ -2401,7 +2393,7 @@ msgstr ""
 "(Tá an script seo folamh.)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:193
+#: ksieveui/debug/sievedebugdialog.cpp:190
 #, kde-format
 msgid ""
 "------------------------------------------------------------\n"
@@ -2414,29 +2406,29 @@ msgstr ""
 "------------------------------------------------------------\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:211
+#: ksieveui/debug/sievedebugdialog.cpp:208
 #, kde-format
 msgid "Sieve capabilities:\n"
 msgstr ""
 
-#: ksieveui/debug/sievedebugdialog.cpp:214
+#: ksieveui/debug/sievedebugdialog.cpp:211
 #, kde-format
 msgid "(No special capabilities available)"
 msgstr ""
 
-#: ksieveui/debug/sievedebugdialog.cpp:222
+#: ksieveui/debug/sievedebugdialog.cpp:219
 #, kde-format
 msgid "Available Sieve scripts:\n"
 msgstr "Scripteanna Sieve atá ar fáil:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:225
+#: ksieveui/debug/sievedebugdialog.cpp:222
 #, kde-format
 msgid ""
 "(No Sieve scripts available on this server)\n"
 "\n"
 msgstr ""
 
-#: ksieveui/debug/sievedebugdialog.cpp:232
+#: ksieveui/debug/sievedebugdialog.cpp:229
 #, fuzzy, kde-format
 #| msgid ""
 #| "Active script: %1\n"
@@ -2878,7 +2870,7 @@ msgstr "Díghníomhachtaigh"
 
 #: ksieveui/managesievescriptsdialog.cpp:183
 #: ksieveui/managesievescriptsdialog.cpp:275
-#: ksieveui/widgets/managesievewidget.cpp:535
+#: ksieveui/widgets/managesievewidget.cpp:530
 #, fuzzy, kde-format
 #| msgid "New Sieve Script"
 msgctxt "@title:window"
@@ -2930,6 +2922,65 @@ msgstr "Script Nua Sieve"
 #, kde-format
 msgid "XML Files (*.xml);;All Files (*)"
 msgstr ""
+
+#: ksieveui/sessionuiproxy.cpp:33
+#, kde-format
+msgid ""
+"TLS encryption was requested, but your Sieve server does not advertise TLS "
+"in its capabilities.\n"
+"You can choose to try to initiate TLS negotiations nonetheless, or cancel "
+"the operation."
+msgstr ""
+"Iarradh criptiú TLS, ach ní mhaíonn do fhreastalaí Sieve go dtacaíonn sé le "
+"TLS.\n"
+"Is féidir caibidlí TLS a thosú mar sin féin, nó an oibríocht a chealú."
+
+#: ksieveui/sessionuiproxy.cpp:35
+#, fuzzy, kde-format
+#| msgid "Server Does Not Advertise TLS"
+msgctxt "@title:window"
+msgid "Sieve Server Does Not Advertise TLS"
+msgstr "Ní Mhaíonn an Freastalaí go dTacaíonn sé le TLS"
+
+#: ksieveui/sessionuiproxy.cpp:36
+#, fuzzy, kde-format
+#| msgid "&Start TLS nonetheless"
+msgctxt "@action:button"
+msgid "&Start TLS nonetheless"
+msgstr "&Tosaigh TLS mar sin féin"
+
+#: ksieveui/sessionuiproxy.cpp:48
+#, fuzzy, kde-format
+#| msgid "Sieve Authentication Details"
+msgctxt "@title:window"
+msgid "Sieve Authentication Details"
+msgstr "Mionsonraí fíordheimhnithe Sieve"
+
+#: ksieveui/sessionuiproxy.cpp:50
+#, fuzzy, kde-format
+#| msgid ""
+#| "Please enter your authentication details for your sieve account (usually "
+#| "the same as your email password):"
+msgid ""
+"Please enter your authentication details for your sieve account "
+"\"%1\" (usually the same as your email password):"
+msgstr ""
+"Iontráil mionsonraí fíordheimhnithe do chuntais sieve (ionann is d'fhocal "
+"faire ríomhphoist de ghnáth):"
+
+#: ksieveui/sessionuiproxy.cpp:64
+#, kde-format
+msgid ""
+"The Sieve server on %1 has reported an error:\n"
+"%2"
+msgstr ""
+
+#: ksieveui/sessionuiproxy.cpp:64
+#, fuzzy, kde-format
+#| msgid "New Sieve Script"
+msgctxt "@title:window"
+msgid "Sieve Manager"
+msgstr "Script Nua Sieve"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerdialog.cpp:32
 #, fuzzy, kde-format
@@ -3226,7 +3277,7 @@ msgctxt "@action:button"
 msgid "Ignore"
 msgstr "Déan neamhaird de"
 
-#: ksieveui/vacation/vacationpagewidget.cpp:47
+#: ksieveui/vacation/vacationpagewidget.cpp:48
 #, kde-format
 msgctxt "@label:textbox"
 msgid ""
@@ -3317,37 +3368,37 @@ msgstr ""
 msgid "You cannot use protected name."
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:279
+#: ksieveui/widgets/managesievewidget.cpp:278
 #, kde-format
 msgid "Script name already used \"%1\"."
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:450
-#: ksieveui/widgets/managesievewidget.cpp:478
+#: ksieveui/widgets/managesievewidget.cpp:447
+#: ksieveui/widgets/managesievewidget.cpp:474
 #, fuzzy, kde-format
 #| msgid "New Sieve Script"
 msgid "Rename Script"
 msgstr "Script Nua Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:450
+#: ksieveui/widgets/managesievewidget.cpp:447
 #, fuzzy, kde-format
 #| msgid "Script name:"
 msgid "Script Name:"
 msgstr "Ainm na scripte:"
 
-#: ksieveui/widgets/managesievewidget.cpp:513
+#: ksieveui/widgets/managesievewidget.cpp:509
 #, kde-format
 msgid "Really delete script \"%1\" from the server?"
 msgstr ""
 
-#: ksieveui/widgets/managesievewidget.cpp:514
+#: ksieveui/widgets/managesievewidget.cpp:510
 #, fuzzy, kde-format
 #| msgid "New Sieve Script"
 msgctxt "@title:window"
 msgid "Delete Sieve Script Confirmation"
 msgstr "Script Nua Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:532
+#: ksieveui/widgets/managesievewidget.cpp:527
 #, fuzzy, kde-format
 #| msgid ""
 #| "Authentication failed.\n"
@@ -3364,7 +3415,7 @@ msgstr ""
 "Freagra ón fhreastalaí:\n"
 "%1"
 
-#: ksieveui/widgets/managesievewidget.cpp:584
+#: ksieveui/widgets/managesievewidget.cpp:579
 #, kde-format
 msgid "Failed to fetch the list of scripts"
 msgstr ""
