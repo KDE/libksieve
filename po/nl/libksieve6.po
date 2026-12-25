@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-12-23 17:58+0100\n"
+"PO-Revision-Date: 2026-12-24 15:24+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -23,17 +23,17 @@ msgstr ""
 #: kmanagesieve/session.cpp:133
 #, kde-format
 msgid "The server did not respond in time."
-msgstr ""
+msgstr "De server gaf niet op tijd antwoord."
 
 #: kmanagesieve/session.cpp:153
 #, kde-format
 msgid "The connection to the Sieve server was lost."
-msgstr ""
+msgstr "De verbinding met Sieve-server was verbroken."
 
 #: kmanagesieve/session.cpp:172
 #, kde-format
 msgid "The server closed the connection: %1"
-msgstr ""
+msgstr "De server sloot de verbinding: %1"
 
 #: kmanagesieve/session.cpp:185
 #, kde-format
@@ -50,7 +50,7 @@ msgstr "TLS-versleuteling gevraagd, maar niet ondersteund door server."
 #: kmanagesieve/session.cpp:216
 #, kde-format
 msgid "The server refused the connection: %1"
-msgstr ""
+msgstr "De server weigerde de verbinding: %1"
 
 #: kmanagesieve/session.cpp:242
 #, kde-format
@@ -64,7 +64,7 @@ msgstr ""
 #: kmanagesieve/session.cpp:378
 #, kde-format
 msgid "No username or password was provided."
-msgstr ""
+msgstr "Geen gebruikersnaam of wachtwoord was gegeven."
 
 #: kmanagesieve/session.cpp:415
 #, kde-format
@@ -72,11 +72,13 @@ msgid ""
 "The identity of the server could not be verified:\n"
 "%1"
 msgstr ""
+"De identiteit van de server kon niet geverifieerd worden:\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:205
 #, kde-format
 msgid "The server sent an invalid response."
-msgstr ""
+msgstr "De server zond een ongeldige antwoord."
 
 #: kmanagesieve/sessionthread.cpp:259
 #, kde-format
@@ -84,6 +86,8 @@ msgid ""
 "Could not authenticate with the server.\n"
 "%1"
 msgstr ""
+"De authenticatie met de server lukte niet.\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:332
 #, kde-format
@@ -101,7 +105,7 @@ msgstr ""
 #: kmanagesieve/sessionthread.cpp:469
 #, kde-format
 msgid "The TLS negotiation with the server failed."
-msgstr ""
+msgstr "De TLS-onderhandeling met de server is mislukt."
 
 #: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
@@ -3036,8 +3040,7 @@ msgid "&Start TLS nonetheless"
 msgstr "TLS toch &starten"
 
 #: ksieveui/sessionuiproxy.cpp:48
-#, fuzzy, kde-format
-#| msgid "Sieve Authentication Details"
+#, kde-format
 msgctxt "@title:window"
 msgid "Sieve Authentication Details"
 msgstr "Details Sieve-authenticatie"

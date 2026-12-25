@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-12-11 10:18+0100\n"
+"PO-Revision-Date: 2026-12-24 20:39+0100\n"
 "Last-Translator: Mincho Kondarev <mkondarev@yahoo.de>\n"
 "Language-Team: Bulgarian <kde-i18n-doc@kde.org>\n"
 "Language: bg\n"
@@ -17,22 +17,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.08.3\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #: kmanagesieve/session.cpp:133
 #, kde-format
 msgid "The server did not respond in time."
-msgstr ""
+msgstr "Сървърът не отговори навреме."
 
 #: kmanagesieve/session.cpp:153
 #, kde-format
 msgid "The connection to the Sieve server was lost."
-msgstr ""
+msgstr "Връзката със Sieve сървъра беше загубена."
 
 #: kmanagesieve/session.cpp:172
 #, kde-format
 msgid "The server closed the connection: %1"
-msgstr ""
+msgstr "Сървърът затвори връзката: %1"
 
 #: kmanagesieve/session.cpp:185
 #, kde-format
@@ -48,7 +48,7 @@ msgstr "Заявено е TLS криптиране, но не се поддър�
 #: kmanagesieve/session.cpp:216
 #, kde-format
 msgid "The server refused the connection: %1"
-msgstr ""
+msgstr "Сървърът отхвърли връзката: %1"
 
 #: kmanagesieve/session.cpp:242
 #, kde-format
@@ -62,7 +62,7 @@ msgstr ""
 #: kmanagesieve/session.cpp:378
 #, kde-format
 msgid "No username or password was provided."
-msgstr ""
+msgstr "Липсва потребителско име или парола."
 
 #: kmanagesieve/session.cpp:415
 #, kde-format
@@ -70,11 +70,13 @@ msgid ""
 "The identity of the server could not be verified:\n"
 "%1"
 msgstr ""
+"Самоличността на сървъра не можа да бъде потвърдена:\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:205
 #, kde-format
 msgid "The server sent an invalid response."
-msgstr ""
+msgstr "Сървърът върна невалиден отговор."
 
 #: kmanagesieve/sessionthread.cpp:259
 #, kde-format
@@ -82,6 +84,8 @@ msgid ""
 "Could not authenticate with the server.\n"
 "%1"
 msgstr ""
+"Неуспешно удостоверяване пред сървъра.\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:332
 #, kde-format
@@ -99,7 +103,7 @@ msgstr ""
 #: kmanagesieve/sessionthread.cpp:469
 #, kde-format
 msgid "The TLS negotiation with the server failed."
-msgstr ""
+msgstr "TLS преговорите със сървъра бяха неуспешни."
 
 #: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
@@ -356,7 +360,7 @@ msgstr "Неизвестна грешка."
 #, kde-format
 msgctxt "@info"
 msgid "Line %1: %2"
-msgstr ""
+msgstr "Ред %1: %2"
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:65
 #, kde-format
@@ -3040,8 +3044,7 @@ msgid "&Start TLS nonetheless"
 msgstr "&Въпреки това стартиране на TLS"
 
 #: ksieveui/sessionuiproxy.cpp:48
-#, fuzzy, kde-format
-#| msgid "Sieve Authentication Details"
+#, kde-format
 msgctxt "@title:window"
 msgid "Sieve Authentication Details"
 msgstr "Подробности за удостоверяване на Sieve"

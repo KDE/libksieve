@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-24 01:00+0000\n"
-"PO-Revision-Date: 2026-12-23 07:51+0100\n"
+"PO-Revision-Date: 2026-12-24 06:47+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -21,17 +21,17 @@ msgstr ""
 #: kmanagesieve/session.cpp:133
 #, kde-format
 msgid "The server did not respond in time."
-msgstr ""
+msgstr "სერვერმა პასუხი დროზე არ გვიპასუხა."
 
 #: kmanagesieve/session.cpp:153
 #, kde-format
 msgid "The connection to the Sieve server was lost."
-msgstr ""
+msgstr "კავშირი Sieve-ის სერვერთან გაწყდა."
 
 #: kmanagesieve/session.cpp:172
 #, kde-format
 msgid "The server closed the connection: %1"
-msgstr ""
+msgstr "სერვერმა კავშირი დახურა: %1"
 
 #: kmanagesieve/session.cpp:185
 #, kde-format
@@ -48,7 +48,7 @@ msgstr "TLS დაშიფვრა მოთხოვნილია, მა�
 #: kmanagesieve/session.cpp:216
 #, kde-format
 msgid "The server refused the connection: %1"
-msgstr ""
+msgstr "სერვერმა კავშირი უარჰყო: %1"
 
 #: kmanagesieve/session.cpp:242
 #, kde-format
@@ -62,7 +62,7 @@ msgstr ""
 #: kmanagesieve/session.cpp:378
 #, kde-format
 msgid "No username or password was provided."
-msgstr ""
+msgstr "მომხმარებლის სახელი ან პაროლი მოწოდებული არაა."
 
 #: kmanagesieve/session.cpp:415
 #, kde-format
@@ -70,11 +70,13 @@ msgid ""
 "The identity of the server could not be verified:\n"
 "%1"
 msgstr ""
+"სერვერის იდენტიფიკატორის გადამოწმება შეუძლებელია:\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:205
 #, kde-format
 msgid "The server sent an invalid response."
-msgstr ""
+msgstr "სერვერმა არასწორი პასუხი დააბრუნა."
 
 #: kmanagesieve/sessionthread.cpp:259
 #, kde-format
@@ -82,6 +84,8 @@ msgid ""
 "Could not authenticate with the server.\n"
 "%1"
 msgstr ""
+"სერვერზე ავთენტიკაცია შეუძლებელია.\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:332
 #, kde-format
@@ -99,7 +103,7 @@ msgstr ""
 #: kmanagesieve/sessionthread.cpp:469
 #, kde-format
 msgid "The TLS negotiation with the server failed."
-msgstr ""
+msgstr "სერვერთან TLS მიმოცვლა ჩავარდა."
 
 #: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
@@ -3013,8 +3017,7 @@ msgid "&Start TLS nonetheless"
 msgstr "%TLS მაინც დაიწყება"
 
 #: ksieveui/sessionuiproxy.cpp:48
-#, fuzzy, kde-format
-#| msgid "Sieve Authentication Details"
+#, kde-format
 msgctxt "@title:window"
 msgid "Sieve Authentication Details"
 msgstr "Sieve-ის ავთენტიკაციის დეტალები"
