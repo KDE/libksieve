@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-11-08 00:14+0000\n"
-"PO-Revision-Date: 2026-08-19 11:37+0200\n"
+"PO-Revision-Date: 2026-12-24 11:24+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -66,7 +66,7 @@ msgstr ""
 #: kmanagesieve/session.cpp:259
 #, kde-format
 msgid "Sieve Authentication Details"
-msgstr "Ověřovací podrobnosti Sieve"
+msgstr "Podrobnosti ověření Sieve"
 
 #: kmanagesieve/session.cpp:261
 #, kde-format
