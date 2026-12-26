@@ -22,7 +22,9 @@ public:
     ~SieveForEveryPartWidget() override;
 
     void generatedScript(QString &script, QStringList &required, bool inForEveryPartLoop) override;
-    void loadScript(QXmlStreamReader &element, QString &error);
+    /// Returns true when \p element is positioned in the block of the loop, false when the loop has no block.
+    /// The comments found before the block are added to \p comment.
+    [[nodiscard]] bool loadScript(QXmlStreamReader &element, QString &comment, QString &error);
 
 private:
     void slotHelp();

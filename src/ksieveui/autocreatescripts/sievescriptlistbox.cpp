@@ -6,6 +6,7 @@
 
 #include "sievescriptlistbox.h"
 
+#include "autocreatescriptutil_p.h"
 #include "sieveeditorgraphicalmodewidget.h"
 #include "sieveforeverypartwidget.h"
 #include "sieveglobalvariablewidget.h"
@@ -32,11 +33,6 @@
 using namespace Qt::Literals::StringLiterals;
 namespace
 {
-inline const QString defaultScriptName()
-{
-    return u"SCRIPTNAME: "_s;
-}
-
 inline const QString roundcubeRuleName()
 {
     return u" rule:"_s;
@@ -424,17 +420,59 @@ void SieveScriptListBox::loadScript(const QString &doc, QString &error)
     }
 }
 
+static void unsupportedFeature(QXmlStreamReader &element, const QString &name, QString &error)
+{
+    error += i18n("Script contains unsupported feature \"%1\"", name) + u'\n';
+    element.skipCurrentElement();
+}
+
+static void checkRequire(QXmlStreamReader &element, QString &error)
+{
+    bool isValid = true;
+    while (element.readNextStartElement()) {
+        const QStringView tagName = element.name();
+        if (tagName == QLatin1StringView("test") || tagName == QLatin1StringView("block")) {
+            isValid = false;
+        }
+        element.skipCurrentElement();
+    }
+    if (!isValid) {
+        error += i18n("A \";\" is missing after \"require\".") + u'\n';
+    }
+}
+
+void SieveScriptListBox::addToLastDescription(QString comment)
+{
+    while (comment.endsWith(u'\n')) {
+        comment.chop(1);
+    }
+    const int numberOfScripts = mSieveListScript->count();
+    if (comment.isEmpty() || numberOfScripts == 0) {
+        return;
+    }
+    auto item = static_cast<SieveScriptListItem *>(mSieveListScript->item(numberOfScripts - 1));
+    QString description = item->description();
+    if (!description.isEmpty() && !description.endsWith(u'\n')) {
+        description += u'\n';
+    }
+    item->setDescription(description + comment);
+}
+
 void SieveScriptListBox::loadBlock(QXmlStreamReader &n, SieveScriptPage *currentPage, ParseSieveScriptTypeBlock typeBlock, QString &error)
 {
     QString scriptName;
     QString comment;
     bool hasCreatedAIfBlock = false;
     bool previousElementWasAComment = false;
+    bool previousElementWasAStatement = false;
+    bool hasNewName = false;
+    const bool inLoop = typeBlock == TypeBlockForeachBlock;
     while (n.readNextStartElement()) {
         const QStringView tagName = n.name();
         // qDebug() <<"SieveScriptListBox::loadBlock tagName " << tagName;
         if (tagName == QLatin1StringView("control")) {
             previousElementWasAComment = false;
+            previousElementWasAStatement = n.attributes().value(QLatin1StringView("name")) != QLatin1StringView("require");
             // Create a new page when before it was "onlyactions"
             if (typeBlock == TypeBlockAction) {
                 currentPage = nullptr;
@@ -443,56 +481,76 @@ void SieveScriptListBox::loadBlock(QXmlStreamReader &n, SieveScriptPage *current
                 const QString controlType = n.attributes().value(QLatin1StringView("name")).toString();
                 // qCDebug(LIBKSIEVEUI_LOG)<<" controlType"<<controlType;
                 if (controlType == QLatin1StringView("if")) {
+                    if (hasNewName) {
+                        currentPage = nullptr;
+                        hasNewName = false;
+                    }
                     typeBlock = TypeBlockIf;
                     if (!currentPage || hasCreatedAIfBlock) {
                         currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
+                    } else {
+                        addToLastDescription(comment);
                     }
                     hasCreatedAIfBlock = true;
                     comment.clear();
-                    currentPage->blockIfWidget()->loadScript(n, false, error);
+                    addToLastDescription(currentPage->blockIfWidget()->loadScript(n, false, error));
                 } else if (controlType == QLatin1StringView("elsif")) {
                     typeBlock = TypeBlockElsif;
                     if (!currentPage) {
                         qCDebug(LIBKSIEVEUI_LOG) << " script is not correct missing if block";
                         currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
+                    } else {
+                        addToLastDescription(comment);
                     }
+                    comment.clear();
                     SieveScriptBlockWidget *blockWidget = currentPage->addScriptBlock(KSieveUi::SieveWidgetPageAbstract::BlockElsIf);
                     if (blockWidget) {
-                        blockWidget->loadScript(n, false, error);
+                        addToLastDescription(blockWidget->loadScript(n, false, error));
                     }
                 } else if (controlType == QLatin1StringView("else")) {
                     typeBlock = TypeBlockElse;
                     if (!currentPage) {
                         currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
                         qCDebug(LIBKSIEVEUI_LOG) << " script is not correct missing if block";
+                    } else {
+                        addToLastDescription(comment);
                     }
+                    comment.clear();
                     SieveScriptBlockWidget *blockWidget = currentPage->addScriptBlock(KSieveUi::SieveWidgetPageAbstract::BlockElse);
                     if (blockWidget) {
-                        blockWidget->loadScript(n, false, error);
+                        addToLastDescription(blockWidget->loadScript(n, false, error));
                     }
                     // We are sure that we can't have another elsif
                     currentPage = nullptr;
                 } else if (controlType == QLatin1StringView("foreverypart")) {
-                    typeBlock = TypeBlockForeachBlock;
-                    if (!currentPage) {
-                        currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
-                        comment.clear();
-                    }
+                    hasNewName = false;
+                    // The loop wraps the whole page
+                    currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
+                    comment.clear();
                     if (currentPage->forEveryPartWidget()) {
-                        currentPage->forEveryPartWidget()->loadScript(n, error);
+                        const bool hasBlock = currentPage->forEveryPartWidget()->loadScript(n, comment, error);
+                        addToLastDescription(comment);
+                        comment.clear();
+                        if (hasBlock) {
+                            const int numberOfScripts = mSieveListScript->count();
+                            loadBlock(n, currentPage, TypeBlockForeachBlock, error);
+                            if (mSieveListScript->count() != numberOfScripts) {
+                                error += i18n("Only one rule is supported in a \"foreverypart\" loop.") + u'\n';
+                            }
+                            n.skipCurrentElement();
+                        }
                     } else {
                         error += i18n("forEveryPart is not supported by your server") + u'\n';
+                        n.skipCurrentElement();
                     }
-                    // TODO verify it.
-#ifdef QDOMELEMENT_FIXME
-                    QDomNode block = e.firstChildElement(u"block"_s).firstChild();
-                    loadBlock(block, currentPage, typeBlock, error);
-#endif
+                    currentPage = nullptr;
+                    typeBlock = TypeUnknown;
                 } else if (controlType == QLatin1StringView("require")) {
-                    n.skipCurrentElement();
-                    // Nothing. autogenerated
+                    // autogenerated
+                    checkRequire(n, error);
                 } else {
                     qCDebug(LIBKSIEVEUI_LOG) << " unknown controlType :" << controlType;
+                    unsupportedFeature(n, controlType, error);
                 }
             }
         } else if (tagName == QLatin1StringView("comment")) {
@@ -504,15 +562,22 @@ void SieveScriptListBox::loadBlock(QXmlStreamReader &n, SieveScriptPage *current
                 // TODO
             }
 #endif
-            QString str(n.readElementText());
-            if (str.contains(defaultScriptName())) {
-                scriptName = str.remove(defaultScriptName());
-            } else if (str.contains(roundcubeRuleName())) {
-                scriptName = str.remove(roundcubeRuleName());
-                if (scriptName.startsWith(u'[') && scriptName.endsWith(u']')) {
-                    scriptName.removeAt(0);
-                    scriptName.removeAt(scriptName.length() - 1);
+            const bool isAtEndOfStatement = previousElementWasAStatement && n.attributes().value(QLatin1StringView("type")) == QLatin1StringView("hash");
+            previousElementWasAStatement = false;
+            const QString str(n.readElementText());
+            if (const auto name = AutoCreateScriptUtil::ruleName(str)) {
+                if (hasNewName) {
+                    // The previous rule is empty
+                    std::ignore = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName);
+                    addToLastDescription(comment);
+                    comment.clear();
                 }
+                scriptName = *name;
+                previousElementWasAComment = false;
+                hasNewName = !inLoop;
+            } else if (isAtEndOfStatement) {
+                addToLastDescription(str);
+                previousElementWasAComment = false;
             } else {
                 if (!comment.isEmpty()) {
                     comment += u'\n';
@@ -522,56 +587,79 @@ void SieveScriptListBox::loadBlock(QXmlStreamReader &n, SieveScriptPage *current
             // qDebug() << " COMMENT " << comment;
         } else if (tagName == QLatin1StringView("action")) {
             previousElementWasAComment = false;
+            previousElementWasAStatement = true;
             if (n.attributes().hasAttribute(QLatin1StringView("name"))) {
                 const QString actionName = n.attributes().value(QLatin1StringView("name")).toString();
+                if (hasNewName) {
+                    currentPage = nullptr;
+                    typeBlock = TypeUnknown;
+                    hasCreatedAIfBlock = false;
+                    hasNewName = false;
+                }
                 if (actionName == QLatin1StringView("include")) {
-                    if (!currentPage || (typeBlock == TypeBlockIf) || (typeBlock == TypeBlockElse) || (typeBlock == TypeBlockElsif)) {
+                    if (!currentPage || (typeBlock == TypeBlockIf) || (typeBlock == TypeBlockElse) || (typeBlock == TypeBlockElsif)
+                        || (typeBlock == TypeBlockAction) || (typeBlock == TypeBlockGlobal)) {
                         currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
-                        comment.clear();
+                    } else {
+                        addToLastDescription(comment);
                     }
+                    comment.clear();
                     typeBlock = TypeBlockInclude;
                     if (currentPage->includeWidget()) {
                         currentPage->includeWidget()->loadScript(n, error);
                     } else {
                         qCDebug(LIBKSIEVEUI_LOG) << " include not supported";
+                        unsupportedFeature(n, actionName, error);
                     }
                 } else if (actionName == QLatin1StringView("global")) {
-                    if (!currentPage || (typeBlock == TypeBlockIf) || (typeBlock == TypeBlockElse) || (typeBlock == TypeBlockElsif)) {
+                    if (!currentPage || (typeBlock == TypeBlockIf) || (typeBlock == TypeBlockElse) || (typeBlock == TypeBlockElsif)
+                        || (typeBlock == TypeBlockAction)) {
                         currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
-                        comment.clear();
+                    } else {
+                        addToLastDescription(comment);
                     }
+                    comment.clear();
                     typeBlock = TypeBlockGlobal;
                     if (currentPage->globalVariableWidget()) {
                         currentPage->globalVariableWidget()->loadScript(n, error);
                     } else {
                         qCDebug(LIBKSIEVEUI_LOG) << " globalVariable not supported";
+                        unsupportedFeature(n, actionName, error);
                     }
                 } else if (actionName == QLatin1StringView("set") && (typeBlock == TypeBlockGlobal)) {
                     // FIXME global not global variable.
                     if (currentPage->globalVariableWidget()) {
                         const SieveGlobalVariableActionWidget::VariableElement var = currentPage->globalVariableWidget()->loadSetVariable(n, error);
-                        if (var.isValid()) {
+                        if (!var.isValid()) {
+                            addToLastDescription(comment);
+                            comment.clear();
+                        } else {
                             qCDebug(LIBKSIEVEUI_LOG) << "It's not a global variable";
                             if ((typeBlock == TypeBlockIf) || (typeBlock == TypeBlockElse) || (typeBlock == TypeBlockElsif)) {
                                 currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
                             }
                             typeBlock = TypeBlockAction;
+                            addToLastDescription(comment);
                             comment.clear();
                             currentPage->blockIfWidget()->loadLocalVariable(var);
                         }
                     } else {
                         qCDebug(LIBKSIEVEUI_LOG) << " set not supported";
+                        unsupportedFeature(n, actionName, error);
                     }
                 } else {
                     if (!currentPage || (typeBlock == TypeBlockIf) || (typeBlock == TypeBlockElse) || (typeBlock == TypeBlockElsif)) {
                         currentPage = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName, comment);
+                    } else {
+                        addToLastDescription(comment);
                     }
                     typeBlock = TypeBlockAction;
                     comment.clear();
-                    currentPage->blockIfWidget()->loadScript(n, true, error);
+                    addToLastDescription(currentPage->blockIfWidget()->loadScript(n, true, error));
                 }
             }
         } else if (tagName == QLatin1StringView("crlf")) {
+            previousElementWasAStatement = false;
             // If it was a comment previously you will create a \n
             if (previousElementWasAComment) {
                 comment += u'\n';
@@ -579,8 +667,13 @@ void SieveScriptListBox::loadBlock(QXmlStreamReader &n, SieveScriptPage *current
             n.skipCurrentElement();
         } else {
             qCDebug(LIBKSIEVEUI_LOG) << " unknown tagname" << tagName;
+            n.skipCurrentElement();
         }
     }
+    if (hasNewName || (mSieveListScript->count() == 0 && !comment.trimmed().isEmpty())) {
+        std::ignore = createNewScript(scriptName.isEmpty() ? createUniqName() : scriptName);
+    }
+    addToLastDescription(comment);
 }
 
 QString SieveScriptListBox::createUniqName()

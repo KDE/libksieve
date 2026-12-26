@@ -75,14 +75,16 @@ void SieveForEveryPartWidget::generatedScript(QString &script, QStringList &requ
         if (loopName.isEmpty()) {
             script += u"foreverypart {";
         } else {
-            script += u"foreverypart :name \"%1\" {"_s.arg(loopName);
+            script += u"foreverypart :name \"%1\" {"_s.arg(AutoCreateScriptUtil::quoteStr(loopName));
         }
     }
 }
 
-void SieveForEveryPartWidget::loadScript(QXmlStreamReader &element, QString &error)
+bool SieveForEveryPartWidget::loadScript(QXmlStreamReader &element, QString &comment, QString &error)
 {
-    if (element.readNextStartElement()) {
+    mForLoop->setChecked(true);
+    mName->setEnabled(true);
+    while (element.readNextStartElement()) {
         const QStringView tagName = element.name();
         if (tagName == QLatin1StringView("tag")) {
             const QString tagValue = element.readElementText();
@@ -92,21 +94,19 @@ void SieveForEveryPartWidget::loadScript(QXmlStreamReader &element, QString &err
                 error += i18n("Unknown tagValue \"%1\" during loading loop \"for\"", tagValue) + u'\n';
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveForEveryPartWidget::loadScript unknown tagValue " << tagValue;
             }
-            mForLoop->setChecked(true);
-            mName->setEnabled(true);
         } else if (tagName == QLatin1StringView("block")) {
-            // Nothing
-            // It's when name is empty
+            return true;
+        } else if (tagName == QLatin1StringView("comment")) {
+            comment = AutoCreateScriptUtil::loadConditionComment(comment, element.readElementText());
         } else if (tagName == QLatin1StringView("crlf")) {
-            // Nothing
             element.skipCurrentElement();
         } else {
             error += i18n("Unknown tag \"%1\" during loading loop \"for\"", tagName.toString()) + u'\n';
             qCDebug(LIBKSIEVEUI_LOG) << " SieveForEveryPartWidget::loadScript unknown tagName " << tagName;
+            element.skipCurrentElement();
         }
-    } else {
-        qCDebug(LIBKSIEVEUI_LOG) << " SieveForEveryPartWidget::loadScript problem during loading";
     }
+    return false;
 }
 
 #include "moc_sieveforeverypartwidget.cpp"

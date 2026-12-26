@@ -48,7 +48,7 @@ QString SelectBodyTypeWidget::code() const
 {
     QString value = mBodyCombobox->itemData(mBodyCombobox->currentIndex()).toString();
     if (value == QLatin1StringView(":content")) {
-        value += u" \"%1\""_s.arg(mBodyLineEdit->text());
+        value += u" \"%1\""_s.arg(AutoCreateScriptUtil::quoteStr(mBodyLineEdit->text()));
     }
     return value;
 }

@@ -14,6 +14,7 @@
 #include "sieveeditorgraphicalmodewidget.h"
 
 #include <KLocalizedString>
+#include <QCheckBox>
 #include <QComboBox>
 #include <QCursor>
 #include <QIcon>
@@ -48,14 +49,14 @@ SieveConditionWidget::~SieveConditionWidget()
 
 void SieveConditionWidget::setFilterCondition(QWidget *widget)
 {
-    if (mLayout->itemAtPosition(1, 3)) {
-        delete mLayout->itemAtPosition(1, 3)->widget();
+    if (mLayout->itemAtPosition(1, 4)) {
+        delete mLayout->itemAtPosition(1, 4)->widget();
     }
 
     if (widget) {
-        mLayout->addWidget(widget, 1, 3);
+        mLayout->addWidget(widget, 1, 4);
     } else {
-        mLayout->addWidget(new QLabel(i18nc("@label:textbox", "Please select a condition."), this), 1, 3);
+        mLayout->addWidget(new QLabel(i18nc("@label:textbox", "Please select a condition."), this), 1, 4);
     }
 }
 
@@ -64,14 +65,14 @@ void SieveConditionWidget::generatedScript(QString &script, QStringList &require
     const int index = mComboBox->currentIndex();
     if (index != mComboBox->count() - 1) {
         KSieveUi::SieveCondition *widgetCondition = mConditionList.at(mComboBox->currentIndex());
-        QWidget *currentWidget = mLayout->itemAtPosition(1, 3)->widget();
+        QWidget *currentWidget = mLayout->itemAtPosition(1, 4)->widget();
         const QStringList lstRequires = widgetCondition->needRequires(currentWidget);
         for (const QString &r : lstRequires) {
             if (!required.contains(r)) {
                 required.append(r);
             }
         }
-        script += mConditionList.at(mComboBox->currentIndex())->code(currentWidget) + u'\n';
+        script += AutoCreateScriptUtil::negativeString(mNotCheckBox->isChecked()) + widgetCondition->code(currentWidget) + u'\n';
     }
 }
 
@@ -119,6 +120,11 @@ void SieveConditionWidget::initWidget()
     mLayout->addWidget(mComboBox, 1, 2);
     connect(mComboBox, &QComboBox::activated, this, &SieveConditionWidget::slotConditionChanged);
 
+    mNotCheckBox = new QCheckBox(i18nc("@option:check Negate the condition", "not"), this);
+    mNotCheckBox->setObjectName(QLatin1StringView("notcheckbox"));
+    mLayout->addWidget(mNotCheckBox, 1, 3);
+    connect(mNotCheckBox, &QCheckBox::toggled, this, &SieveConditionWidget::valueChanged);
+
     mComboBox->setMaxCount(mComboBox->count());
     mComboBox->setSizePolicy(QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed));
     setSizePolicy(QSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed));
@@ -132,8 +138,8 @@ void SieveConditionWidget::initWidget()
     mRemove->setIcon(QIcon::fromTheme(u"list-remove"_s));
     mRemove->setSizePolicy(QSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed));
 
-    mLayout->addWidget(mAdd, 1, 4);
-    mLayout->addWidget(mRemove, 1, 5);
+    mLayout->addWidget(mAdd, 1, 5);
+    mLayout->addWidget(mRemove, 1, 6);
 
     // redirect focus to the filter action combo box
     setFocusProxy(mComboBox);
@@ -172,14 +178,22 @@ void SieveConditionWidget::slotHelp()
     }
 }
 
+void SieveConditionWidget::resetNegation(bool visible)
+{
+    mNotCheckBox->setChecked(false);
+    mNotCheckBox->setVisible(visible);
+}
+
 void SieveConditionWidget::slotConditionChanged(int index)
 {
     if (index < mConditionList.count()) {
         KSieveUi::SieveCondition *condition = mConditionList.at(index);
         mHelpButton->setEnabled(!condition->help().isEmpty());
+        resetNegation(!condition->hasNegation());
         setFilterCondition(condition->createParamWidget(this));
         mCommentButton->setEnabled(true);
     } else {
+        resetNegation(false);
         setFilterCondition(nullptr);
         mHelpButton->setEnabled(false);
         mCommentButton->setEnabled(false);
@@ -202,9 +216,19 @@ void SieveConditionWidget::slotRemoveWidget()
 void SieveConditionWidget::clear()
 {
     mComboBox->setCurrentIndex(mComboBox->count() - 1);
+    resetNegation(false);
     setFilterCondition(nullptr);
     mHelpButton->setEnabled(false);
     mCommentButton->setEnabled(false);
+}
+
+void SieveConditionWidget::addComment(const QString &comment)
+{
+    const int index = mComboBox->currentIndex();
+    if (index < mConditionList.count()) {
+        KSieveUi::SieveCondition *condition = mConditionList.at(index);
+        condition->setComment(AutoCreateScriptUtil::loadConditionComment(condition->comment(), comment));
+    }
 }
 
 void SieveConditionWidget::updateAddRemoveButton(bool addButtonEnabled, bool removeButtonEnabled)
@@ -213,14 +237,22 @@ void SieveConditionWidget::updateAddRemoveButton(bool addButtonEnabled, bool rem
     mRemove->setEnabled(removeButtonEnabled);
 }
 
-void SieveConditionWidget::setCondition(const QString &conditionName, QXmlStreamReader &element, bool notCondition, QString &error)
+void SieveConditionWidget::setCondition(const QString &conditionName, QXmlStreamReader &element, bool notCondition, const QString &comment, QString &error)
 {
     const int index = mComboBox->findData(conditionName);
     if (index != -1) {
         mComboBox->setCurrentIndex(index);
         slotConditionChanged(index);
         KSieveUi::SieveCondition *condition = mConditionList.at(index);
-        condition->setParamWidgetValue(element, this, notCondition, error);
+        mNotCheckBox->setChecked(notCondition && !condition->hasNegation());
+        // Arguments which are not supported must not affect what follows
+        QXmlStreamReader conditionElement(AutoCreateScriptUtil::readElement(element));
+        conditionElement.readNextStartElement();
+        condition->setParamWidgetValue(conditionElement, this, notCondition, error);
+        if (!comment.isEmpty()) {
+            const QString conditionComment = condition->comment();
+            condition->setComment(conditionComment.isEmpty() ? comment : AutoCreateScriptUtil::loadConditionComment(comment, conditionComment));
+        }
     } else {
         error += i18n("Script contains unsupported feature \"%1\"", conditionName) + u'\n';
         qCDebug(LIBKSIEVEUI_LOG) << "Condition " << conditionName << " not supported";
@@ -327,25 +359,40 @@ int SieveConditionWidgetLister::conditionNumber() const
     return widgets().count();
 }
 
-void SieveConditionWidgetLister::loadTest(QXmlStreamReader &element, bool notCondition, QString &error)
+// Goes to the test which follows "not", and stores the comments between them in comment
+static bool readNegatedTest(QXmlStreamReader &element, QString &comment)
 {
-    if (notCondition) {
-        element.readNextStartElement();
+    while (element.readNextStartElement()) {
+        if (element.name() == QLatin1StringView("test")) {
+            return true;
+        } else if (element.name() == QLatin1StringView("comment")) {
+            comment = AutoCreateScriptUtil::loadConditionComment(comment, element.readElementText());
+        } else {
+            element.skipCurrentElement();
+        }
+    }
+    return false;
+}
+
+void SieveConditionWidgetLister::loadTest(QXmlStreamReader &element, bool notCondition, QString comment, QString &error)
+{
+    if (notCondition && !readNegatedTest(element, comment)) {
+        return;
     }
     if (element.attributes().hasAttribute(QLatin1StringView("name"))) {
         const QString conditionName = element.attributes().value(QLatin1StringView("name")).toString();
         auto w = qobject_cast<SieveConditionWidget *>(widgets().constLast());
-        w->setCondition(conditionName, element, notCondition, error);
+        w->setCondition(conditionName, element, notCondition, comment, error);
     }
     if (notCondition) {
         element.skipCurrentElement();
     }
 }
 
-void SieveConditionWidgetLister::loadScript(QXmlStreamReader &element, bool uniqTest, bool notCondition, QString &error)
+void SieveConditionWidgetLister::loadScript(QXmlStreamReader &element, bool uniqTest, bool notCondition, QString comment, QString &error)
 {
     if (uniqTest) {
-        loadTest(element, notCondition, error);
+        loadTest(element, notCondition, comment, error);
     } else {
         bool firstCondition = true;
         if (notCondition) {
@@ -354,9 +401,11 @@ void SieveConditionWidgetLister::loadScript(QXmlStreamReader &element, bool uniq
         while (element.readNextStartElement()) {
             const QStringView tagName = element.name();
             if (tagName == QLatin1StringView("testlist")) {
+                bool previousElementWasATest = false;
                 while (element.readNextStartElement()) {
                     const QStringView testTagName = element.name();
                     if (testTagName == QLatin1StringView("test")) {
+                        previousElementWasATest = true;
                         if (element.attributes().hasAttribute(QLatin1StringView("name"))) {
                             QString conditionName = element.attributes().value(QLatin1StringView("name")).toString();
                             if (firstCondition) {
@@ -367,30 +416,47 @@ void SieveConditionWidgetLister::loadScript(QXmlStreamReader &element, bool uniq
                             auto w = qobject_cast<SieveConditionWidget *>(widgets().constLast());
                             if (conditionName == QLatin1StringView("not")) {
                                 notCondition = true;
-                                element.readNextStartElement();
+                                if (!readNegatedTest(element, comment)) {
+                                    continue;
+                                }
                                 if (element.attributes().hasAttribute(QLatin1StringView("name"))) {
                                     conditionName = element.attributes().value(QLatin1StringView("name")).toString();
                                 }
-                                w->setCondition(conditionName, element, notCondition, error);
+                                w->setCondition(conditionName, element, notCondition, comment, error);
                                 element.skipCurrentElement();
                             } else {
                                 notCondition = false;
-                                w->setCondition(conditionName, element, notCondition, error);
+                                w->setCondition(conditionName, element, notCondition, comment, error);
                             }
+                            comment.clear();
                         }
                     } else if (testTagName == QLatin1StringView("crlf")) {
+                        previousElementWasATest = false;
                         element.skipCurrentElement();
                         // nothing
                     } else if (testTagName == QLatin1StringView("comment")) {
                         qCDebug(LIBKSIEVEUI_LOG) << "Need to implement comment here ";
-                        element.skipCurrentElement();
-                        // nothing
-                        // implement in the future ?
+                        const bool isAtEndOfTest =
+                            previousElementWasATest && element.attributes().value(QLatin1StringView("type")) == QLatin1StringView("hash");
+                        previousElementWasATest = false;
+                        if (isAtEndOfTest) {
+                            qobject_cast<SieveConditionWidget *>(widgets().constLast())->addComment(element.readElementText());
+                        } else {
+                            comment = AutoCreateScriptUtil::loadConditionComment(comment, element.readElementText());
+                        }
                     } else {
                         qCDebug(LIBKSIEVEUI_LOG) << " SieveConditionWidgetLister::loadScript unknown condition tag: " << testTagName;
+                        element.skipCurrentElement();
                     }
                 }
+            } else if (tagName == QLatin1StringView("comment")) {
+                comment = AutoCreateScriptUtil::loadConditionComment(comment, element.readElementText());
+            } else {
+                element.skipCurrentElement();
             }
+        }
+        if (!comment.isEmpty()) {
+            qobject_cast<SieveConditionWidget *>(widgets().constLast())->addComment(comment);
         }
     }
 }

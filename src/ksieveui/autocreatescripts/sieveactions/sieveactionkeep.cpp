@@ -92,7 +92,14 @@ void SieveActionKeep::setParamWidgetValue(QXmlStreamReader &element, QWidget *w,
             }
         }
     } else {
-        qCDebug(LIBKSIEVEUI_LOG) << " Server doesn't support imapflags";
+        while (element.readNextStartElement()) {
+            if (element.name() == QLatin1StringView("tag")) {
+                qCDebug(LIBKSIEVEUI_LOG) << " Server doesn't support imapflags";
+                serverDoesNotSupportFeatures(element.readElementText(), error);
+            } else {
+                element.skipCurrentElement();
+            }
+        }
     }
 }
 

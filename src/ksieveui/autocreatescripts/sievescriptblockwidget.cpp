@@ -251,10 +251,11 @@ void SieveScriptBlockWidget::loadLocalVariable(const SieveGlobalVariableActionWi
     updateCondition();
 }
 
-void SieveScriptBlockWidget::loadScript(QXmlStreamReader &element, bool onlyActions, QString &error)
+QString SieveScriptBlockWidget::loadScript(QXmlStreamReader &element, bool onlyActions, QString &error)
 {
+    QString comment;
     if (onlyActions) {
-        mScriptActionLister->loadScript(element, true, error);
+        mScriptActionLister->loadScript(element, true, comment, error);
         mMatchCondition = AllCondition;
         updateCondition();
     } else {
@@ -278,18 +279,21 @@ void SieveScriptBlockWidget::loadScript(QXmlStreamReader &element, bool onlyActi
                     }
                     updateCondition();
                 }
-                mScriptConditionLister->loadScript(element, uniqueTest, notCondition, error);
+                mScriptConditionLister->loadScript(element, uniqueTest, notCondition, comment, error);
+                comment.clear();
             } else if (tagName == QLatin1StringView("block")) {
-                mScriptActionLister->loadScript(element, false, error);
+                mScriptActionLister->loadScript(element, false, comment, error);
+            } else if (tagName == QLatin1StringView("comment")) {
+                comment = AutoCreateScriptUtil::loadConditionComment(comment, element.readElementText());
             } else {
                 if (tagName != QLatin1StringView("crlf")) {
                     qCDebug(LIBKSIEVEUI_LOG) << " e.tag" << tagName;
-                } else {
-                    element.skipCurrentElement();
                 }
+                element.skipCurrentElement();
             }
         }
     }
+    return comment;
 }
 
 #include "moc_sievescriptblockwidget.cpp"

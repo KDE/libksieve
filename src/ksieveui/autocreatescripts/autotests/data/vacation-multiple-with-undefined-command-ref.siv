@@ -9,7 +9,7 @@ if false
 # rule:[Urlaub]
 # EDITOR Roundcube (Managesieve)
 # EDITOR_VERSION 8.2
-vacation :days 1 :subject "XXX" text:
+vacation :subject "XXX" text:
 dsfgsdfgsdfg
 .
 ;

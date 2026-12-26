@@ -67,9 +67,7 @@ QString SieveConditionHeader::code(QWidget *w) const
     const QString headerStr = headerType->code();
 
     const AbstractRegexpEditorLineEdit *edit = w->findChild<AbstractRegexpEditorLineEdit *>(u"value"_s);
-    QString valueStr = edit->code();
-
-    valueStr = AutoCreateScriptUtil::fixListValue(std::move(valueStr));
+    const QString valueStr = AutoCreateScriptUtil::fixListValue(edit->code());
     return AutoCreateScriptUtil::negativeString(isNegative) + u"header %1 %2 %3"_s.arg(matchString, headerStr, valueStr)
         + AutoCreateScriptUtil::generateConditionComment(comment());
 }
@@ -79,8 +77,14 @@ QString SieveConditionHeader::help() const
     return i18n("The \"header\" test evaluates to true if the value of any of the named headers, ignoring leading and trailing whitespace, matches any key.");
 }
 
+bool SieveConditionHeader::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionHeader::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
+    w->findChild<SelectMatchTypeComboBox *>(u"matchtypecombobox"_s)->setDefaultCode(notCondition);
     int index = 0;
     QString commentStr;
     while (element.readNextStartElement()) {
@@ -100,8 +104,7 @@ void SieveConditionHeader::setParamWidgetValue(QXmlStreamReader &element, QWidge
                 headerType->setCode(element.readElementText());
             } else if (index == 1) {
                 auto value = w->findChild<AbstractRegexpEditorLineEdit *>(u"value"_s);
-                QString st = AutoCreateScriptUtil::quoteStr(element.readElementText(), true);
-                value->setCode(st);
+                value->setCode(AutoCreateScriptUtil::strToFieldText(element.readElementText()));
             } else {
                 tooManyArguments(tagName, index, 2, error);
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveConditionHeader::setParamWidgetValue too many argument " << index;

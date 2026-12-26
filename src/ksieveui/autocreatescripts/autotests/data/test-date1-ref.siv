@@ -1,3 +1,13 @@
-require ["date", "variables", "fileinto"];
-if currentdate :matches "date" "*" { set "date" "${1}"; }
+require "date";
+require "variables";
+require "fileinto";
+
+# rule:[Script part 0]
+if currentdate :matches "date" "*"
+{
+    set "date" "${1}";
+} 
+
+# rule:[Script part 1]
 fileinto "${date}";
+

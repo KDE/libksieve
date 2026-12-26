@@ -68,10 +68,17 @@ void SieveActionEnclose::setParamWidgetValue(QXmlStreamReader &element, QWidget 
         if (tagName == QLatin1StringView("tag")) {
             const QString tagValue = element.readElementText();
             if (tagValue == QLatin1StringView("headers")) {
-                const QString strValue = AutoCreateScriptUtil::strValue(element);
-                if (!strValue.isEmpty()) {
-                    auto subject = w->findChild<QLineEdit *>(u"headers"_s);
-                    subject->setText(strValue);
+                auto headers = w->findChild<QLineEdit *>(u"headers"_s);
+                if (element.readNextStartElement()) {
+                    const QStringView headersTagName = element.name();
+                    if (headersTagName == QLatin1StringView("str")) {
+                        headers->setText(AutoCreateScriptUtil::strToFieldText(element.readElementText()));
+                    } else if (headersTagName == QLatin1StringView("list")) {
+                        headers->setText(AutoCreateScriptUtil::listValueToStr(element));
+                    } else {
+                        unknownTag(headersTagName, error);
+                        element.skipCurrentElement();
+                    }
                 }
             } else if (tagValue == QLatin1StringView("subject")) {
                 const QString strValue = AutoCreateScriptUtil::strValue(element);
@@ -105,13 +112,13 @@ QString SieveActionEnclose::code(QWidget *w) const
     const QLineEdit *subject = w->findChild<QLineEdit *>(u"subject"_s);
     const QString subjectStr = subject->text();
     if (!subjectStr.isEmpty()) {
-        result += u":subject \"%1\" "_s.arg(subjectStr);
+        result += u":subject \"%1\" "_s.arg(AutoCreateScriptUtil::quoteStr(subjectStr));
     }
 
     const QLineEdit *headers = w->findChild<QLineEdit *>(u"headers"_s);
     const QString headersStr = headers->text();
     if (!headersStr.isEmpty()) {
-        result += u":headers \"%1\" "_s.arg(headersStr);
+        result += u":headers %1 "_s.arg(AutoCreateScriptUtil::fixListValue(headersStr));
     }
 
     const MultiLineEdit *edit = w->findChild<MultiLineEdit *>(u"text"_s);

@@ -102,6 +102,7 @@ void SieveIncludeActionWidget::loadScript(QXmlStreamReader &element, QString &er
             mIncludeFileName->setText(element.readElementText());
         } else {
             qCDebug(LIBKSIEVEUI_LOG) << " SieveIncludeActionWidget::loadScript unknown tagName " << tagName;
+            element.skipCurrentElement();
         }
     }
 }
@@ -120,7 +121,7 @@ void SieveIncludeActionWidget::generatedScript(QString &script)
     if (mOnce->isChecked()) {
         script += QLatin1StringView(":once ");
     }
-    script += u"\"%1\";\n"_s.arg(includeName);
+    script += u"\"%1\";\n"_s.arg(AutoCreateScriptUtil::quoteStr(includeName));
 }
 
 void SieveIncludeActionWidget::initWidget()
@@ -341,6 +342,7 @@ void SieveIncludeWidgetLister::loadScript(QXmlStreamReader &element, QString &er
 {
     if (widgets().count() == MAXIMUMINCLUDEACTION) {
         error += u'\n' + i18n("We can not add more includes elements.") + u'\n';
+        element.skipCurrentElement();
         return;
     }
     SieveIncludeActionWidget *w = static_cast<SieveIncludeActionWidget *>(widgets().constLast());

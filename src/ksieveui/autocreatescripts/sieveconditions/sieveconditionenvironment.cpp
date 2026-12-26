@@ -68,7 +68,8 @@ QString SieveConditionEnvironment::code(QWidget *w) const
     const QLineEdit *value = w->findChild<QLineEdit *>(u"value"_s);
     const QString valueStr = value->text();
 
-    return u"environment \"%1\" \"%2\""_s.arg(itemStr, valueStr) + AutoCreateScriptUtil::generateConditionComment(comment());
+    return u"environment \"%1\" \"%2\""_s.arg(AutoCreateScriptUtil::quoteStr(itemStr), AutoCreateScriptUtil::quoteStr(valueStr))
+        + AutoCreateScriptUtil::generateConditionComment(comment());
 }
 
 QStringList SieveConditionEnvironment::needRequires(QWidget *) const
@@ -102,10 +103,10 @@ void SieveConditionEnvironment::setParamWidgetValue(QXmlStreamReader &element, Q
         if (tagName == QLatin1StringView("str")) {
             if (index == 0) {
                 auto item = w->findChild<QLineEdit *>(u"item"_s);
-                item->setText(AutoCreateScriptUtil::quoteStr(element.readElementText()));
+                item->setText(element.readElementText());
             } else if (index == 1) {
                 auto value = w->findChild<QLineEdit *>(u"value"_s);
-                value->setText(AutoCreateScriptUtil::quoteStr(element.readElementText()));
+                value->setText(element.readElementText());
             } else {
                 tooManyArguments(tagName, index, 2, error);
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveConditionEnvironment::setParamWidgetValue to many argument " << index;

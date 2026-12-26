@@ -14,6 +14,7 @@
 #include "templates/sievetemplatewidget.h"
 
 #include "scriptsparsing/parsingresultdialog.h"
+#include "scriptsparsing/parsingutil.h"
 #include "scriptsparsing/xmlprintingscriptbuilder.h"
 
 #include "KSplitterCollapserButton"
@@ -42,6 +43,7 @@
 #include <QSplitter>
 #include <QTabBar>
 #include <QVBoxLayout>
+#include <QXmlStreamReader>
 
 #include <memory>
 
@@ -248,6 +250,26 @@ void SieveEditorTextModeWidget::generateXml()
     delete dlg;
 }
 
+static QStringList requiresFromDocument(const QString &doc)
+{
+    QStringList requireModules;
+    QXmlStreamReader reader(doc);
+    bool inRequire = false;
+    while (!reader.atEnd()) {
+        reader.readNext();
+        if (reader.isStartElement()) {
+            if (reader.name() == "control"_L1) {
+                inRequire = reader.attributes().value("name"_L1) == "require"_L1;
+            } else if (inRequire && reader.name() == "str"_L1) {
+                requireModules.append(u"require \"%1\";"_s.arg(reader.readElementText()));
+            }
+        } else if (reader.isEndElement() && reader.name() == "control"_L1) {
+            inRequire = false;
+        }
+    }
+    return requireModules;
+}
+
 void SieveEditorTextModeWidget::slotEditRule(const QString &selectedText)
 {
     const QByteArray script = selectedText.toUtf8();
@@ -263,12 +285,33 @@ void SieveEditorTextModeWidget::slotEditRule(const QString &selectedText)
         QString error;
         // qDebug() << " psb.result()" << psb.result();
         dlg->loadScript(psb.result(), error);
+        if (!error.isEmpty()
+            && KMessageBox::warningContinueCancelDetailed(this,
+                                                          i18n("The selected rule cannot be fully edited graphically. Some parts can be lost."),
+                                                          i18nc("@title:window", "Edit Rule"),
+                                                          KStandardGuiItem::cont(),
+                                                          KStandardGuiItem::cancel(),
+                                                          QString(),
+                                                          KMessageBox::Notify | KMessageBox::Dangerous,
+                                                          error)
+                != KMessageBox::Continue) {
+            delete dlg;
+            return;
+        }
         if (dlg->exec()) {
             QStringList requireModules;
             const QString newScript = dlg->script(requireModules);
-            const QStringList needToAddRequire = insertNecessaryRequires(requireModules);
             mTextEdit->insertPlainText(newScript);
-            insertRequires(needToAddRequire);
+            if (mTextEdit->toPlainText().trimmed() != newScript.trimmed()) {
+                // The other rules can need what the selected text required
+                const QStringList selectedRequires = requiresFromDocument(psb.result());
+                for (const QString &require : selectedRequires) {
+                    if (!requireModules.contains(require)) {
+                        requireModules.append(require);
+                    }
+                }
+            }
+            insertRequires(insertNecessaryRequires(requireModules));
         }
         delete dlg;
     } else {
@@ -289,8 +332,10 @@ QStringList SieveEditorTextModeWidget::insertNecessaryRequires(const QStringList
 {
     QStringList needToAddRequire;
     const QString plainText = mTextEdit->toPlainText();
+    bool result = false;
+    const QStringList existingRequires = requiresFromDocument(KSieveCore::ParsingUtil::parseScript(plainText, result));
     for (const QString &module : std::as_const(requireModules)) {
-        if (!plainText.contains(module)) {
+        if (result ? !existingRequires.contains(module) : !plainText.contains(module)) {
             needToAddRequire.append(module);
         }
     }

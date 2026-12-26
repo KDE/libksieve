@@ -258,10 +258,7 @@ QString SelectHeaderTypeComboBox::code() const
             str = QString(); // return QString();
         }
     }
-    if (!str.isEmpty() && !str.startsWith(u'[')) {
-        str = QLatin1StringView("\"") + str + QLatin1StringView("\"");
-    }
-    return str;
+    return str.isEmpty() ? str : AutoCreateScriptUtil::fixListValue(str);
 }
 
 void SelectHeaderTypeComboBox::setCode(const QString &code)

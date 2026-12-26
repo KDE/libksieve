@@ -106,13 +106,13 @@ QString SieveActionReplace::code(QWidget *w) const
     const QLineEdit *subject = w->findChild<QLineEdit *>(u"subject"_s);
     const QString subjectStr = subject->text();
     if (!subjectStr.isEmpty()) {
-        result += u":subject \"%1\" "_s.arg(subjectStr);
+        result += u":subject \"%1\" "_s.arg(AutoCreateScriptUtil::quoteStr(subjectStr));
     }
 
     const KSieveUi::AbstractSelectEmailLineEdit *headers = w->findChild<KSieveUi::AbstractSelectEmailLineEdit *>(u"from"_s);
     const QString headersStr = headers->text();
     if (!headersStr.isEmpty()) {
-        result += u":from \"%1\" "_s.arg(headersStr);
+        result += u":from \"%1\" "_s.arg(AutoCreateScriptUtil::quoteStr(headersStr));
     }
 
     const MultiLineEdit *edit = w->findChild<MultiLineEdit *>(u"text"_s);

@@ -4,6 +4,7 @@
    SPDX-License-Identifier: LGPL-2.0-or-later
 */
 #include "sieveactionextracttext.h"
+#include "autocreatescripts/autocreatescriptutil_p.h"
 
 #include "editor/sieveeditorutil.h"
 
@@ -16,6 +17,8 @@
 #include <QLabel>
 #include <QSpinBox>
 #include <QXmlStreamReader>
+
+#include <limits>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
@@ -35,8 +38,10 @@ QWidget *SieveActionExtractText::createParamWidget(QWidget *parent) const
     grid->addWidget(lab, 0, 0);
 
     auto nbCharacters = new QSpinBox;
-    nbCharacters->setMinimum(1);
-    nbCharacters->setMaximum(99999);
+    nbCharacters->setMinimum(-1);
+    nbCharacters->setMaximum(std::numeric_limits<int>::max());
+    nbCharacters->setSpecialValueText(i18nc("@item:inrange All characters", "All"));
+    nbCharacters->setValue(1);
     nbCharacters->setObjectName(QLatin1StringView("numberOfCharacters"));
     grid->addWidget(nbCharacters, 0, 1);
     connect(nbCharacters, &QSpinBox::valueChanged, this, &SieveActionExtractText::valueChanged);
@@ -55,15 +60,18 @@ QWidget *SieveActionExtractText::createParamWidget(QWidget *parent) const
 
 void SieveActionExtractText::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, QString &error)
 {
+    auto numberOfCharacters = w->findChild<QSpinBox *>(u"numberOfCharacters"_s);
+    numberOfCharacters->setValue(numberOfCharacters->minimum());
     while (element.readNextStartElement()) {
         const QStringView tagName = element.name();
 
         if (tagName == QLatin1StringView("tag")) {
-            element.skipCurrentElement();
-            // TODO ?
+            const QString tagValue = element.readElementText();
+            if (tagValue != QLatin1StringView("first")) {
+                unknownTagValue(tagValue, error);
+            }
         } else if (tagName == QLatin1StringView("num")) {
-            auto numberOfCharacters = w->findChild<QSpinBox *>(u"numberOfCharacters"_s);
-            numberOfCharacters->setValue(element.readElementText().toInt());
+            numberOfCharacters->setValue(AutoCreateScriptUtil::numberValue(element, name(), error));
         } else if (tagName == QLatin1StringView("str")) {
             auto variableName = w->findChild<QLineEdit *>(u"variablename"_s);
             variableName->setText(element.readElementText());
@@ -83,12 +91,12 @@ void SieveActionExtractText::setParamWidgetValue(QXmlStreamReader &element, QWid
 QString SieveActionExtractText::code(QWidget *w) const
 {
     const QSpinBox *numberOfCharacters = w->findChild<QSpinBox *>(u"numberOfCharacters"_s);
-    const QString numberOfCharactersStr = QString::number(numberOfCharacters->value());
+    const QString firstStr = numberOfCharacters->value() > numberOfCharacters->minimum() ? u":first %1 "_s.arg(numberOfCharacters->value()) : QString();
 
     const QLineEdit *variableName = w->findChild<QLineEdit *>(u"variablename"_s);
     const QString variableNameStr = variableName->text();
 
-    const QString result = u"extracttext :first %1 \"%2\";"_s.arg(numberOfCharactersStr, variableNameStr);
+    const QString result = u"extracttext %1\"%2\";"_s.arg(firstStr, AutoCreateScriptUtil::quoteStr(variableNameStr));
     return result;
 }
 

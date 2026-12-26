@@ -171,6 +171,7 @@ target_sources(
         autocreatescripts/sievescriptblockwidget.cpp
         autocreatescripts/sievescripttabwidget.cpp
         autocreatescripts/autocreatescriptutil.cpp
+        autocreatescripts/scriptcompareutil.cpp
         autocreatescripts/sieveincludewidget.cpp
         autocreatescripts/sieveforeverypartwidget.cpp
         autocreatescripts/sievewidgetpageabstract.cpp
@@ -374,6 +375,7 @@ target_sources(
         autocreatescripts/commonwidgets/selectmatchtypecombobox.h
         autocreatescripts/sievescriptparsingerrordialog.h
         autocreatescripts/autocreatescriptutil_p.h
+        autocreatescripts/scriptcompareutil.h
         autocreatescripts/sieveconditionwidgetlister.h
         autocreatescripts/sievescripttabwidget.h
         autocreatescripts/sievewidgetpageabstract.h

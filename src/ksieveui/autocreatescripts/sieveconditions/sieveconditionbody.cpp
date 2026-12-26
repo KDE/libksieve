@@ -90,79 +90,74 @@ QString SieveConditionBody::help() const
         "itself, if present, is not considered to be part of the body.)");
 }
 
+bool SieveConditionBody::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionBody::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
-    int index = 0;
-    int indexStr = 0;
-    QStringList tagValueList;
-    QStringList strValue;
-
-    bool wasListElement = false;
+    // Both tags are optional and can be in any order
+    QString bodyTypeTag;
+    QString matchTypeTag;
+    QString content;
+    QString keys;
+    bool waitingForContent = false;
+    int numberOfKeys = 0;
     QString commentStr;
     while (element.readNextStartElement()) {
         const QStringView tagName = element.name();
         if (tagName == QLatin1StringView("tag")) {
             const QString tagValue = element.readElementText();
-            if (index == 0) {
-                tagValueList << AutoCreateScriptUtil::tagValue(tagValue);
-            } else if (index == 1) {
-                tagValueList << AutoCreateScriptUtil::tagValueWithCondition(tagValue, notCondition);
+            const bool isBodyType = tagValue == QLatin1StringView("raw") || tagValue == QLatin1StringView("content") || tagValue == QLatin1StringView("text");
+            QString &tag = isBodyType ? bodyTypeTag : matchTypeTag;
+            if (tag.isEmpty()) {
+                tag = tagValue;
+                if (isBodyType) {
+                    waitingForContent = (tagValue == QLatin1StringView("content"));
+                }
             } else {
-                tooManyArguments(tagName, index, 2, error);
-                qCDebug(LIBKSIEVEUI_LOG) << " SieveConditionBody::setParamWidgetValue too many argument " << index;
+                tooManyArguments(tagName, 2, 1, error);
+                qCDebug(LIBKSIEVEUI_LOG) << " SieveConditionBody::setParamWidgetValue too many argument " << tagValue;
             }
-            ++index;
-        } else if (tagName == QLatin1StringView("str")) {
-            strValue << element.readElementText();
-            ++indexStr;
+        } else if (tagName == QLatin1StringView("str") && waitingForContent) {
+            content = element.readElementText();
+            waitingForContent = false;
+        } else if (tagName == QLatin1StringView("list") && waitingForContent) {
+            unknownTag(tagName, error);
+            element.skipCurrentElement();
+            waitingForContent = false;
+        } else if (tagName == QLatin1StringView("str") || tagName == QLatin1StringView("list")) {
+            if (++numberOfKeys > 1) {
+                tooManyArguments(tagName, numberOfKeys, 1, error);
+            }
+            keys = (tagName == QLatin1StringView("list")) ? AutoCreateScriptUtil::listValueToStr(element)
+                                                          : AutoCreateScriptUtil::strToFieldText(element.readElementText(), u';');
         } else if (tagName == QLatin1StringView("crlf")) {
             element.skipCurrentElement();
             // nothing
         } else if (tagName == QLatin1StringView("comment")) {
             commentStr = AutoCreateScriptUtil::loadConditionComment(commentStr, element.readElementText());
-        } else if (tagName == QLatin1StringView("list")) {
-            strValue << AutoCreateScriptUtil::listValueToStr(element);
-            wasListElement = true;
-            ++indexStr;
         } else {
             unknownTag(tagName, error);
             qCDebug(LIBKSIEVEUI_LOG) << " SieveConditionBody::setParamWidgetValue unknown tagName " << tagName;
+            element.skipCurrentElement();
         }
     }
     if (!commentStr.isEmpty()) {
         setComment(commentStr);
     }
-    QString errorStr;
-    if (strValue.count() == 1) {
+    if (!bodyTypeTag.isEmpty()) {
         auto bodyType = w->findChild<SelectBodyTypeWidget *>(u"bodytype"_s);
-        bodyType->setCode(tagValueList.at(0), QString(), name(), errorStr);
-        if (errorStr.isEmpty()) {
-            auto matchType = w->findChild<SelectMatchTypeComboBox *>(u"matchtype"_s);
-            matchType->setCode(tagValueList.at(1), name(), error);
-        } else {
-            auto matchType = w->findChild<SelectMatchTypeComboBox *>(u"matchtype"_s);
-            if (tagValueList.count() == 1) {
-                matchType->setCode(tagValueList.at(0), name(), error);
-            } else if (tagValueList.count() == 2) {
-                matchType->setCode(tagValueList.at(0), name(), error);
-                bodyType->setCode(tagValueList.at(1), QString(), name(), errorStr);
-            }
-        }
-        auto edit = w->findChild<AbstractRegexpEditorLineEdit *>(u"edit"_s);
-        edit->setCode(wasListElement ? strValue.at(0) : AutoCreateScriptUtil::quoteStr(strValue.at(0)));
-    } else if (strValue.count() == 2) {
-        auto bodyType = w->findChild<SelectBodyTypeWidget *>(u"bodytype"_s);
-        bodyType->setCode(tagValueList.at(0), indexStr == 2 ? strValue.at(0) : QString(), name(), errorStr);
-        auto matchType = w->findChild<SelectMatchTypeComboBox *>(u"matchtype"_s);
-        if (!errorStr.isEmpty()) {
-            matchType->setCode(tagValueList.at(0), name(), error);
-            bodyType->setCode(tagValueList.at(1), indexStr == 2 ? strValue.at(0) : QString(), name(), error);
-        } else {
-            matchType->setCode(tagValueList.at(1), name(), error);
-        }
-        auto edit = w->findChild<AbstractRegexpEditorLineEdit *>(u"edit"_s);
-        edit->setCode(indexStr == 1 ? AutoCreateScriptUtil::quoteStr(strValue.at(0)) : AutoCreateScriptUtil::quoteStr(strValue.at(1)));
+        bodyType->setCode(AutoCreateScriptUtil::tagValue(bodyTypeTag), content, name(), error);
     }
+    if (matchTypeTag.isEmpty()) {
+        matchTypeTag = u"is"_s;
+    }
+    auto matchType = w->findChild<SelectMatchTypeComboBox *>(u"matchtype"_s);
+    matchType->setCode(AutoCreateScriptUtil::tagValueWithCondition(matchTypeTag, notCondition), name(), error);
+    auto edit = w->findChild<AbstractRegexpEditorLineEdit *>(u"edit"_s);
+    edit->setCode(keys);
 }
 
 QUrl SieveConditionBody::href() const

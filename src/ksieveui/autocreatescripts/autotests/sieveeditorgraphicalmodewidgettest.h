@@ -17,4 +17,11 @@ public:
 private Q_SLOTS:
     void shouldLoadScripts();
     void shouldLoadScripts_data();
+    void shouldGenerateTypedVariable();
+    void shouldNotLoseRules();
+    void shouldEscapeTypedText_data();
+    void shouldEscapeTypedText();
+    void shouldNotLoseRules_data();
+    void shouldNotChangeGeneratedScript_data();
+    void shouldNotChangeGeneratedScript();
 };

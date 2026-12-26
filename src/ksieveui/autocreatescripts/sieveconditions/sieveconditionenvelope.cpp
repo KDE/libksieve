@@ -109,8 +109,14 @@ QString SieveConditionEnvelope::help() const
     return i18n("The \"envelope\" test is true if the specified part of the [SMTP] (or equivalent) envelope matches the specified key.");
 }
 
+bool SieveConditionEnvelope::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionEnvelope::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
+    w->findChild<SelectMatchTypeComboBox *>(u"matchtypecombobox"_s)->setDefaultCode(notCondition);
     int indexTag = 0;
     int indexStr = 0;
     QString commentStr;
@@ -142,7 +148,7 @@ void SieveConditionEnvelope::setParamWidgetValue(QXmlStreamReader &element, QWid
                 selectHeaderType->setCode(element.readElementText());
             } else if (indexStr == 1) {
                 auto edit = w->findChild<AbstractRegexpEditorLineEdit *>(u"editaddress"_s);
-                edit->setCode(AutoCreateScriptUtil::quoteStr(element.readElementText()));
+                edit->setCode(AutoCreateScriptUtil::strToFieldText(element.readElementText(), u';'));
             } else {
                 tooManyArguments(tagName, indexStr, 2, error);
                 qCDebug(LIBKSIEVEUI_LOG) << "SieveConditionEnvelope::setParamWidgetValue too many argument indexStr " << indexStr;

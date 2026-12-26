@@ -23,5 +23,7 @@ public:
     [[nodiscard]] QStringList needRequires(QWidget *parent) const override;
 
     void setParamWidgetValue(QXmlStreamReader &element, QWidget *parent, bool notCondition, QString &error) override;
+
+    [[nodiscard]] bool hasNegation() const override;
 };
 }

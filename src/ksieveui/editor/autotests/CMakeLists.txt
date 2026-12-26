@@ -69,3 +69,17 @@ target_link_libraries(
     Qt::Test
     KPim6KSieveUi
 )
+
+set(libksieveui_sieveeditortextmodewidgettest_source
+    sieveeditortextmodewidgettest.cpp
+    sieveeditortextmodewidgettest.h
+)
+add_executable(sieveeditortextmodewidgettest ${libksieveui_sieveeditortextmodewidgettest_source})
+add_test(NAME sieveeditortextmodewidgettest COMMAND sieveeditortextmodewidgettest)
+ecm_mark_as_test(sieveeditortextmodewidgettest)
+target_link_libraries(
+    sieveeditortextmodewidgettest
+    Qt::Test
+    Qt::Widgets
+    KPim6KSieveUi
+)

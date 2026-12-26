@@ -80,12 +80,12 @@ QString SieveConditionHasFlag::code(QWidget *w) const
         const QLineEdit *variableName = w->findChild<QLineEdit *>(u"variablename"_s);
         const QString variableNameStr = variableName->text();
         if (!variableNameStr.isEmpty()) {
-            result += QLatin1StringView(" \"") + variableNameStr + u'"';
+            result += QLatin1StringView(" \"") + AutoCreateScriptUtil::quoteStr(variableNameStr) + u'"';
         }
 
         const AbstractRegexpEditorLineEdit *value = w->findChild<AbstractRegexpEditorLineEdit *>(u"value"_s);
         const QString valueStr = value->code();
-        result += QLatin1StringView(" \"") + valueStr + u'"';
+        result += QLatin1StringView(" \"") + AutoCreateScriptUtil::quoteStr(valueStr) + u'"';
     }
     return result + AutoCreateScriptUtil::generateConditionComment(comment());
 }
@@ -130,8 +130,14 @@ QString SieveConditionHasFlag::help() const
     return i18n("The hasflag test evaluates to true if any of the variables matches any flag name.");
 }
 
+bool SieveConditionHasFlag::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionHasFlag::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
+    w->findChild<SelectMatchTypeComboBox *>(u"matchtype"_s)->setDefaultCode(notCondition);
     QStringList strList;
     QString commentStr;
     while (element.readNextStartElement()) {

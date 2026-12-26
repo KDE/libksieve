@@ -21,6 +21,8 @@
 #include <QSpinBox>
 #include <QXmlStreamReader>
 
+#include <limits>
+
 using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
 
@@ -49,8 +51,11 @@ QWidget *SieveActionVacation::createParamWidget(QWidget *parent) const
     }
 
     auto day = new QSpinBox;
-    day->setMinimum(1);
-    day->setMaximum(999);
+    // The special value means that the server chooses
+    day->setMinimum(-1);
+    day->setSpecialValueText(i18nc("@item:inrange Default interval between two replies", "Default"));
+    day->setMaximum(std::numeric_limits<int>::max());
+    day->setValue(1);
     day->setObjectName(QLatin1StringView("day"));
     connect(day, &QSpinBox::valueChanged, this, &SieveActionVacation::valueChanged);
     grid->addWidget(day, 0, 1);
@@ -86,6 +91,8 @@ QWidget *SieveActionVacation::createParamWidget(QWidget *parent) const
 
 void SieveActionVacation::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, QString &error)
 {
+    auto day = w->findChild<QSpinBox *>(u"day"_s);
+    day->setValue(day->minimum());
     while (element.readNextStartElement()) {
         const QStringView tagName = element.name();
         if (tagName == QLatin1StringView("tag")) {
@@ -104,7 +111,7 @@ void SieveActionVacation::setParamWidgetValue(QXmlStreamReader &element, QWidget
                 if (element.readNextStartElement()) {
                     const QStringView textElementTagName = element.name();
                     if (textElementTagName == QLatin1StringView("str")) {
-                        addresses->setText(element.readElementText());
+                        addresses->setText(AutoCreateScriptUtil::strToFieldText(element.readElementText(), u';'));
                     } else if (textElementTagName == QLatin1StringView("list")) {
                         addresses->setText(AutoCreateScriptUtil::listValueToStr(element));
                     }
@@ -117,8 +124,7 @@ void SieveActionVacation::setParamWidgetValue(QXmlStreamReader &element, QWidget
                 qCDebug(LIBKSIEVEUI_LOG) << "SieveActionVacation::setParamWidgetValue unknown tagValue :" << tagValue;
             }
         } else if (tagName == QLatin1StringView("num")) {
-            auto day = w->findChild<QSpinBox *>(u"day"_s);
-            day->setValue(element.readElementText().toInt());
+            day->setValue(AutoCreateScriptUtil::numberValue(element, name(), error));
         } else if (tagName == QLatin1StringView("str")) {
             auto text = w->findChild<MultiLineEdit *>(u"text"_s);
             text->setPlainText(element.readElementText());
@@ -143,7 +149,6 @@ QString SieveActionVacation::code(QWidget *w) const
         vacationTypeStr = vacationcombobox->code();
     }
     const QSpinBox *day = w->findChild<QSpinBox *>(u"day"_s);
-    const QString dayStr = QString::number(day->value());
 
     const MultiLineEdit *text = w->findChild<MultiLineEdit *>(u"text"_s);
     const QString textStr = text->toPlainText();
@@ -154,11 +159,11 @@ QString SieveActionVacation::code(QWidget *w) const
     const AbstractSelectEmailLineEdit *addresses = w->findChild<AbstractSelectEmailLineEdit *>(u"addresses"_s);
     const QString addressesStr = addresses->text();
     QString result = u"vacation"_s;
-    if (!dayStr.isEmpty()) {
-        result += u" %1 %2"_s.arg(vacationTypeStr, dayStr);
+    if (day->value() > day->minimum()) {
+        result += u" %1 %2"_s.arg(vacationTypeStr).arg(day->value());
     }
     if (!subjectStr.isEmpty()) {
-        result += u" :subject \"%1\""_s.arg(subjectStr);
+        result += u" :subject \"%1\""_s.arg(AutoCreateScriptUtil::quoteStr(subjectStr));
     }
     if (!addressesStr.isEmpty()) {
         result += u" :addresses %1"_s.arg(AutoCreateScriptUtil::createAddressList(addressesStr, false));

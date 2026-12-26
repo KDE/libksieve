@@ -81,7 +81,7 @@ QString SieveActionBreak::code(QWidget *w) const
     const QLineEdit *name = w->findChild<QLineEdit *>(u"name"_s);
     const QString nameStr = name->text();
     if (!nameStr.isEmpty()) {
-        return u"break :name \"%1\";"_s.arg(nameStr);
+        return u"break :name \"%1\";"_s.arg(AutoCreateScriptUtil::quoteStr(nameStr));
     }
     return u"break;"_s;
 }

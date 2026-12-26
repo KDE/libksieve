@@ -19,6 +19,11 @@ public:
 
     virtual void setParamWidgetValue(QXmlStreamReader &element, QWidget *parent, bool notCondition, QString &error);
 
+    /*!
+     * Returns whether the parameter widget lets the user negate the condition.
+     */
+    [[nodiscard]] virtual bool hasNegation() const;
+
     void unknownTagValue(const QString &tagValue, QString &error) override;
     void unknownTag(const QStringView &tag, QString &error) override;
     void tooManyArguments(const QStringView &tagName, int index, int maxValue, QString &error) override;

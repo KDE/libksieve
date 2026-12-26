@@ -99,8 +99,14 @@ QString SieveConditionAddress::help() const
         "specified part of the address, as modified by the comparator and the match keyword.");
 }
 
+bool SieveConditionAddress::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionAddress::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
+    w->findChild<SelectMatchTypeComboBox *>(u"matchtypecombobox"_s)->setDefaultCode(notCondition);
     int index = 0;
     int indexStr = 0;
     QStringList lstTagValue;
@@ -116,7 +122,7 @@ void SieveConditionAddress::setParamWidgetValue(QXmlStreamReader &element, QWidg
                 selectHeaderType->setCode(element.readElementText());
             } else if (indexStr == 1) {
                 auto edit = w->findChild<AbstractRegexpEditorLineEdit *>(u"editaddress"_s);
-                edit->setCode(AutoCreateScriptUtil::quoteStr(element.readElementText()));
+                edit->setCode(AutoCreateScriptUtil::strToFieldText(element.readElementText(), u';'));
             } else {
                 tooManyArguments(tagName, indexStr, 2, error);
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveConditionAddress::setParamWidgetValue too many argument :" << index;
@@ -152,6 +158,7 @@ void SieveConditionAddress::setParamWidgetValue(QXmlStreamReader &element, QWidg
         auto selectMatchCombobox = w->findChild<SelectMatchTypeComboBox *>(u"matchtypecombobox"_s);
         selectMatchCombobox->setCode(AutoCreateScriptUtil::tagValueWithCondition(lstTagValue.at(0), notCondition), name(), specificError);
         if (!specificError.isEmpty()) { // Test if default match type == is
+            selectMatchCombobox->setDefaultCode(notCondition);
             auto selectAddressPart = w->findChild<SelectAddressPartComboBox *>(u"addresspartcombobox"_s);
             selectAddressPart->setCode(AutoCreateScriptUtil::tagValue(lstTagValue.at(0)), name(), error);
         }

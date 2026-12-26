@@ -41,7 +41,10 @@ public:
 
     [[nodiscard]] MatchCondition matchCondition() const;
 
-    void loadScript(QXmlStreamReader &element, bool onlyActions, QString &error);
+    /*!
+     * Loads the block in \a element, and returns the comments which cannot be shown on an action or a condition.
+     */
+    [[nodiscard]] QString loadScript(QXmlStreamReader &element, bool onlyActions, QString &error);
 
     void loadLocalVariable(const SieveGlobalVariableActionWidget::VariableElement &var);
 Q_SIGNALS:

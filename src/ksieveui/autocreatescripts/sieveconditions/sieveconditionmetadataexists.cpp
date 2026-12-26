@@ -60,7 +60,8 @@ QString SieveConditionMetaDataExists::code(QWidget *w) const
 
     const QLineEdit *value = w->findChild<QLineEdit *>(u"value"_s);
     const QString valueStr = value->text();
-    return u"metadataexists \"%1\" \"%2\""_s.arg(mailboxStr, valueStr) + AutoCreateScriptUtil::generateConditionComment(comment());
+    return u"metadataexists \"%1\" \"%2\""_s.arg(AutoCreateScriptUtil::quoteStr(mailboxStr), AutoCreateScriptUtil::quoteStr(valueStr))
+        + AutoCreateScriptUtil::generateConditionComment(comment());
 }
 
 QStringList SieveConditionMetaDataExists::needRequires(QWidget *) const
@@ -96,7 +97,7 @@ void SieveConditionMetaDataExists::setParamWidgetValue(QXmlStreamReader &element
                 mailbox->setText(tagValue);
             } else if (index == 1) {
                 auto value = w->findChild<QLineEdit *>(u"value"_s);
-                value->setText(AutoCreateScriptUtil::quoteStr(tagValue));
+                value->setText(tagValue);
             } else {
                 tooManyArguments(tagName, index, 2, error);
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveConditionServerMetaDataExists::setParamWidgetValue to many attribute " << index;

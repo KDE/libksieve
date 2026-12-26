@@ -9,7 +9,10 @@
 
 #include <QSpinBox>
 
+#include <KLocalizedString>
 #include <QHBoxLayout>
+
+#include <limits>
 
 using namespace Qt::Literals::StringLiterals;
 using namespace KSieveUi;
@@ -22,8 +25,9 @@ SelectSizeWidget::SelectSizeWidget(QWidget *parent)
     auto hbox = new QHBoxLayout(this);
     hbox->setContentsMargins({});
 
-    mSpinBoxSize->setMinimum(1);
-    mSpinBoxSize->setMaximum(99999);
+    mSpinBoxSize->setMinimum(0);
+    mSpinBoxSize->setMaximum(std::numeric_limits<int>::max());
+    mSpinBoxSize->setValue(1);
     hbox->addWidget(mSpinBoxSize);
     connect(mSpinBoxSize, &QSpinBox::valueChanged, this, &SelectSizeWidget::valueChanged);
 
@@ -49,7 +53,10 @@ void SelectSizeWidget::setCode(qlonglong value, const QString &identifier, const
         value /= (1024 * 1024 * 1024);
     }
     mSelectSizeType->setCode(identifier, name, error);
-    mSpinBoxSize->setValue(value);
+    if (value > mSpinBoxSize->maximum()) {
+        error += i18n("The size %1 is too big for \"%2\"", value, name) + u'\n';
+    }
+    mSpinBoxSize->setValue(static_cast<int>(qMin<qlonglong>(value, mSpinBoxSize->maximum())));
 }
 
 #include "moc_selectsizewidget.cpp"

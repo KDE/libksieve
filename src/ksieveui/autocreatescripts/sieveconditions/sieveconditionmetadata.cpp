@@ -87,17 +87,17 @@ QString SieveConditionMetaData::code(QWidget *w) const
     const KSieveUi::AbstractMoveImapFolderWidget *mailbox = w->findChild<KSieveUi::AbstractMoveImapFolderWidget *>(u"mailbox"_s);
     const QString mailboxStr = mailbox->text();
 
-    result += u"\"%1\" "_s.arg(mailboxStr);
+    result += u"\"%1\" "_s.arg(AutoCreateScriptUtil::quoteStr(mailboxStr));
 
     const QLineEdit *annotation = w->findChild<QLineEdit *>(u"annotation"_s);
     const QString annotationStr = annotation->text();
 
-    result += u"\"%1\" "_s.arg(annotationStr);
+    result += u"\"%1\" "_s.arg(AutoCreateScriptUtil::quoteStr(annotationStr));
 
     const AbstractRegexpEditorLineEdit *value = w->findChild<AbstractRegexpEditorLineEdit *>(u"value"_s);
     const QString valueStr = value->code();
 
-    result += u"\"%1\""_s.arg(valueStr);
+    result += u"\"%1\""_s.arg(AutoCreateScriptUtil::quoteStr(valueStr));
     return result + AutoCreateScriptUtil::generateConditionComment(comment());
 }
 
@@ -124,8 +124,14 @@ QString SieveConditionMetaData::help() const
         "\"key-list\". The test returns true if the annotation exists and its value matches any of the keys.");
 }
 
+bool SieveConditionMetaData::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionMetaData::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
+    w->findChild<SelectMatchTypeComboBox *>(u"selecttype"_s)->setDefaultCode(notCondition);
     int index = 0;
     QString commentStr;
     while (element.readNextStartElement()) {
@@ -140,12 +146,12 @@ void SieveConditionMetaData::setParamWidgetValue(QXmlStreamReader &element, QWid
             }
             case 1: {
                 auto annotation = w->findChild<QLineEdit *>(u"annotation"_s);
-                annotation->setText(AutoCreateScriptUtil::quoteStr(tagValue));
+                annotation->setText(tagValue);
                 break;
             }
             case 2: {
                 auto value = w->findChild<AbstractRegexpEditorLineEdit *>(u"value"_s);
-                value->setCode(AutoCreateScriptUtil::quoteStr(tagValue));
+                value->setCode(tagValue);
                 break;
             }
             default:

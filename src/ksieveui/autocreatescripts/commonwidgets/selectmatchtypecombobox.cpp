@@ -72,6 +72,11 @@ void SelectMatchTypeComboBox::setCode(const QString &code, const QString &name, 
     }
 }
 
+void SelectMatchTypeComboBox::setDefaultCode(bool negative)
+{
+    setCurrentIndex(findData(AutoCreateScriptUtil::tagValueWithCondition(u"is"_s, negative)));
+}
+
 QStringList SelectMatchTypeComboBox::needRequires() const
 {
     QStringList requireModules;

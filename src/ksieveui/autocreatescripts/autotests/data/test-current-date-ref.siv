@@ -1,7 +1,7 @@
 require "date";
 require "imap4flags";
 
-#SCRIPTNAME: test-current-date
+# rule:[test-current-date]
 #Script name: test-current-date
 if allof (currentdate :contains "day" "06"
 , not currentdate :contains "julian" "Friday, 12 May 2017"

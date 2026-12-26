@@ -69,7 +69,7 @@ void SieveActionNotify::setParamWidgetValue(QXmlStreamReader &element, QWidget *
                 const QString strValue = AutoCreateScriptUtil::strValue(element);
                 if (!strValue.isEmpty()) {
                     auto message = w->findChild<QLineEdit *>(u"message"_s);
-                    message->setText(AutoCreateScriptUtil::quoteStr(strValue));
+                    message->setText(strValue);
                 }
             } else if (tagValue == QLatin1StringView("importance")) {
                 const QString strValue = AutoCreateScriptUtil::strValue(element);
@@ -89,7 +89,7 @@ void SieveActionNotify::setParamWidgetValue(QXmlStreamReader &element, QWidget *
             // implement in the future ?
         } else if (tagName == QLatin1StringView("str")) {
             auto method = w->findChild<QLineEdit *>(u"method"_s);
-            method->setText(AutoCreateScriptUtil::quoteStr(element.readElementText()));
+            method->setText(element.readElementText());
         } else {
             unknownTag(tagName, error);
             qCDebug(LIBKSIEVEUI_LOG) << " SieveActionNotify::setParamWidgetValue unknown tagName " << tagName;
@@ -109,12 +109,12 @@ QString SieveActionNotify::code(QWidget *w) const
     const QLineEdit *message = w->findChild<QLineEdit *>(u"message"_s);
     const QString messageStr = message->text();
     if (!messageStr.isEmpty()) {
-        result += u" :message \"%1\""_s.arg(messageStr);
+        result += u" :message \"%1\""_s.arg(AutoCreateScriptUtil::quoteStr(messageStr));
     }
 
     const QLineEdit *method = w->findChild<QLineEdit *>(u"method"_s);
     const QString methodStr = method->text();
-    result += u" \"%1\";"_s.arg(methodStr);
+    result += u" \"%1\";"_s.arg(AutoCreateScriptUtil::quoteStr(methodStr));
 
     return result;
 }

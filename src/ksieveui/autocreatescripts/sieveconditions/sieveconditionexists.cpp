@@ -66,6 +66,11 @@ QString SieveConditionExists::help() const
         "is false.");
 }
 
+bool SieveConditionExists::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionExists::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
     QString commentStr;

@@ -72,7 +72,7 @@ QString SieveConditionDate::code(QWidget *w) const
     const SelectDateWidget *dateWidget = w->findChild<SelectDateWidget *>(u"datewidget"_s);
     const QString dateWidgetStr = dateWidget->code();
 
-    return AutoCreateScriptUtil::negativeString(isNegative) + u"date %1 \"%2\" %3"_s.arg(matchTypeStr, headerStr, dateWidgetStr)
+    return AutoCreateScriptUtil::negativeString(isNegative) + u"date %1 \"%2\" %3"_s.arg(matchTypeStr, AutoCreateScriptUtil::quoteStr(headerStr), dateWidgetStr)
         + AutoCreateScriptUtil::generateConditionComment(comment());
 }
 
@@ -97,8 +97,14 @@ QString SieveConditionDate::help() const
     return i18n("The date test matches date/time information derived from headers containing date-time values.");
 }
 
+bool SieveConditionDate::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionDate::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
+    w->findChild<SelectMatchTypeComboBox *>(u"matchtype"_s)->setDefaultCode(notCondition);
     int index = 0;
     QString type;
     QString value;
@@ -136,7 +142,7 @@ void SieveConditionDate::setParamWidgetValue(QXmlStreamReader &element, QWidget 
     }
 
     auto dateWidget = w->findChild<SelectDateWidget *>(u"datewidget"_s);
-    dateWidget->setCode(type, value);
+    dateWidget->setCode(type, value, name(), error);
     auto header = w->findChild<QLineEdit *>(u"header"_s);
     header->setText(headerStr);
 }

@@ -44,7 +44,7 @@ QString SieveConditionMailboxExists::code(QWidget *w) const
 {
     const QLineEdit *edit = w->findChild<QLineEdit *>(u"edit"_s);
     const QString editValue = edit->text();
-    return u"mailboxexists \"%1\""_s.arg(editValue) + AutoCreateScriptUtil::generateConditionComment(comment());
+    return u"mailboxexists \"%1\""_s.arg(AutoCreateScriptUtil::quoteStr(editValue)) + AutoCreateScriptUtil::generateConditionComment(comment());
 }
 
 QStringList SieveConditionMailboxExists::needRequires(QWidget *) const
@@ -77,7 +77,7 @@ void SieveConditionMailboxExists::setParamWidgetValue(QXmlStreamReader &element,
         if (tagName == QLatin1StringView("str")) {
             const QString tagValue = element.readElementText();
             auto edit = w->findChild<QLineEdit *>(u"edit"_s);
-            edit->setText(AutoCreateScriptUtil::quoteStr(tagValue));
+            edit->setText(tagValue);
         } else if (tagName == QLatin1StringView("crlf")) {
             element.skipCurrentElement();
             // nothing

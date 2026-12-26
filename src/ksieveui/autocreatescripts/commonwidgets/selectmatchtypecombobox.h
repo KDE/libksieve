@@ -19,6 +19,10 @@ public:
 
     [[nodiscard]] QString code(bool &negative) const;
     void setCode(const QString &code, const QString &name, QString &error);
+    /*!
+     * Selects the match type that Sieve uses when a test has none.
+     */
+    void setDefaultCode(bool negative);
 
     [[nodiscard]] QStringList needRequires() const;
 Q_SIGNALS:

@@ -59,7 +59,7 @@ void SieveActionRedirect::setParamWidgetValue(QXmlStreamReader &element, QWidget
         if (tagName == QLatin1StringView("str")) {
             auto edit = w->findChild<AbstractSelectEmailLineEdit *>(u"RedirectEdit"_s);
             const QString tagValue = element.readElementText();
-            edit->setText(AutoCreateScriptUtil::quoteStr(tagValue));
+            edit->setText(tagValue);
         } else if (tagName == QLatin1StringView("tag")) {
             const QString tagValue = element.readElementText();
             if (tagValue == QLatin1StringView("copy")) {
@@ -113,7 +113,7 @@ QString SieveActionRedirect::code(QWidget *w) const
         }
     }
 
-    return result + u"\"%1\";"_s.arg(text);
+    return result + u"\"%1\";"_s.arg(AutoCreateScriptUtil::quoteStr(text));
 }
 
 QStringList SieveActionRedirect::needRequires(QWidget *parent) const

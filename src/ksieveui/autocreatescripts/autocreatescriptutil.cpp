@@ -13,6 +13,7 @@
 #include <QRegularExpression>
 #include <QStringList>
 #include <QXmlStreamReader>
+#include <QXmlStreamWriter>
 
 #include "autocreatescripts/sieveconditions/widgets/regexpeditorlineedit.h"
 
@@ -22,23 +23,34 @@
 #include "widgets/moveimapfolderwidget.h"
 
 #include "autocreatescripts/sieveactions/widgets/addresslineedit.h"
+
+#include <limits>
+
 using namespace KSieveUi;
 using namespace Qt::Literals::StringLiterals;
 QString AutoCreateScriptUtil::createMultiLine(const QString &str)
 {
-    const QString result = u"\n%1\n.\n;\n"_s.arg(str);
-    return result;
+    // A line which starts with a dot must be escaped, a lone dot ends the text
+    QString text = str;
+    text.replace("\n."_L1, "\n.."_L1);
+    if (text.startsWith(u'.')) {
+        text.prepend(u'.');
+    }
+    return u"\n%1\n.\n;\n"_s.arg(text);
 }
 
 QString AutoCreateScriptUtil::createList(const QString &str, QChar separator, bool addEndSemiColon)
 {
-    const QStringList list = str.trimmed().split(separator);
+    QStringList list = str.split(separator);
+    for (QString &value : list) {
+        value = value.trimmed();
+    }
     const int count = list.count();
     switch (count) {
     case 1:
-        return QLatin1StringView("\"") + list.first() + QLatin1StringView("\"");
+        return QLatin1StringView("\"") + quoteStr(list.first()) + QLatin1StringView("\"");
     default: {
-        const QString result = createList(list, addEndSemiColon);
+        const QString result = createList(list, addEndSemiColon, true);
         return result;
     }
     }
@@ -103,7 +115,7 @@ QStringList AutoCreateScriptUtil::createListFromString(QString str)
 
 QString AutoCreateScriptUtil::createAddressList(const QString &str, bool addSemiColon)
 {
-    if (str.trimmed().startsWith(u'[') && str.trimmed().endsWith(u']')) {
+    if (isList(str)) {
         return str;
     }
     return createList(str, u';', addSemiColon);
@@ -141,7 +153,7 @@ QString AutoCreateScriptUtil::listValueToStr(QXmlStreamReader &element)
 {
     const QStringList lst = AutoCreateScriptUtil::listValue(element);
     // Don't add semicolon
-    return createList(lst, false);
+    return createList(lst, false, true);
 }
 
 QStringList AutoCreateScriptUtil::listValue(QXmlStreamReader &element)
@@ -158,17 +170,52 @@ QStringList AutoCreateScriptUtil::listValue(QXmlStreamReader &element)
     return lst;
 }
 
-QString AutoCreateScriptUtil::fixListValue(QString valueStr)
+QString AutoCreateScriptUtil::readElement(QXmlStreamReader &element)
 {
-    static QRegularExpression reg(u"^\\[\\s*\".*\"\\s*]$"_s);
-    if (!(valueStr.startsWith(u'[')) && valueStr.endsWith(u']')) {
-        valueStr = u"\"%1\""_s.arg(valueStr);
-    } else if (valueStr.contains(reg)) {
-    } else {
-        valueStr = u"\"%1\""_s.arg(valueStr);
+    QString result;
+    QXmlStreamWriter writer(&result);
+    writer.writeCurrentToken(element);
+    int depth = 1;
+    while (depth > 0 && !element.atEnd()) {
+        element.readNext();
+        if (element.isStartElement()) {
+            ++depth;
+        } else if (element.isEndElement()) {
+            --depth;
+        }
+        writer.writeCurrentToken(element);
     }
+    return result;
+}
 
-    return valueStr;
+int AutoCreateScriptUtil::numberValue(QXmlStreamReader &element, const QString &name, QString &error)
+{
+    const QString str = element.readElementText();
+    bool ok = false;
+    const int number = str.toInt(&ok);
+    if (!ok) {
+        error += i18n("The number %1 is too big for \"%2\"", str, name) + u'\n';
+        return std::numeric_limits<int>::max();
+    }
+    return number;
+}
+
+QString AutoCreateScriptUtil::fixListValue(const QString &valueStr)
+{
+    return isList(valueStr) ? valueStr : u"\"%1\""_s.arg(quoteStr(valueStr));
+}
+
+bool AutoCreateScriptUtil::isList(const QString &str)
+{
+    static const QRegularExpression reg(uR"(^\s*\[\s*"(?:[^"\\]|\\.)*+"(?:\s*,\s*"(?:[^"\\]|\\.)*+")*+\s*\]\s*$)"_s,
+                                        QRegularExpression::DotMatchesEverythingOption);
+    return reg.match(str).hasMatch();
+}
+
+QString AutoCreateScriptUtil::strToFieldText(const QString &str, QChar separator)
+{
+    const bool wouldBeSplit = !separator.isNull() && (str.contains(separator) || str != str.trimmed());
+    return (wouldBeSplit || isList(str)) ? createList(QStringList{str}, false, true) : str;
 }
 
 void AutoCreateScriptUtil::comboboxItemNotFound(const QString &searchItem, const QString &name, QString &error)
@@ -251,4 +298,24 @@ QString AutoCreateScriptUtil::loadConditionComment(QString originalComment, cons
         originalComment += u'\n' + comment;
     }
     return originalComment;
+}
+
+std::optional<QString> AutoCreateScriptUtil::ruleName(const QString &comment)
+{
+    const QStringView text = QStringView(comment).trimmed();
+    if (text.contains(u'\n')) {
+        return std::nullopt;
+    }
+    constexpr auto scriptName = "SCRIPTNAME:"_L1;
+    if (text.startsWith(scriptName)) {
+        return text.sliced(scriptName.size()).trimmed().toString();
+    }
+    constexpr auto rule = "rule:"_L1;
+    if (text.startsWith(rule)) {
+        const QStringView name = text.sliced(rule.size()).trimmed();
+        if (name.startsWith(u'[') && name.endsWith(u']')) {
+            return name.sliced(1).chopped(1).trimmed().toString();
+        }
+    }
+    return std::nullopt;
 }

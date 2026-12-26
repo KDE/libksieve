@@ -7,6 +7,7 @@
 #include "sieveeditorgraphicalmodewidget.h"
 
 #include "ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.h"
+#include "scriptcompareutil.h"
 #include "scriptsparsing/parsingutil.h"
 #include "sievescriptlistbox.h"
 #include "sievescriptpage.h"
@@ -66,6 +67,15 @@ void SieveEditorGraphicalModeWidget::loadScript(const QString &doc, QString &err
         mStackWidget->removeWidget(mStackWidget->widget(i));
     }
     mSieveScript->loadScript(doc, error);
+    if (error.isEmpty()) {
+        bool result = false;
+        const QString generatedDoc = KSieveCore::ParsingUtil::parseScript(currentscript(), result);
+        if (!result || !ScriptCompareUtil::haveSameMeaning(doc, generatedDoc)) {
+            error += i18n("The graphical mode cannot show this script without changing what it does.") + u'\n';
+        } else if (!ScriptCompareUtil::hasAllComments(doc, generatedDoc)) {
+            error += i18n("The graphical mode cannot keep all the comments of this script.") + u'\n';
+        }
+    }
 }
 
 void SieveEditorGraphicalModeWidget::readConfig()

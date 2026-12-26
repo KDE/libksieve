@@ -77,26 +77,28 @@ void SieveActionSetVariable::setLocalVariable(QWidget *w, const SieveGlobalVaria
     auto value = w->findChild<QLineEdit *>(u"value"_s);
     value->setText(var.variableValue);
     auto variable = w->findChild<QLineEdit *>(u"variable"_s);
-    variable->setText(AutoCreateScriptUtil::protectSlash(var.variableName));
+    variable->setText(var.variableName);
 }
 
 void SieveActionSetVariable::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, QString &error)
 {
+    int index = 0;
+    int numberOfModifiers = 0;
     while (element.readNextStartElement()) {
         const QStringView tagName = element.name();
         if (tagName == QLatin1StringView("str")) {
             const QString tagValue = element.readElementText();
-            auto value = w->findChild<QLineEdit *>(u"value"_s);
-            value->setText(tagValue);
-            if (element.readNextStartElement()) {
-                const QStringView variableTagName = element.name();
-                if (variableTagName == QLatin1StringView("str")) {
-                    auto variable = w->findChild<QLineEdit *>(u"variable"_s);
-                    variable->setText(AutoCreateScriptUtil::protectSlash(element.readElementText()));
-                }
+            if (index == 0) {
+                auto variable = w->findChild<QLineEdit *>(u"variable"_s);
+                variable->setText(tagValue);
+            } else if (index == 1) {
+                auto value = w->findChild<QLineEdit *>(u"value"_s);
+                value->setText(tagValue);
             } else {
-                return;
+                tooManyArguments(tagName, index, 2, error);
+                qCDebug(LIBKSIEVEUI_LOG) << " SieveActionSetVariable::setParamWidgetValue too many argument :" << index;
             }
+            ++index;
         } else if (tagName == QLatin1StringView("tag")) {
             const QString tagValue = element.readElementText();
             if (tagValue == QLatin1StringView("quoteregex")) {
@@ -106,7 +108,11 @@ void SieveActionSetVariable::setParamWidgetValue(QXmlStreamReader &element, QWid
                 } else {
                     error += i18n("Script needs regex support, but server does not have it.") + u'\n';
                 }
+            } else if (numberOfModifiers > 0) {
+                tooManyArguments(tagName, numberOfModifiers + 1, 1, error);
+                qCDebug(LIBKSIEVEUI_LOG) << " SieveActionSetVariable::setParamWidgetValue too many modifiers :" << tagValue;
             } else {
+                ++numberOfModifiers;
                 auto modifier = w->findChild<SelectVariableModifierComboBox *>(u"modifier"_s);
                 modifier->setCode(AutoCreateScriptUtil::tagValue(tagValue), name(), error);
             }
@@ -139,13 +145,13 @@ QString SieveActionSetVariable::code(QWidget *w) const
         }
     }
 
-    const QLineEdit *value = w->findChild<QLineEdit *>(u"value"_s);
-    const QString valueStr = value->text();
-    result += u"\"%1\" "_s.arg(valueStr);
-
     const QLineEdit *variable = w->findChild<QLineEdit *>(u"variable"_s);
     const QString variableStr = variable->text();
-    result += u"\"%1\";"_s.arg(variableStr);
+    result += u"\"%1\" "_s.arg(AutoCreateScriptUtil::quoteStr(variableStr));
+
+    const QLineEdit *value = w->findChild<QLineEdit *>(u"value"_s);
+    const QString valueStr = value->text();
+    result += u"\"%1\";"_s.arg(AutoCreateScriptUtil::quoteStr(valueStr));
 
     return result;
 }

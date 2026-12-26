@@ -1,4 +1,6 @@
-if header :is "X-Spam-Flag" "YES" {
-    stop; #---- this stops further processing; 
-}
-
+# rule:[Script part 0]
+if header :is "X-Spam-Flag" "YES"
+{
+    #---- this stops further processing; 
+    stop;
+} 

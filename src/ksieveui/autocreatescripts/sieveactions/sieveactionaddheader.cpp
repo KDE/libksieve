@@ -74,7 +74,7 @@ void SieveActionAddHeader::setParamWidgetValue(QXmlStreamReader &element, QWidge
                 edit->setText(element.readElementText());
             } else if (index == 1) {
                 auto value = w->findChild<QLineEdit *>(u"valueedit"_s);
-                value->setText(AutoCreateScriptUtil::quoteStr(element.readElementText()));
+                value->setText(element.readElementText());
             } else {
                 tooManyArguments(tagName, index, 2, error);
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveActionAddHeader::setParamWidgetValue too many argument :" << index;
@@ -105,9 +105,9 @@ QString SieveActionAddHeader::code(QWidget *w) const
     const QString valueStr = value->text();
 
     if (position.isEmpty()) {
-        return u"addheader \"%1\" \"%2\";"_s.arg(headerStr, valueStr);
+        return u"addheader \"%1\" \"%2\";"_s.arg(AutoCreateScriptUtil::quoteStr(headerStr), AutoCreateScriptUtil::quoteStr(valueStr));
     } else {
-        return u"addheader %1 \"%2\" \"%3\";"_s.arg(position, headerStr, valueStr);
+        return u"addheader %1 \"%2\" \"%3\";"_s.arg(position, AutoCreateScriptUtil::quoteStr(headerStr), AutoCreateScriptUtil::quoteStr(valueStr));
     }
 }
 

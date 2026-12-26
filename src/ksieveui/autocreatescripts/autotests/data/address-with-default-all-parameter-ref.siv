@@ -9,7 +9,11 @@ require "imap4flags";
 # Declare the extensions used by this script.
 
 # Messages bigger than 100K will be rejected with an error message
-
+# Mails from a mailing list will be put into the folder "mailinglist" 
+# Spam Rule: Message does not contain my address in To, CC or Bcc
+# header, or subject is something with "money" or "Viagra".
+# Keep the rest.
+# This is not necessary because there is a "implicit keep" Rule
 if size :over 100K
 {
     reject text:

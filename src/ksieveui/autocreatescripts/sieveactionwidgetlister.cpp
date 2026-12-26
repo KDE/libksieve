@@ -265,6 +265,14 @@ void SieveActionWidget::setLocaleVariable(const SieveGlobalVariableActionWidget:
     }
 }
 
+void SieveActionWidget::addComment(const QString &comment)
+{
+    if (isConfigurated()) {
+        KSieveUi::SieveAction *action = mActionList.at(mComboBox->currentIndex());
+        action->setComment(AutoCreateScriptUtil::loadConditionComment(action->comment(), comment));
+    }
+}
+
 void SieveActionWidget::setAction(const QString &actionName, QXmlStreamReader &element, const QString &comment, QString &error)
 {
     const int index = mComboBox->findData(actionName);
@@ -272,7 +280,10 @@ void SieveActionWidget::setAction(const QString &actionName, QXmlStreamReader &e
         mComboBox->setCurrentIndex(index);
         slotActionChanged(index);
         KSieveUi::SieveAction *action = mActionList.at(index);
-        action->setParamWidgetValue(element, this, error);
+        // Arguments which are not supported must not affect what follows
+        QXmlStreamReader actionElement(AutoCreateScriptUtil::readElement(element));
+        actionElement.readNextStartElement();
+        action->setParamWidgetValue(actionElement, this, error);
         action->setComment(comment);
     } else {
         error += i18n("Script contains unsupported feature \"%1\"", actionName) + u'\n';
@@ -377,9 +388,8 @@ void SieveActionWidgetLister::loadLocalVariable(const SieveGlobalVariableActionW
     w->setLocaleVariable(var);
 }
 
-void SieveActionWidgetLister::loadScript(QXmlStreamReader &element, bool onlyActions, QString &error)
+void SieveActionWidgetLister::loadScript(QXmlStreamReader &element, bool onlyActions, QString &comment, QString &error)
 {
-    QString comment;
     if (onlyActions) {
         const QStringView tagName = element.name();
         if (tagName == QLatin1StringView("action")) {
@@ -391,7 +401,7 @@ void SieveActionWidgetLister::loadScript(QXmlStreamReader &element, bool onlyAct
                     w = qobject_cast<SieveActionWidget *>(widgets().constLast());
                 }
                 w->setAction(actionName, element, comment, error);
-                // comment.clear();
+                comment.clear();
             } else if (tagName == QLatin1StringView("crlf")) {
                 element.skipCurrentElement();
                 // nothing
@@ -404,6 +414,7 @@ void SieveActionWidgetLister::loadScript(QXmlStreamReader &element, bool onlyAct
     } else {
         bool firstAction = true;
         bool previousActionWasAComment = false;
+        bool previousElementWasAnAction = false;
         while (element.readNextStartElement()) {
             const QStringView tagName = element.name();
             if (tagName == QLatin1StringView("action") || tagName == QLatin1StringView("control") /*for break action*/) {
@@ -425,13 +436,21 @@ void SieveActionWidgetLister::loadScript(QXmlStreamReader &element, bool onlyAct
                     qCDebug(LIBKSIEVEUI_LOG) << " SieveActionWidgetLister::loadScript don't have name attribute " << tagName;
                 }
                 previousActionWasAComment = false;
+                previousElementWasAnAction = true;
+            } else if (tagName == QLatin1StringView("comment") && previousElementWasAnAction
+                       && element.attributes().value(QLatin1StringView("type")) == QLatin1StringView("hash")) {
+                // At the end of the line of the action
+                previousElementWasAnAction = false;
+                qobject_cast<SieveActionWidget *>(widgets().constLast())->addComment(element.readElementText());
             } else if (tagName == QLatin1StringView("comment")) {
+                previousElementWasAnAction = false;
                 if (!comment.isEmpty()) {
                     comment += u'\n';
                 }
                 previousActionWasAComment = true;
                 comment += element.readElementText();
             } else if (tagName == QLatin1StringView("crlf")) {
+                previousElementWasAnAction = false;
                 // Add new line if previous action was a comment
                 if (previousActionWasAComment) {
                     comment += u'\n';
@@ -439,6 +458,17 @@ void SieveActionWidgetLister::loadScript(QXmlStreamReader &element, bool onlyAct
                 element.skipCurrentElement();
             } else {
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveActionWidgetLister::loadScript unknown tagName " << tagName;
+                element.skipCurrentElement();
+            }
+        }
+        if (!comment.isEmpty()) {
+            while (comment.endsWith(u'\n')) {
+                comment.chop(1);
+            }
+            auto w = qobject_cast<SieveActionWidget *>(widgets().constLast());
+            if (w->isConfigurated()) {
+                w->addComment(comment);
+                comment.clear();
             }
         }
     }

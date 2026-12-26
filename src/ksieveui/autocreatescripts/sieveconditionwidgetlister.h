@@ -12,6 +12,7 @@ class QPushButton;
 class QGridLayout;
 class QXmlStreamReader;
 class QToolButton;
+class QCheckBox;
 class QComboBox;
 
 namespace KSieveUi
@@ -28,7 +29,8 @@ public:
 
     void updateAddRemoveButton(bool addButtonEnabled, bool removeButtonEnabled);
     void generatedScript(QString &script, QStringList &required, bool inForEveryPartLoop);
-    void setCondition(const QString &conditionName, QXmlStreamReader &element, bool notCondition, QString &error);
+    void setCondition(const QString &conditionName, QXmlStreamReader &element, bool notCondition, const QString &comment, QString &error);
+    void addComment(const QString &comment);
     void clear();
 
 Q_SIGNALS:
@@ -44,10 +46,12 @@ private:
     void slotAddComment();
     void initWidget();
     void setFilterCondition(QWidget *widget);
+    void resetNegation(bool visible);
     QList<KSieveUi::SieveCondition *> mConditionList;
     QPushButton *mAdd = nullptr;
     QPushButton *mRemove = nullptr;
     QComboBox *mComboBox = nullptr;
+    QCheckBox *mNotCheckBox = nullptr;
     QGridLayout *mLayout = nullptr;
     SieveHelpButton *mHelpButton = nullptr;
     QToolButton *mCommentButton = nullptr;
@@ -63,7 +67,10 @@ public:
 
     void generatedScript(QString &script, int &numberOfCondition, QStringList &requireModules, bool inForEveryPartLoop);
     int conditionNumber() const;
-    void loadScript(QXmlStreamReader &element, bool uniqTest, bool notCondition, QString &error);
+    /*!
+     * Loads the test, or the list of tests, in \a element. \a comment is added to the first condition.
+     */
+    void loadScript(QXmlStreamReader &element, bool uniqTest, bool notCondition, QString comment, QString &error);
 
 Q_SIGNALS:
     void valueChanged();
@@ -77,7 +84,7 @@ protected:
     QWidget *createWidget(QWidget *parent) override;
 
 private:
-    void loadTest(QXmlStreamReader &e, bool notCondition, QString &error);
+    void loadTest(QXmlStreamReader &e, bool notCondition, QString comment, QString &error);
     void reconnectWidget(SieveConditionWidget *w);
     void updateAddRemoveButton();
     SieveEditorGraphicalModeWidget *mSieveGraphicalModeWidget = nullptr;

@@ -28,6 +28,7 @@ public:
 
     void updateAddRemoveButton(bool addButtonEnabled, bool removeButtonEnabled);
     void generatedScript(QString &script, QStringList &required, bool onlyActions, bool inForEveryPartLoop);
+    void addComment(const QString &comment);
     void setAction(const QString &actionName, QXmlStreamReader &element, const QString &comment, QString &error);
     [[nodiscard]] bool isConfigurated() const;
     void clear();
@@ -65,7 +66,11 @@ public:
     ~SieveActionWidgetLister() override;
 
     void generatedScript(QString &script, QStringList &requireModules, bool onlyActions, bool inForEveryPartLoop);
-    void loadScript(QXmlStreamReader &element, bool onlyActions, QString &error);
+    /*!
+     * Loads the actions in \a element. \a comment is added to the first action.
+     * If there is no action, \a comment contains all the comments afterwards, otherwise it is empty.
+     */
+    void loadScript(QXmlStreamReader &element, bool onlyActions, QString &comment, QString &error);
 
     int actionNumber() const;
 

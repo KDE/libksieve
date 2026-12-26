@@ -29,6 +29,8 @@ public:
 
     void setParamWidgetValue(QXmlStreamReader &element, QWidget *parent, bool notCondition, QString &error) override;
 
+    [[nodiscard]] bool hasNegation() const override;
+
     [[nodiscard]] QUrl href() const override;
 };
 }

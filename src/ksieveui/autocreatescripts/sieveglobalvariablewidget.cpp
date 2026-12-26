@@ -47,9 +47,9 @@ void SieveGlobalVariableActionWidget::generatedScript(QString &script)
         return;
     }
     script += QLatin1StringView("global ");
-    script += u"\"%1\";\n"_s.arg(variableName);
-    if (mSetValueTo->isChecked() && !mVariableValue->text().isEmpty()) {
-        script += u"set \"%1\" \"%2\";\n"_s.arg(variableName, mVariableValue->text());
+    script += u"\"%1\";\n"_s.arg(AutoCreateScriptUtil::quoteStr(variableName));
+    if (mSetValueTo->isChecked()) {
+        script += u"set \"%1\" \"%2\";\n"_s.arg(AutoCreateScriptUtil::quoteStr(variableName), AutoCreateScriptUtil::quoteStr(mVariableValue->text()));
     }
 }
 
@@ -127,10 +127,13 @@ void SieveGlobalVariableActionWidget::loadScript(QXmlStreamReader &element, QStr
         const QStringView tagName = element.name();
         if (tagName == QLatin1StringView("str")) {
             mVariableName->setText(element.readElementText());
+        } else if (tagName == QLatin1StringView("crlf") || tagName == QLatin1StringView("comment")) {
+            element.skipCurrentElement();
         } else {
             const QString result = tagName.toString();
             error += i18n("Unknown tag \"%1\" during loading of variables.", result) + u'\n';
             qCDebug(LIBKSIEVEUI_LOG) << " SieveGlobalVariableActionWidget::loadScript unknown tagName " << tagName;
+            element.skipCurrentElement();
         }
     }
 }
@@ -299,7 +302,7 @@ void SieveGlobalVariableLister::loadScript(QXmlStreamReader &element, QString &e
     w->loadScript(element, error);
 }
 
-SieveGlobalVariableActionWidget::VariableElement SieveGlobalVariableLister::loadSetVariable(QXmlStreamReader &element, QString & /*error*/)
+SieveGlobalVariableActionWidget::VariableElement SieveGlobalVariableLister::loadSetVariable(QXmlStreamReader &element, QString &error)
 {
     SieveGlobalVariableActionWidget::VariableElement var;
     QString variableName;
@@ -314,10 +317,15 @@ SieveGlobalVariableActionWidget::VariableElement SieveGlobalVariableLister::load
                 variableValue = element.readElementText();
             } else {
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveGlobalVariableLister::loadSetVariable too many argument:" << index;
+                element.skipCurrentElement();
             }
             ++index;
+        } else if (tagName == QLatin1StringView("crlf") || tagName == QLatin1StringView("comment")) {
+            element.skipCurrentElement();
         } else {
+            error += i18n("Unknown tag \"%1\" during loading of variables.", tagName.toString()) + u'\n';
             qCDebug(LIBKSIEVEUI_LOG) << " SieveGlobalVariableLister::loadSetVariable unknown tagName " << tagName;
+            element.skipCurrentElement();
         }
     }
 

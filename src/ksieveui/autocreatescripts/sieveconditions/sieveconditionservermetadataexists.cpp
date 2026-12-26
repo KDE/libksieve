@@ -46,7 +46,7 @@ QString SieveConditionServerMetaDataExists::code(QWidget *w) const
 {
     const QLineEdit *value = w->findChild<QLineEdit *>(u"value"_s);
     const QString valueStr = value->text();
-    return u"servermetadataexists \"%1\""_s.arg(valueStr) + AutoCreateScriptUtil::generateConditionComment(comment());
+    return u"servermetadataexists \"%1\""_s.arg(AutoCreateScriptUtil::quoteStr(valueStr)) + AutoCreateScriptUtil::generateConditionComment(comment());
 }
 
 QStringList SieveConditionServerMetaDataExists::needRequires(QWidget *) const

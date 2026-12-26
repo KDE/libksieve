@@ -81,8 +81,14 @@ QString SieveConditionCurrentDate::help() const
         "header.");
 }
 
+bool SieveConditionCurrentDate::hasNegation() const
+{
+    return true;
+}
+
 void SieveConditionCurrentDate::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, bool notCondition, QString &error)
 {
+    w->findChild<SelectMatchTypeComboBox *>(u"matchtype"_s)->setDefaultCode(notCondition);
     int index = 0;
     QString type;
     QString value;
@@ -117,7 +123,7 @@ void SieveConditionCurrentDate::setParamWidgetValue(QXmlStreamReader &element, Q
     }
 
     auto dateWidget = w->findChild<SelectDateWidget *>(u"datewidget"_s);
-    dateWidget->setCode(type, value);
+    dateWidget->setCode(type, value, name(), error);
 }
 
 QUrl SieveConditionCurrentDate::href() const

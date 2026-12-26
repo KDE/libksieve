@@ -14,6 +14,7 @@
 #include <QLineEdit>
 
 #include "libksieveui_debug.h"
+#include <QCheckBox>
 #include <QGridLayout>
 #include <QLabel>
 #include <QWidget>
@@ -48,13 +49,18 @@ QWidget *SieveActionDeleteHeader::createParamWidget(QWidget *parent) const
     connect(headerEdit, &QLineEdit::textChanged, this, &SieveActionDeleteHeader::valueChanged);
     grid->addWidget(headerEdit, 0, 2);
 
-    lab = new QLabel(i18nc("@label:textbox", "value:"));
-    grid->addWidget(lab, 1, 1);
+    auto hasValue = new QCheckBox(i18nc("@option:check", "value:"));
+    hasValue->setObjectName(QLatin1StringView("hasvalue"));
+    hasValue->setToolTip(i18nc("@info:tooltip", "If unchecked, all the headers with this name are deleted, whatever their value."));
+    hasValue->setChecked(true);
+    connect(hasValue, &QCheckBox::toggled, this, &SieveActionDeleteHeader::valueChanged);
+    grid->addWidget(hasValue, 1, 1);
 
     auto valueEdit = new QLineEdit;
     KLineEditEventHandler::catchReturnKey(valueEdit);
     valueEdit->setObjectName(QLatin1StringView("valueedit"));
     connect(valueEdit, &QLineEdit::textChanged, this, &SieveActionDeleteHeader::valueChanged);
+    connect(hasValue, &QCheckBox::toggled, valueEdit, &QLineEdit::setEnabled);
     grid->addWidget(valueEdit, 1, 2);
     return w;
 }
@@ -83,6 +89,7 @@ void SieveActionDeleteHeader::parseValue(QXmlStreamReader &element, QWidget *w, 
             } else if (index == 1) {
                 auto value = w->findChild<QLineEdit *>(u"valueedit"_s);
                 value->setText(element.readElementText());
+                w->findChild<QCheckBox *>(u"hasvalue"_s)->setChecked(true);
             } else {
                 tooManyArguments(tagName, index, 2, error);
                 qCDebug(LIBKSIEVEUI_LOG) << " SieveActionAddHeader::setParamWidgetValue too many argument :" << index;
@@ -103,6 +110,7 @@ void SieveActionDeleteHeader::parseValue(QXmlStreamReader &element, QWidget *w, 
 
 void SieveActionDeleteHeader::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, QString &error)
 {
+    w->findChild<QCheckBox *>(u"hasvalue"_s)->setChecked(false);
     parseValue(element, w, error, false);
 }
 
@@ -115,10 +123,13 @@ QString SieveActionDeleteHeader::code(QWidget *w) const
     const QLineEdit *edit = w->findChild<QLineEdit *>(u"headeredit"_s);
     const QString headerStr = edit->text();
 
-    const QLineEdit *value = w->findChild<QLineEdit *>(u"valueedit"_s);
-    const QString valueStr = value->text();
-
-    return u"deleteheader %1 \"%2\" \"%3\";"_s.arg((isNegative ? QLatin1StringView("not ") + matchTypeStr : matchTypeStr), headerStr, valueStr);
+    QString result =
+        u"deleteheader %1 \"%2\""_s.arg((isNegative ? QLatin1StringView("not ") + matchTypeStr : matchTypeStr), AutoCreateScriptUtil::quoteStr(headerStr));
+    if (w->findChild<QCheckBox *>(u"hasvalue"_s)->isChecked()) {
+        const QLineEdit *value = w->findChild<QLineEdit *>(u"valueedit"_s);
+        result += u" \"%1\""_s.arg(AutoCreateScriptUtil::quoteStr(value->text()));
+    }
+    return result + u';';
 }
 
 QString SieveActionDeleteHeader::help() const

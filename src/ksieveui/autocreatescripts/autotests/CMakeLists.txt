@@ -38,6 +38,7 @@ add_sieveeditor_autocreatescripts(selectheadertypecomboboxtest.cpp "../sievecond
 add_sieveeditor_autocreatescripts(selectheadersdialogtest.cpp "../sieveconditions/widgets/selectheadertypecombobox.cpp;../autocreatescriptutil.cpp")
 add_sieveeditor_autocreatescripts(sieveeditorgraphicalmodewidgettest.cpp "${ksieveui_sieveeditor_autocreatescripts_LIB_SRCS};../../tests/capability.cpp")
 add_sieveeditor_autocreatescripts(sievedatespinboxtest.cpp "")
+add_sieveeditor_autocreatescripts(scriptcompareutiltest.cpp "")
 add_sieveeditor_autocreatescripts(regexpeditorlineedittest.cpp "")
 
 add_sieveeditor_autocreatescripts(sievescriptlistboxtest.cpp "")

@@ -39,7 +39,7 @@ public:
     ~SelectDateWidget() override;
 
     [[nodiscard]] QString code() const;
-    void setCode(const QString &type, const QString &value);
+    void setCode(const QString &type, const QString &value, const QString &name, QString &error);
 
 Q_SIGNALS:
     void valueChanged();
@@ -49,7 +49,7 @@ private:
     KSIEVEUI_NO_EXPORT SelectDateWidget::DateType dateTypeFromString(const QString &str);
     KSIEVEUI_NO_EXPORT void initialize();
     KSIEVEUI_NO_EXPORT QString dateType(DateType type) const;
-    KSIEVEUI_NO_EXPORT QString dateValue(DateType type) const;
+    KSIEVEUI_NO_EXPORT QString dateValue() const;
     QComboBox *mDateType = nullptr;
     QLineEdit *mDateLineEdit = nullptr;
     SieveDateSpinBox *mDateValue = nullptr;

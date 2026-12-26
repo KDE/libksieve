@@ -42,7 +42,7 @@ QString SieveActionFileInto::code(QWidget *w) const
             result += QLatin1StringView(":create ");
         }
     }
-    return result + u"\"%1\";"_s.arg(text);
+    return result + u"\"%1\";"_s.arg(AutoCreateScriptUtil::quoteStr(text));
 }
 
 void SieveActionFileInto::setParamWidgetValue(QXmlStreamReader &element, QWidget *w, QString &error)
@@ -72,9 +72,9 @@ void SieveActionFileInto::setParamWidgetValue(QXmlStreamReader &element, QWidget
                 qCDebug(LIBKSIEVEUI_LOG) << "SieveActionFileInto::setParamWidgetValue server has not flags support ";
             }
         } else if (tagName == QLatin1StringView("str")) {
-            QString tagValue = element.readElementText();
+            const QString tagValue = element.readElementText();
             auto edit = w->findChild<KSieveUi::AbstractMoveImapFolderWidget *>(u"fileintolineedit"_s);
-            edit->setText(AutoCreateScriptUtil::protectSlash(std::move(tagValue)));
+            edit->setText(tagValue);
         } else if (tagName == QLatin1StringView("crlf")) {
             element.skipCurrentElement();
             // nothing

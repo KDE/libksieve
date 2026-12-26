@@ -22,6 +22,11 @@ void SieveCondition::setParamWidgetValue(QXmlStreamReader & /*element*/, QWidget
 {
 }
 
+bool SieveCondition::hasNegation() const
+{
+    return false;
+}
+
 void SieveCondition::unknownTag(const QStringView &tag, QString &error)
 {
     const QString result = tag.toString();

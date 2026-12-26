@@ -80,6 +80,7 @@ private:
     };
 
     KSIEVEUI_NO_EXPORT void loadBlock(QXmlStreamReader &n, SieveScriptPage *currentPage, ParseSieveScriptTypeBlock typeBlock, QString &error);
+    KSIEVEUI_NO_EXPORT void addToLastDescription(QString comment);
     KSIEVEUI_NO_EXPORT void clear();
     [[nodiscard]] KSIEVEUI_NO_EXPORT SieveScriptPage *createNewScript(const QString &newName, const QString &description = QString());
     [[nodiscard]] KSIEVEUI_NO_EXPORT QString createUniqName();

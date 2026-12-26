@@ -14,11 +14,11 @@
 #include <QComboBox>
 #include <QLineEdit>
 
+#include "autocreatescripts/autocreatescriptutil_p.h"
 #include "libksieveui_debug.h"
 #include <QDate>
 #include <QHBoxLayout>
 #include <QLabel>
-#include <QLocale>
 #include <QStackedWidget>
 
 using namespace Qt::Literals::StringLiterals;
@@ -115,40 +115,17 @@ void SelectDateWidget::slotDateTypeActivated(int index)
     Q_EMIT valueChanged();
 }
 
-QString SelectDateWidget::dateValue(SelectDateWidget::DateType type) const
+QString SelectDateWidget::dateValue() const
 {
-    QString str;
-    switch (type) {
-    case Year:
-    case Month:
-    case Day:
-    case Hour:
-    case Minute:
-    case Second:
-    case Weekday:
-        str = mDateValue->code();
-        break;
-    case Date:
-        str = QLocale::c().toString(mDateEdit->date());
-        break;
-    case Julian:
-        // TODO
-        str = QLocale::c().toString(mDateEdit->date());
-        break;
-    case Time:
-        str = QLocale::c().toString(mTimeEdit->time());
-        break;
-    case Iso8601:
-        str = QLocale::c().toString(mDateEdit->date());
-        break;
-    case Std11:
-        str = QLocale::c().toString(mDateEdit->date());
-        break;
-    case Zone:
-        str = QLocale::c().toString(mDateEdit->date());
-        break;
+    const QWidget *current = mStackWidget->currentWidget();
+    if (current == mDateValue) {
+        return mDateValue->code();
+    } else if (current == mDateEdit) {
+        return mDateEdit->date().toString(Qt::ISODate);
+    } else if (current == mTimeEdit) {
+        return mTimeEdit->time().toString(Qt::ISODate);
     }
-    return str;
+    return mDateLineEdit->text();
 }
 
 SelectDateWidget::DateType SelectDateWidget::dateTypeFromString(const QString &str)
@@ -235,10 +212,10 @@ QString SelectDateWidget::dateType(SelectDateWidget::DateType type) const
 QString SelectDateWidget::code() const
 {
     const auto type = mDateType->itemData(mDateType->currentIndex()).value<KSieveUi::SelectDateWidget::DateType>();
-    return u"\"%1\" \"%2\""_s.arg(dateType(type), dateValue(type));
+    return u"\"%1\" \"%2\""_s.arg(dateType(type), AutoCreateScriptUtil::quoteStr(dateValue()));
 }
 
-void SelectDateWidget::setCode(const QString &type, const QString &value)
+void SelectDateWidget::setCode(const QString &type, const QString &value, const QString &name, QString &error)
 {
     const int index = dateTypeFromString(type);
     if (index != -1) {
@@ -247,6 +224,9 @@ void SelectDateWidget::setCode(const QString &type, const QString &value)
         mDateType->setCurrentIndex(0);
     }
     const auto dateType = mDateType->itemData(index).value<KSieveUi::SelectDateWidget::DateType>();
+    if (this->dateType(dateType) != type) {
+        AutoCreateScriptUtil::comboboxItemNotFound(type, name, error);
+    }
     switch (dateType) {
     case Month:
     case Day:
@@ -261,7 +241,7 @@ void SelectDateWidget::setCode(const QString &type, const QString &value)
         break;
     case Date:
         mStackWidget->setCurrentWidget(mDateEdit);
-        mDateEdit->setDate(QLocale::c().toDate(value));
+        mDateEdit->setDate(QDate::fromString(value, Qt::ISODate));
         break;
     case Julian:
         mStackWidget->setCurrentWidget(mDateLineEdit);
@@ -269,7 +249,7 @@ void SelectDateWidget::setCode(const QString &type, const QString &value)
         break;
     case Time:
         mStackWidget->setCurrentWidget(mTimeEdit);
-        mTimeEdit->setTime(QLocale::c().toTime(value));
+        mTimeEdit->setTime(QTime::fromString(value, Qt::ISODate));
         break;
     case Iso8601:
     case Std11:
@@ -277,6 +257,11 @@ void SelectDateWidget::setCode(const QString &type, const QString &value)
         mStackWidget->setCurrentWidget(mDateLineEdit);
         mDateLineEdit->setText(value);
         break;
+    }
+    if (dateValue() != value) {
+        // Wildcards, partial dates, numbers without leading zeros...
+        mStackWidget->setCurrentWidget(mDateLineEdit);
+        mDateLineEdit->setText(value);
     }
 }
 
