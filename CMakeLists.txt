@@ -102,6 +102,7 @@ if(GIT_SOURCE_TARBALL)
         endif()
     endif()
 endif()
+include(CMakeDependentOption)
 include(ECMQtDeclareLoggingCategory)
 include(ECMDeprecationSettings)
 include(ECMFeatureSummary)
@@ -117,7 +118,14 @@ file(
 )
 ecm_check_outbound_license(LICENSES GPL-2.0-only  FILES ${ALL_SOURCE_FILES})
 
-option(BUILD_KSIEVEUI "Build the KSieve UI library" ON)
+option(BUILD_KSIEVECORE "Build the KSieve Core library" ON)
+cmake_dependent_option(
+    BUILD_KSIEVEUI
+    "Build the KSieve UI library"
+    ON
+    "BUILD_KSIEVECORE"
+    OFF
+)
 
 set(IDENTITYMANAGEMENT_LIB_VERSION "6.9.40")
 set(KMAILTRANSPORT_LIB_VERSION "6.9.40")
@@ -152,10 +160,12 @@ set_package_properties(
 find_package(Qt6 ${QT_REQUIRED_VERSION} CONFIG REQUIRED Network)
 find_package(KF6I18n ${KF_MIN_VERSION} CONFIG REQUIRED)
 find_package(KF6CoreAddons ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KPim6PimCommon ${PIMCOMMON_LIB_VERSION} CONFIG REQUIRED)
-find_package(KF6Mime ${KF_MIN_VERSION} CONFIG REQUIRED)
-find_package(KPim6IdentityManagementCore ${IDENTITYMANAGEMENT_LIB_VERSION} CONFIG REQUIRED)
-find_package(KPim6MailTransport ${KMAILTRANSPORT_LIB_VERSION} CONFIG REQUIRED)
+if(BUILD_KSIEVECORE)
+    find_package(KPim6PimCommon ${PIMCOMMON_LIB_VERSION} CONFIG REQUIRED)
+    find_package(KF6Mime ${KF_MIN_VERSION} CONFIG REQUIRED)
+    find_package(KPim6IdentityManagementCore ${IDENTITYMANAGEMENT_LIB_VERSION} CONFIG REQUIRED)
+    find_package(KPim6MailTransport ${KMAILTRANSPORT_LIB_VERSION} CONFIG REQUIRED)
+endif()
 
 find_package(KF6DocTools ${KF_MIN_VERSION})
 set_package_properties(
