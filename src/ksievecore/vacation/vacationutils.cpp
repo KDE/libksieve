@@ -168,7 +168,6 @@ VacationUtils::Vacation VacationUtils::parseScript(const QString &script)
         vacation.subject = vdx.subject().trimmed();
     }
     vacation.notificationInterval = vdx.notificationInterval();
-    vacation.aliases = {};
     const QStringList lstAliases = vdx.aliases();
     for (const QString &alias : lstAliases) {
         KMime::Types::Mailbox a;
