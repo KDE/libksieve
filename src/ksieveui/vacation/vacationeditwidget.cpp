@@ -105,6 +105,7 @@ VacationEditWidget::VacationEditWidget(QWidget *parent)
     mStartTimeActive = new QCheckBox(this);
     mStartTimeActive->setObjectName(QLatin1StringView("mStartTimeActive"));
     connect(mStartTimeActive, &QCheckBox::toggled, mStartTime, &KTimeComboBox::setEnabled);
+    connect(mStartTimeActive, &QCheckBox::toggled, this, &VacationEditWidget::setWasChanged);
 
     timeLayout->addWidget(mStartDate);
     timeLayout->addWidget(mStartTimeActive);
@@ -489,6 +490,8 @@ void VacationEditWidget::setDefault()
     setNotificationInterval(KSieveCore::VacationUtils::defaultNotificationInterval());
     setMailAliases(KSieveCore::VacationUtils::defaultMailAliases());
     setSendForSpam(KSieveCore::VacationUtils::defaultSendForSpam());
+    setDomainCheck(false);
+    mDomainEdit->clear();
     setDomainName(KSieveCore::VacationUtils::defaultDomainName());
     setMailAction(KSieveCore::VacationUtils::defaultMailAction(), QString());
     mStartTimeActive->setChecked(false);
@@ -497,8 +500,7 @@ void VacationEditWidget::setDefault()
     mEndTime->setTime(QTime());
     mStartDate->setDate(QDate());
     mEndDate->setDate(QDate());
-    setDomainCheck(false);
-    mDomainEdit->clear();
+    setWasChanged();
 }
 
 #include "moc_vacationeditwidget.cpp"

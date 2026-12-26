@@ -52,7 +52,6 @@ private:
     VacationEditWidget *mVacationEditWidget = nullptr;
     VacationWarningWidget *mVacationWarningWidget = nullptr;
     KSieveCore::MultiImapVacationManager *mVacationManager = nullptr;
-    PageType mPageScript = PageType::Script;
     bool mWasActive = false;
     bool mHasDateSupport = false;
 };

@@ -8,13 +8,17 @@
 
 #include "../vacationeditwidget.h"
 #include "../vacationmaillineedit.h"
+#include "sieve-vacation.h"
+#include "vacation/multiimapvacationdialog.h"
 #include "vacation/vacationmailactionwidget.h"
 #include <KDateComboBox>
+#include <KSieveCore/MultiImapVacationManager>
 #include <KTimeComboBox>
 #include <PimCommon/SpellCheckLineEdit>
 #include <QCheckBox>
 #include <QLabel>
 #include <QLineEdit>
+#include <QSignalSpy>
 #include <QSpinBox>
 #include <QTest>
 #include <TextCustomEditor/PlainTextEditorWidget>
@@ -234,6 +238,54 @@ void VacationEditWidgetTest::shouldHideDateTime()
     QVERIFY(!mEndTime->isVisible());
     QVERIFY(!mEndTimeActive->isVisible());
     QVERIFY(!mStartTime->isVisible());
+}
+
+void VacationEditWidgetTest::shouldRestoreDefaultDomain()
+{
+    // Given
+    KSieveCore::VacationSettings::setOutOfOfficeDomain(u"example.org"_s);
+    KSieveUi::VacationEditWidget w;
+    w.setDomainName(u"example.com"_s);
+    w.setChanged(false);
+
+    // When
+    w.setDefault();
+
+    // Then
+    QVERIFY(w.domainCheck());
+    QCOMPARE(w.domainName(), u"example.org"_s);
+    QVERIFY(w.changed());
+}
+
+void VacationEditWidgetTest::shouldBeChangedWhenActivatingTime()
+{
+    for (const QString &name : {u"mStartTimeActive"_s, u"mEndTimeActive"_s}) {
+        // Given
+        KSieveUi::VacationEditWidget w;
+        w.setChanged(false);
+
+        // When
+        w.findChild<QCheckBox *>(name)->setChecked(true);
+
+        // Then
+        QVERIFY(w.changed());
+    }
+}
+
+void VacationEditWidgetTest::shouldEmitCancelClickedWhenRejecting()
+{
+    // Given
+    KSieveCore::MultiImapVacationManager manager(nullptr);
+    KSieveUi::MultiImapVacationDialog dialog(&manager);
+    QSignalSpy canceled(&dialog, &KSieveUi::MultiImapVacationDialog::cancelClicked);
+    dialog.show();
+
+    // When
+    dialog.close();
+
+    // Then
+    QCOMPARE(canceled.count(), 1);
+    QVERIFY(!dialog.isVisible());
 }
 
 QTEST_MAIN(VacationEditWidgetTest)

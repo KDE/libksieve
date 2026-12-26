@@ -16,6 +16,9 @@ public:
     ~VacationEditWidgetTest() override;
 private Q_SLOTS:
     void shouldHaveDefaultValue();
+    void shouldRestoreDefaultDomain();
+    void shouldBeChangedWhenActivatingTime();
+    void shouldEmitCancelClickedWhenRejecting();
     void shouldGetValues();
     void shouldHideDateTime();
 };

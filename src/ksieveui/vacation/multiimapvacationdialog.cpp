@@ -76,16 +76,14 @@ void MultiImapVacationDialog::reject()
                                                                    i18nc("@title:window", "Confirmation"),
                                                                    KGuiItem(i18nc("@action:button", "Cancel Editing"), u"dialog-ok"_s),
                                                                    KGuiItem(i18nc("@action:button", "Do Not Cancel"), u"dialog-cancel"_s));
-                if (answer == KMessageBox::ButtonCode::PrimaryAction) {
-                    QDialog::reject(); // Discard current changes
-                }
-                canCloseDialog = false;
+                canCloseDialog = (answer == KMessageBox::ButtonCode::PrimaryAction);
                 break;
             }
         }
     }
     if (canCloseDialog) {
         QDialog::reject();
+        Q_EMIT cancelClicked();
     }
 }
 
@@ -151,21 +149,16 @@ void MultiImapVacationDialog::slotSearchServerWithVacationSupportFinished(const 
         okButton->setDefault(true);
         okButton->setShortcut(Qt::CTRL | Qt::Key_Return);
         connect(mButtonBox, &QDialogButtonBox::accepted, this, &MultiImapVacationDialog::slotOkClicked);
-        connect(mButtonBox, &QDialogButtonBox::rejected, this, &MultiImapVacationDialog::slotCanceled);
+        connect(mButtonBox, &QDialogButtonBox::rejected, this, &MultiImapVacationDialog::reject);
         connect(mButtonBox->button(QDialogButtonBox::RestoreDefaults), &QPushButton::clicked, this, &MultiImapVacationDialog::slotDefaultClicked);
     } else { // Empty
         d->mStackedWidget->setCurrentIndex(1);
         mButtonBox->setStandardButtons(QDialogButtonBox::Close);
-        connect(mButtonBox, &QDialogButtonBox::rejected, this, &MultiImapVacationDialog::slotCanceled);
+        connect(mButtonBox, &QDialogButtonBox::rejected, this, &MultiImapVacationDialog::reject);
     }
     if (d->mTabWidget->count() <= 1) {
         d->mTabWidget->tabBar()->hide();
     }
-}
-
-void MultiImapVacationDialog::slotCanceled()
-{
-    Q_EMIT cancelClicked();
 }
 
 void MultiImapVacationDialog::createPage(const QString &serverName, const KSieveCore::Util::AccountInfo &info)

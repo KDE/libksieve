@@ -57,7 +57,7 @@ public:
      */
     void switchToServerNamePage(const QString &serverName);
     /*!
-     * Rejects the dialog.
+     * Rejects the dialog, after a confirmation when there are unsaved changes.
      */
     void reject() override;
 Q_SIGNALS:
@@ -66,7 +66,7 @@ Q_SIGNALS:
      */
     void okClicked();
     /*!
-     * Emitted when the Cancel button is clicked.
+     * Emitted when the dialog is canceled.
      */
     void cancelClicked();
 
@@ -74,7 +74,6 @@ private:
     KSIEVEUI_NO_EXPORT void slotSearchServerWithVacationSupportFinished(const QMap<QString, KSieveCore::Util::AccountInfo> &info);
     KSIEVEUI_NO_EXPORT void slotOkClicked();
     KSIEVEUI_NO_EXPORT void slotDefaultClicked();
-    KSIEVEUI_NO_EXPORT void slotCanceled();
     KSIEVEUI_NO_EXPORT void createPage(const QString &serverName, const KSieveCore::Util::AccountInfo &info);
     KSIEVEUI_NO_EXPORT void init();
     KSIEVEUI_NO_EXPORT void readConfig();

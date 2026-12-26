@@ -144,50 +144,51 @@ void VacationPageWidget::slotGetResult(const QString &serverName,
 
 KSieveCore::VacationCreateScriptJob *VacationPageWidget::writeScript(bool &errorFound)
 {
-    if (mPageScript == Script) {
-        const bool active = mVacationEditWidget->activateVacation();
-        KSieveCore::VacationUtils::Vacation vacation;
-        bool ok;
-        vacation.aliases = mVacationEditWidget->mailAliases(ok);
-        if (!ok) {
-            errorFound = true;
-            return nullptr;
-        }
-        vacation.valid = true;
-        vacation.active = active;
-        vacation.messageText = mVacationEditWidget->messageText();
-        vacation.subject = mVacationEditWidget->subject();
-        vacation.mailAction = mVacationEditWidget->mailAction();
-        // Check valid
-
-        vacation.mailActionRecipient = mVacationEditWidget->mailActionRecipient(ok);
-        if (!ok) {
-            errorFound = true;
-            return nullptr;
-        }
-        vacation.notificationInterval = mVacationEditWidget->notificationInterval();
-        vacation.sendForSpam = mVacationEditWidget->sendForSpam();
-        vacation.reactOndomainName = mVacationEditWidget->domainName();
-        if (mHasDateSupport) {
-            vacation.startDate = mVacationEditWidget->startDate();
-            vacation.startTime = mVacationEditWidget->startTime();
-            vacation.endDate = mVacationEditWidget->endDate();
-            vacation.endTime = mVacationEditWidget->endTime();
-        } else {
-            vacation.startDate = QDate();
-            vacation.startTime = QTime();
-            vacation.endDate = QDate();
-            vacation.endTime = QTime();
-        }
-        const QString script = KSieveCore::VacationUtils::composeScript(vacation);
-        auto createJob = new KSieveCore::VacationCreateScriptJob;
-        createJob->setServerUrl(mUrl);
-        createJob->setServerName(mServerName);
-        createJob->setStatus(active, mWasActive);
-        createJob->setScript(script);
-        return createJob;
+    // Not loaded yet, or vacation is not supported by the server
+    if (!mVacationEditWidget->isEnabled()) {
+        return nullptr;
     }
-    return nullptr;
+    const bool active = mVacationEditWidget->activateVacation();
+    KSieveCore::VacationUtils::Vacation vacation;
+    bool ok;
+    vacation.aliases = mVacationEditWidget->mailAliases(ok);
+    if (!ok) {
+        errorFound = true;
+        return nullptr;
+    }
+    vacation.valid = true;
+    vacation.active = active;
+    vacation.messageText = mVacationEditWidget->messageText();
+    vacation.subject = mVacationEditWidget->subject();
+    vacation.mailAction = mVacationEditWidget->mailAction();
+    // Check valid
+
+    vacation.mailActionRecipient = mVacationEditWidget->mailActionRecipient(ok);
+    if (!ok) {
+        errorFound = true;
+        return nullptr;
+    }
+    vacation.notificationInterval = mVacationEditWidget->notificationInterval();
+    vacation.sendForSpam = mVacationEditWidget->sendForSpam();
+    vacation.reactOndomainName = mVacationEditWidget->domainName();
+    if (mHasDateSupport) {
+        vacation.startDate = mVacationEditWidget->startDate();
+        vacation.startTime = mVacationEditWidget->startTime();
+        vacation.endDate = mVacationEditWidget->endDate();
+        vacation.endTime = mVacationEditWidget->endTime();
+    } else {
+        vacation.startDate = QDate();
+        vacation.startTime = QTime();
+        vacation.endDate = QDate();
+        vacation.endTime = QTime();
+    }
+    const QString script = KSieveCore::VacationUtils::composeScript(vacation);
+    auto createJob = new KSieveCore::VacationCreateScriptJob;
+    createJob->setServerUrl(mUrl);
+    createJob->setServerName(mServerName);
+    createJob->setStatus(active, mWasActive);
+    createJob->setScript(script);
+    return createJob;
 }
 
 void VacationPageWidget::setDefault()
