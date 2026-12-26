@@ -38,6 +38,8 @@ public:
 
     CustomManageSieveWidget *mTreeView = nullptr;
     SieveEditor *mSieveEditor = nullptr;
+    // Upload started by the current editor
+    KManageSieve::SieveJob *mUploadJob = nullptr;
 
     QUrl mCurrentURL;
     QStringList mCurrentCapabilities;
@@ -154,22 +156,33 @@ void ManageSieveScriptsDialog::slotUpdateButtons([[maybe_unused]] QTreeWidgetIte
 
 void ManageSieveScriptsDialog::slotEditScript(const ManageSieveWidget::ScriptInfo &info)
 {
+    KManageSieve::SieveJob *job = KManageSieve::SieveJob::get(info.currentUrl);
+    connect(job, &KManageSieve::SieveJob::result, this, [this, info](KManageSieve::SieveJob *job, bool success, const QString &script, bool isActive) {
+        // An editor can still be open on another script
+        if (success && !d->mSieveEditor) {
+            setCurrentScript(info, false);
+        }
+        slotGetResult(job, success, script, isActive);
+    });
+}
+
+void ManageSieveScriptsDialog::setCurrentScript(const ManageSieveWidget::ScriptInfo &info, bool isNewScript)
+{
     d->mCurrentURL = info.currentUrl;
     d->mCurrentCapabilities = info.currentCapabilities;
     d->mListOfIncludeFile = info.scriptList;
-    d->mIsNewScript = false;
     d->mSieveImapAccountSettings = info.sieveImapAccountSettings;
-    KManageSieve::SieveJob *job = KManageSieve::SieveJob::get(info.currentUrl);
-    connect(job, &KManageSieve::SieveJob::result, this, &ManageSieveScriptsDialog::slotGetResult);
+    d->mIsNewScript = isNewScript;
 }
 
 void ManageSieveScriptsDialog::slotNewScript(const ManageSieveWidget::ScriptInfo &info)
 {
-    d->mCurrentCapabilities = info.currentCapabilities;
-    d->mSieveImapAccountSettings = info.sieveImapAccountSettings;
-    d->mCurrentURL = info.currentUrl;
-    d->mListOfIncludeFile = info.scriptList;
-    d->mIsNewScript = true;
+    if (d->mSieveEditor) {
+        // The tree already shows the new script
+        d->mTreeView->slotRefresh();
+        return;
+    }
+    setCurrentScript(info, true);
     slotGetResult(nullptr, true, QString(), false);
 }
 
@@ -218,9 +231,14 @@ void ManageSieveScriptsDialog::slotSieveEditorCheckSyntaxClicked()
     }
     d->mSieveEditor->addNormalMessage(i18n("Uploading script to server for checking it, please wait…"));
     auto checkScriptJob = new KSieveCore::CheckScriptJob(this);
-    connect(checkScriptJob, &KSieveCore::CheckScriptJob::finished, this, &ManageSieveScriptsDialog::slotCheckScriptFinished);
-    checkScriptJob->setIsActive(d->mWasActive);
-    checkScriptJob->setOriginalScript(d->mSieveEditor->originalScript());
+    connect(checkScriptJob, &KSieveCore::CheckScriptJob::finished, d->mSieveEditor, [editor = d->mSieveEditor](const QString &message, bool success) {
+        if (success) {
+            editor->addOkMessage(message);
+        } else {
+            editor->addFailedMessage(message);
+        }
+        editor->resultDone();
+    });
     checkScriptJob->setCurrentScript(script);
     checkScriptJob->setUrl(d->mCurrentURL);
     checkScriptJob->start();
@@ -228,12 +246,11 @@ void ManageSieveScriptsDialog::slotSieveEditorCheckSyntaxClicked()
 
 void ManageSieveScriptsDialog::slotSieveEditorOkClicked()
 {
-    disableManagerScriptsDialog(false);
-    if (!d->mSieveEditor) {
+    if (!d->mSieveEditor || d->mUploadJob) {
         return;
     }
-    KManageSieve::SieveJob *job = KManageSieve::SieveJob::put(d->mCurrentURL, d->mSieveEditor->script(), d->mWasActive, d->mWasActive);
-    connect(job, &KManageSieve::SieveJob::result, this, &ManageSieveScriptsDialog::slotPutResult);
+    d->mUploadJob = KManageSieve::SieveJob::put(d->mCurrentURL, d->mSieveEditor->script(), d->mWasActive, d->mWasActive);
+    connect(d->mUploadJob, &KManageSieve::SieveJob::result, this, &ManageSieveScriptsDialog::slotPutResult);
 }
 
 void ManageSieveScriptsDialog::slotSieveEditorCancelClicked()
@@ -243,29 +260,29 @@ void ManageSieveScriptsDialog::slotSieveEditorCancelClicked()
         d->mSieveEditor->deleteLater();
         d->mSieveEditor = nullptr;
     }
+    d->mUploadJob = nullptr;
     d->mCurrentURL = QUrl();
     if (d->mIsNewScript) {
         d->mTreeView->slotRefresh();
     }
 }
 
-void ManageSieveScriptsDialog::slotCheckScriptFinished(const QString &errorMsg, bool success)
-{
-    if (success) {
-        d->mSieveEditor->addOkMessage(errorMsg);
-    } else {
-        d->mSieveEditor->addFailedMessage(errorMsg);
-    }
-    d->mSieveEditor->resultDone();
-}
-
 void ManageSieveScriptsDialog::slotPutResult(KManageSieve::SieveJob *job, bool success)
 {
+    // The editor can be closed before the end of the upload
+    const bool fromCurrentEditor = (job == d->mUploadJob);
+    if (fromCurrentEditor) {
+        d->mUploadJob = nullptr;
+    }
     if (success) {
+        if (fromCurrentEditor) {
+            d->mSieveEditor->hide();
+            d->mSieveEditor->deleteLater();
+            d->mSieveEditor = nullptr;
+            d->mCurrentURL = QUrl();
+            disableManagerScriptsDialog(false);
+        }
         KMessageBox::information(this, i18n("The Sieve script was successfully uploaded."), i18nc("@title:window", "Sieve Script Upload"));
-        d->mSieveEditor->deleteLater();
-        d->mSieveEditor = nullptr;
-        d->mCurrentURL = QUrl();
     } else {
         // Don't add parent otherwise when there is an error it will parent to ManageSieveScriptsDialog and not editor
         KMessageBox::error(nullptr,
@@ -273,7 +290,7 @@ void ManageSieveScriptsDialog::slotPutResult(KManageSieve::SieveJob *job, bool s
                                 "The server responded:\n%1",
                                 job->errorString()),
                            i18nc("@title:window", "Sieve Error"));
-        if (d->mSieveEditor) {
+        if (fromCurrentEditor && d->mSieveEditor) {
             d->mSieveEditor->show();
         }
     }

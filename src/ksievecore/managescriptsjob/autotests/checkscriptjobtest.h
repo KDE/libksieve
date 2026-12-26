@@ -17,4 +17,6 @@ public:
 
 private Q_SLOTS:
     void canBeStarted();
+    void shouldOnlyCheckScript_data();
+    void shouldOnlyCheckScript();
 };

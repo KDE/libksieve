@@ -78,11 +78,11 @@ private:
     KSIEVEUI_NO_EXPORT void slotUpdateButtons(QTreeWidgetItem *item);
     KSIEVEUI_NO_EXPORT void slotEditScript(const ManageSieveWidget::ScriptInfo &info);
     KSIEVEUI_NO_EXPORT void slotNewScript(const ManageSieveWidget::ScriptInfo &info);
-    KSIEVEUI_NO_EXPORT void slotCheckScriptFinished(const QString &errorMsg, bool success);
 
     KSIEVEUI_NO_EXPORT void disableManagerScriptsDialog(bool disable);
 
 private:
+    KSIEVEUI_NO_EXPORT void setCurrentScript(const ManageSieveWidget::ScriptInfo &info, bool isNewScript);
     std::unique_ptr<ManageSieveScriptsDialogPrivate> const d;
 };
 }

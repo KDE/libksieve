@@ -79,6 +79,7 @@ private Q_SLOTS:
 
 private:
     void failJobs();
+    void failJob(const QPointer<SieveJob> &job);
     void abort();
     void startTimeout();
     void timedOut();
@@ -91,6 +92,7 @@ private:
     QStringList m_sieveExtensions;
     QStringList m_saslMethods;
     QString m_implementation;
+    QString m_protocolVersion;
     enum State {
         None,
         PreTlsCapabilities,

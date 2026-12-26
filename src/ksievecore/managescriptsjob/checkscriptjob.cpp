@@ -5,7 +5,6 @@
 */
 
 #include "checkscriptjob.h"
-#include "libksievecore_debug.h"
 #include <KLocalizedString>
 
 #include "sievejob.h"
@@ -16,9 +15,7 @@ class KSieveCore::CheckScriptJobPrivate
 {
 public:
     QUrl mUrl;
-    QString mOriginalScript;
     QString mCurrentScript;
-    bool mIsActive = false;
 };
 
 CheckScriptJob::CheckScriptJob(QObject *parent)
@@ -29,9 +26,8 @@ CheckScriptJob::CheckScriptJob(QObject *parent)
 
 CheckScriptJob::~CheckScriptJob() = default;
 
-void CheckScriptJob::setOriginalScript(const QString &script)
+void CheckScriptJob::setOriginalScript([[maybe_unused]] const QString &script)
 {
-    d->mOriginalScript = script;
 }
 
 void CheckScriptJob::setCurrentScript(const QString &script)
@@ -44,38 +40,27 @@ void CheckScriptJob::setUrl(const QUrl &url)
     d->mUrl = url;
 }
 
-void CheckScriptJob::setIsActive(bool active)
+void CheckScriptJob::setIsActive([[maybe_unused]] bool active)
 {
-    d->mIsActive = active;
 }
 
 void CheckScriptJob::start()
 {
     if (canStart()) {
-        KManageSieve::SieveJob *job = KManageSieve::SieveJob::put(d->mUrl, d->mCurrentScript, d->mIsActive, d->mIsActive);
-        connect(job, &KManageSieve::SieveJob::result, this, &CheckScriptJob::slotPutCheckSyntaxResult);
+        KManageSieve::SieveJob *job = KManageSieve::SieveJob::check(d->mUrl, d->mCurrentScript);
+        connect(job, &KManageSieve::SieveJob::result, this, &CheckScriptJob::slotCheckResult);
     } else {
         deleteLater();
     }
 }
 
-void CheckScriptJob::slotPutCheckSyntaxResult(KManageSieve::SieveJob *job, bool success)
+void CheckScriptJob::slotCheckResult(KManageSieve::SieveJob *job, bool success)
 {
     if (success) {
         Q_EMIT finished(i18n("No errors found."), true);
     } else {
         const QString errorMsg = job->errorString();
         Q_EMIT finished(errorMsg.isEmpty() ? i18n("An unknown error was encountered.") : errorMsg, false);
-    }
-    // Put original script after check otherwise we will put a script even if we don't click on ok
-    KManageSieve::SieveJob *restoreJob = KManageSieve::SieveJob::put(d->mUrl, d->mOriginalScript, d->mIsActive, d->mIsActive);
-    connect(restoreJob, &KManageSieve::SieveJob::result, this, &CheckScriptJob::slotRestoreFile);
-}
-
-void CheckScriptJob::slotRestoreFile([[maybe_unused]] KManageSieve::SieveJob *job, bool success)
-{
-    if (!success) {
-        qCWarning(LIBKSIEVECORE_LOG) << "Script can't be restored" << d->mUrl;
     }
     deleteLater();
 }

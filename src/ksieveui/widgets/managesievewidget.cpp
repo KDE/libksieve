@@ -419,6 +419,8 @@ void ManageSieveWidget::slotGenerateGlobalScriptError(const QString &errorStr)
 void ManageSieveWidget::clear()
 {
     killAllJobs();
+    // They refer to the items of the tree
+    qDeleteAll(findChildren<KSieveCore::ParseUserScriptJob *>(Qt::FindDirectChildrenOnly));
     d->mSelectedItems.clear();
     mUrls.clear();
     d->mTreeView->clear();
@@ -444,13 +446,26 @@ void ManageSieveWidget::slotRenameScript()
         return;
     }
 
-    const QString newName = QInputDialog::getText(this, i18n("Rename Script"), i18n("Script Name:"), QLineEdit::Normal, currentItem->text(0));
-    if (newName.trimmed().isEmpty()) {
+    const QString newName = QInputDialog::getText(this, i18n("Rename Script"), i18n("Script Name:"), QLineEdit::Normal, currentItem->text(0)).trimmed();
+    if (newName.isEmpty()) {
         return;
     }
 
     if (newName == currentItem->text(0)) {
         return;
+    }
+
+    if (KSieveCore::Util::isKep14ProtectedName(newName)) {
+        KMessageBox::error(this, i18n("You cannot use protected name."), i18n("Rename Script"));
+        return;
+    }
+
+    // Uploading to an existing name overwrites that script
+    for (int i = 0; i < parent->childCount(); ++i) {
+        if (parent->child(i)->text(0) == newName) {
+            KMessageBox::error(this, i18n("Script name already used \"%1\".", newName), i18n("Rename Script"));
+            return;
+        }
     }
 
     u = KManageSieve::SieveJob::scriptUrl(u, currentItem->text(0));

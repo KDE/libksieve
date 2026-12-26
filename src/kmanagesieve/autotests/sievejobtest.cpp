@@ -51,7 +51,7 @@ public:
             if (silent) {
                 return;
             }
-            socket->write(tls ? "\"STARTTLS\"\r\nOK\r\n" : "\"SASL\" \"PLAIN\"\r\nOK\r\n");
+            socket->write(tls ? "\"STARTTLS\"\r\nOK\r\n"_ba : QByteArray(version + "\"SASL\" \"PLAIN\"\r\nOK\r\n"));
             connect(socket, &QSslSocket::encrypted, this, [socket] {
                 socket->write("\"SASL\" \"PLAIN\"\r\nOK\r\n");
             });
@@ -87,6 +87,7 @@ public:
         return url;
     }
 
+    QByteArray version = "\"VERSION\" \"1.0\"\r\n"_ba;
     bool tls = false;
     bool silent = false;
     int connections = 0;
@@ -168,6 +169,7 @@ private Q_SLOTS:
     void timeout_data();
     void timeout();
     void noTimeoutInDialogs();
+    void noTimeoutWhenCheckIsNotSupported();
     void scriptUrl_data();
     void scriptUrl();
 };
@@ -461,6 +463,27 @@ void SieveJobTest::noTimeoutInDialogs()
     QVERIFY(again.wait());
     QVERIFY(again.first().at(1).toBool());
     QCOMPARE(server.connections, 1);
+}
+
+void SieveJobTest::noTimeoutWhenCheckIsNotSupported()
+{
+    FakeServer server;
+    server.version.clear();
+    server.replies = {{"LISTSCRIPTS", "\"main\"\r\nOK\r\n"}};
+    QVERIFY(server.listen(QHostAddress::LocalHost));
+    SieveJob::setTimeout(500ms);
+
+    QString error;
+    connect(SieveJob::check(server.url(), u"keep;"_s), &SieveJob::result, this, [&](SieveJob *job, bool success) {
+        QVERIFY(!success);
+        error = job->errorString();
+        QTest::qWait(1s);
+    });
+    QSignalSpy list(SieveJob::list(server.url()), &SieveJob::gotList);
+    QTRY_COMPARE(list.size(), 1);
+    QVERIFY(list.first().at(1).toBool());
+    QVERIFY(!error.isEmpty());
+    QVERIFY(!server.requests.contains("CHECKSCRIPT {5+}"));
 }
 
 void SieveJobTest::scriptUrl_data()

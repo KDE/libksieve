@@ -40,7 +40,7 @@ public:
     ~CheckScriptJob() override;
 
     /*!
-     * Sets the original script content for comparison.
+     * Has no effect: the check does not modify the script stored on the server.
      * \param script The original script.
      */
     void setOriginalScript(const QString &script);
@@ -55,7 +55,7 @@ public:
      */
     void setUrl(const QUrl &url);
     /*!
-     * Sets whether the script is currently active.
+     * Has no effect: the check does not modify the script stored on the server.
      * \param active true if the script is active.
      */
     void setIsActive(bool active);
@@ -79,8 +79,7 @@ Q_SIGNALS:
     void finished(const QString &msg, bool success);
 
 private:
-    KSIEVECORE_NO_EXPORT void slotPutCheckSyntaxResult(KManageSieve::SieveJob *job, bool success);
-    KSIEVECORE_NO_EXPORT void slotRestoreFile(KManageSieve::SieveJob *job, bool success);
+    KSIEVECORE_NO_EXPORT void slotCheckResult(KManageSieve::SieveJob *job, bool success);
     std::unique_ptr<CheckScriptJobPrivate> const d;
 };
 }

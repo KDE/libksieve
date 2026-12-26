@@ -100,6 +100,7 @@ void Session::connectToHost(const QUrl &url)
     m_supportsStartTls = false;
     m_saslMethods.clear();
     m_implementation.clear();
+    m_protocolVersion.clear();
     m_thread->connectToHost(url);
     m_state = PreTlsCapabilities;
     startTimeout();
@@ -152,11 +153,16 @@ void Session::failJobs()
         if (job->errorString().isEmpty()) {
             job->setErrorMessage(i18n("The connection to the Sieve server was lost."));
         }
-        job->d->killed();
-        if (job) {
-            job->d->mCommands.clear();
-            job->deleteLater();
-        }
+        failJob(job);
+    }
+}
+
+void Session::failJob(const QPointer<SieveJob> &job)
+{
+    job->d->killed();
+    if (job) {
+        job->d->mCommands.clear();
+        job->deleteLater();
     }
 }
 
@@ -229,6 +235,9 @@ void Session::processResponse(const KManageSieve::Response &response, const QByt
         } else if (response.key().compare("STARTTLS", Qt::CaseInsensitive) == 0) {
             qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Server supports TLS";
             m_supportsStartTls = true;
+        } else if (response.key().compare("VERSION", Qt::CaseInsensitive) == 0) {
+            m_protocolVersion = QString::fromLatin1(response.value());
+            qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Server protocol version: " << m_protocolVersion;
         } else {
             qCDebug(KMANAGERSIEVE_LOG) << objectName() << "Unrecognised key " << response.key();
         }
@@ -315,6 +324,16 @@ void Session::executeNextJob()
     }
     if (m_jobs.isEmpty()) {
         m_timeout.stop();
+        return;
+    }
+    // Servers which know CHECKSCRIPT must announce their version (RFC 5804, section 1.7)
+    if (m_protocolVersion.isEmpty() && m_jobs.head()->d->mCommands.top() == SieveJob::Private::Check) {
+        // The result can be shown in a dialog.
+        m_timeout.stop();
+        const QPointer<SieveJob> job(m_jobs.dequeue());
+        job->setErrorMessage(i18n("The server does not support checking scripts."));
+        failJob(job);
+        QMetaObject::invokeMethod(this, &Session::executeNextJob, Qt::QueuedConnection);
         return;
     }
     m_currentJob = m_jobs.dequeue();

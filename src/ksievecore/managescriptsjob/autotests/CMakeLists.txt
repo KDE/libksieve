@@ -15,6 +15,8 @@ macro(add_managesievejob_test _source)
     target_link_libraries(
         ${_name}
         KPim6KSieveCore
+        KPim6::KManageSieve
+        Qt::Network
         Qt::Test
     )
 endmacro()

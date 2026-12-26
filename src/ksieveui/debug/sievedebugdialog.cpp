@@ -104,7 +104,6 @@ void SieveDebugDialog::slotDiagNextAccount()
         mShutDownJob->setSingleShot(true);
         connect(mShutDownJob, &QTimer::timeout, this, &SieveDebugDialog::slotShutDownJob);
     }
-    mShutDownJob->start(30 * 1000); // 30 seconds
     const QString ident = mResourceIdentifier.constFirst();
 
     mEdit->editor()->appendPlainText(i18n("Collecting data for account '%1'…\n", ident));
@@ -131,6 +130,8 @@ void SieveDebugDialog::slotFindAccountInfoFinished(const KSieveCore::Util::Accou
         // Laurent: not necessary as it's a readonly dialog
         // mSieveJob->setProperty("sieveimapaccountsettings", QVariant::fromValue(info.sieveImapAccountSettings));
         connect(mSieveJob, &KManageSieve::SieveJob::gotList, this, &SieveDebugDialog::slotGetScriptList);
+
+        mShutDownJob->start(30 * 1000); // 30 seconds
 
         // Bypass the singleShot timer -- it's fired when we get our data
         return;
