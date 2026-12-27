@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
+"POT-Creation-Date: 2026-12-27 01:05+0000\n"
 "PO-Revision-Date: 2026-12-24 07:26+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
@@ -23,37 +23,37 @@ msgstr ""
 "Translator: Andrej Mernik <andrejm@ubuntu.si>\n"
 "X-Generator: Poedit 3.10\n"
 
-#: kmanagesieve/session.cpp:133
+#: kmanagesieve/session.cpp:134
 #, kde-format
 msgid "The server did not respond in time."
 msgstr "Strežnik se ni pravočasno odzval."
 
-#: kmanagesieve/session.cpp:153
+#: kmanagesieve/session.cpp:154
 #, kde-format
 msgid "The connection to the Sieve server was lost."
 msgstr "Povezava s strežnikom Sieve je bila izgubljena."
 
-#: kmanagesieve/session.cpp:172
+#: kmanagesieve/session.cpp:178
 #, kde-format
 msgid "The server closed the connection: %1"
 msgstr "Strežnik je prekinil povezavo: %1"
 
-#: kmanagesieve/session.cpp:185
+#: kmanagesieve/session.cpp:191
 #, kde-format
 msgid "Cannot use TLS since the underlying Qt library does not support it."
 msgstr "TLS-a ni mogoče uporabljati, ker ga ne podpira osnovna knjižnica Qt."
 
-#: kmanagesieve/session.cpp:197
+#: kmanagesieve/session.cpp:203
 #, kde-format
 msgid "TLS encryption requested, but not supported by server."
 msgstr "Zahtevano je bilo šifriranje TLS, vendar strežnik tega ne podpira."
 
-#: kmanagesieve/session.cpp:216
+#: kmanagesieve/session.cpp:222
 #, kde-format
 msgid "The server refused the connection: %1"
 msgstr "Strežnik je zavrnil povezavo: %1"
 
-#: kmanagesieve/session.cpp:242
+#: kmanagesieve/session.cpp:251
 #, kde-format
 msgid ""
 "The server does not seem to support TLS. Disable TLS if you want to connect "
@@ -62,12 +62,18 @@ msgstr ""
 "Kot kaže, strežnik ne podpira TLS-a. Če se želite povezati brez šifriranja, "
 "onemogočite TLS."
 
-#: kmanagesieve/session.cpp:378
+#: kmanagesieve/session.cpp:334
+#, fuzzy, kde-format
+#| msgid "The server did not respond in time."
+msgid "The server does not support checking scripts."
+msgstr "Strežnik se ni pravočasno odzval."
+
+#: kmanagesieve/session.cpp:397
 #, kde-format
 msgid "No username or password was provided."
 msgstr "Uporabniško ime ali geslo ni bilo navedeno."
 
-#: kmanagesieve/session.cpp:415
+#: kmanagesieve/session.cpp:434
 #, kde-format
 msgid ""
 "The identity of the server could not be verified:\n"
@@ -374,12 +380,12 @@ msgctxt "@info"
 msgid "Line %1: %2"
 msgstr "Črta %1: %2"
 
-#: ksievecore/managescriptsjob/checkscriptjob.cpp:65
+#: ksievecore/managescriptsjob/checkscriptjob.cpp:60
 #, kde-format
 msgid "No errors found."
 msgstr "Ni najdenih napak."
 
-#: ksievecore/managescriptsjob/checkscriptjob.cpp:68
+#: ksievecore/managescriptsjob/checkscriptjob.cpp:63
 #, kde-format
 msgid "An unknown error was encountered."
 msgstr "Prišlo je do neznane napake."
@@ -413,8 +419,8 @@ msgstr ""
 "%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
-#: ksieveui/debug/sievedebugdialog.cpp:183
-#: ksieveui/managesievescriptsdialog.cpp:180
+#: ksieveui/debug/sievedebugdialog.cpp:184
+#: ksieveui/managesievescriptsdialog.cpp:193
 #, kde-format
 msgid ""
 "Retrieving the script failed.\n"
@@ -592,12 +598,17 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "Ustvari filter Sieve"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:176
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
+#, kde-format
+msgid "The number %1 is too big for \"%2\""
+msgstr ""
+
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "Predmeta \"%1\" v gradniku \"%2\" ni mogoče najti"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:184
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:231
 #, kde-format
 msgid "More information"
 msgstr "Več podrobnosti"
@@ -707,7 +718,7 @@ msgstr ""
 "%2, število najdenih je %3 za %4"
 
 #: ksieveui/autocreatescripts/commonwidgets/sievecommonactioncondition.cpp:118
-#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:49
+#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:54
 #, kde-format
 msgid "A feature \"%1\" in condition \"%2\" is not supported by server"
 msgstr "Strežnik ne podpira zmožnosti \"%1\" v pogoju \"%2\""
@@ -745,7 +756,7 @@ msgid "Add header"
 msgstr "Dodaj glavo"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:42
-#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:42
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:43
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiondate.cpp:46
 #, kde-format
 msgctxt "@label:textbox"
@@ -753,7 +764,6 @@ msgid "header:"
 msgstr "glava:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:51
-#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:51
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:56
 #, kde-format
 msgctxt "@label:textbox"
@@ -822,12 +832,28 @@ msgstr ""
 "predstavnosti enako \"media-type\", pretvorijo v vrsto predstavnosti v "
 "\"media-type\", pri čemer se uporabijo parametri pretvorbe."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:26
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:27
 #, kde-format
 msgid "Delete header"
 msgstr "Izbriši glavo"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:126
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
+#, fuzzy, kde-format
+#| msgctxt "@label:textbox"
+#| msgid "value:"
+msgctxt "@option:check"
+msgid "value:"
+msgstr "vrednost:"
+
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:54
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"If unchecked, all the headers with this name are deleted, whatever their "
+"value."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
 msgid ""
 "By default, the deleteheader action deletes all occurrences of the named "
@@ -868,7 +894,7 @@ msgctxt "@label:textbox"
 msgid "text:"
 msgstr "besedilo:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:145
+#: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:152
 #, kde-format
 msgid ""
 "Enclose action command is defined to allow an entire message to be enclosed "
@@ -891,24 +917,31 @@ msgstr ""
 " Dejanje \"ereject\" prekliče implicitno ohranjanje in zavrne dostavo "
 "sporočila."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:23
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:26
 #, kde-format
 msgid "Extract Text"
 msgstr "Izvleci besedilo"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:34
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:37
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Number of characters:"
 msgstr "Število znakov:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:44
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
+#, fuzzy, kde-format
+#| msgid "all"
+msgctxt "@item:inrange All characters"
+msgid "All"
+msgstr "vse"
+
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Stored in variable name:"
 msgstr "Shranjeno v spremenljivki z imenom:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:112
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:120
 #, kde-format
 msgid ""
 "The \"extracttext\" action may be used within the context of a \"foreverypart"
@@ -1152,13 +1185,13 @@ msgctxt "@label:textbox"
 msgid "In variable:"
 msgstr "V spremenljivki:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:107
+#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:109
 #, kde-format
 msgid "Script needs regex support, but server does not have it."
 msgstr ""
 "Skript potrebuje podporo za regularne izraze, česar strežnik ne podpira."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:170
+#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:176
 #, kde-format
 msgid ""
 "The \"set\" action stores the specified value in the variable identified by "
@@ -1166,7 +1199,7 @@ msgid ""
 msgstr ""
 "Dejanje \"set\" shrani navedeno vrednost v spremenljivki, določeni z imenom."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:173
+#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:179
 #, kde-format
 msgid ""
 "This modifier adds the necessary quoting to ensure that the expanded text "
@@ -1193,36 +1226,44 @@ msgstr ""
 "Dejanje \"stop\" konča vse obdelovanje. Če implicitni »keep« ni bil "
 "preklican, se izvede."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:28
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:30
 #, kde-format
 msgid "Vacation"
 msgstr "Dopust"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:47
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "day:"
 msgstr "dan:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:58
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
+#, fuzzy, kde-format
+#| msgctxt "@title:window"
+#| msgid "Default template"
+msgctxt "@item:inrange Default interval between two replies"
+msgid "Default"
+msgstr "Privzeta predloga"
+
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Message subject:"
 msgstr "Zadeva sporočila:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:67
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:72
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Additional email:"
 msgstr "Dodatna e-pošta:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:76
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:81
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Vacation reason:"
 msgstr "Razlog dopusta:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:197
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:202
 #, kde-format
 msgid ""
 "The \"vacation\" action implements a vacation autoresponder similar to the "
@@ -1235,7 +1276,7 @@ msgstr ""
 "pošiljateljev, da je naslovnik odsoten za daljše obdobje in od njega ni "
 "mogoče pričakovati hitrega odgovora."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:201
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:206
 #, kde-format
 msgid ""
 "Through the \":days\" parameter, it limits the number of auto-replies to the "
@@ -1247,7 +1288,7 @@ msgstr ""
 "omeji na enega na [n] dni, za navedeno število dni. Obstajajo pa primeri, ko "
 "je potrebna večja pogostost ustvarjanja odgovorov o dopustu."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:203
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:208
 #, kde-format
 msgid ""
 "This extension defines a \":seconds\" parameter to provide more granularity "
@@ -1393,29 +1434,30 @@ msgid "Please select an action."
 msgstr "Izberite dejanje."
 
 #: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:143
-#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:113
+#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:114
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Add comment"
 msgstr "Dodaj opombo"
 
-#: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:278
-#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:225
+#: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:289
+#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:257
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:425
 #, kde-format
 msgid "Script contains unsupported feature \"%1\""
 msgstr "Skript vsebuje nepodprto zmožnost \"%1\""
 
-#: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:414
+#: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:425
 #, kde-format
 msgid "We detected a loop if in a loop if. It's not supported"
 msgstr "V zanki if je bila zaznana druga zanka if. To ni podprto"
 
-#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:29
+#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:34
 #, kde-format
 msgid "Unknown tag \"%1\" during parsing condition \"%2\""
 msgstr "Neznana oznaka \"%1\" med razčlenjevanjem pogoja \"%2\""
 
-#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:39
+#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:44
 #, kde-format
 msgid ""
 "Too many argument found for \"%1\", max value is %2, number of value found "
@@ -1424,7 +1466,7 @@ msgstr ""
 "Za \"%1\" je bilo najdenih preveč argumentov. Največje število argumentov je "
 "%2, število najdenih je %3 za %4"
 
-#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:44
+#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:49
 #, kde-format
 msgid "An unknown tag value \"%1\" was found during parsing condition \"%2\"."
 msgstr ""
@@ -1535,7 +1577,7 @@ msgctxt "@label:textbox"
 msgid "Item:"
 msgstr "Postavka:"
 
-#: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvironment.cpp:92
+#: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvironment.cpp:93
 #, kde-format
 msgid ""
 "The environment test retrieves the item of environment information specified "
@@ -1622,7 +1664,7 @@ msgctxt "@label:textbox"
 msgid "With value:"
 msgstr "Z vrednostjo:"
 
-#: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:79
+#: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:77
 #, kde-format
 msgid ""
 "The \"header\" test evaluates to true if the value of any of the named "
@@ -1712,7 +1754,7 @@ msgctxt "@label:textbox"
 msgid "Annotation:"
 msgstr "Zabeležka:"
 
-#: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:83
+#: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:84
 #, kde-format
 msgid ""
 "The \"metadataexists\" test is true if all of the annotations listed in the "
@@ -2058,29 +2100,52 @@ msgstr "MiB"
 msgid "GiB"
 msgstr "GiB"
 
-#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:58
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
+#, kde-format
+msgid "The size %1 is too big for \"%2\""
+msgstr ""
+
+#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Please select a condition."
 msgstr "Prosimo, izberite pogoj."
 
-#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:32
+#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
+#, fuzzy, kde-format
+#| msgid "not is"
+msgctxt "@option:check Negate the condition"
+msgid "not"
+msgstr "ni"
+
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:33
 #, kde-format
 msgid "Sieve Script"
 msgstr "Skript Sieve"
 
-#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:140
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:74
+#, kde-format
+msgid ""
+"The graphical mode cannot show this script without changing what it does."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
+#, kde-format
+msgid "The graphical mode cannot keep all the comments of this script."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
 msgid "Error during importing script. Do you want to switch to text mode?"
 msgstr "Napaka med uvažanjem skripta. Ali želite preklopiti v besedilni način?"
 
-#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:142
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:152
 #, kde-format
 msgctxt "@action:button"
 msgid "Switch to Text Mode"
 msgstr "Preklopi v besedilni način"
 
-#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:143
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:153
 #, kde-format
 msgctxt "@action:button"
 msgid "Do Not Switch"
@@ -2103,7 +2168,7 @@ msgstr ""
 "vključno z ugnezdenimi deli, in uveljavi ukaze v navedenem bloku za vsakega "
 "izmed njih."
 
-#: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:92
+#: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:94
 #, kde-format
 msgid "Unknown tagValue \"%1\" during loading loop \"for\""
 msgstr "Neznana vrednost oznake \"%1\" med nalaganjem zanke \"for\""
@@ -2125,12 +2190,13 @@ msgctxt "@option:check"
 msgid "Set value to:"
 msgstr "Nastavi vrednost na:"
 
-#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:132
+#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:134
+#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:326
 #, kde-format
 msgid "Unknown tag \"%1\" during loading of variables."
 msgstr "Neznana oznaka \"%1\" med nalaganjem spremenljivk."
 
-#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:182
+#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:185
 #, kde-format
 msgid ""
 "A variable has global scope in all scripts that have declared it with the "
@@ -2158,32 +2224,32 @@ msgstr "globalno"
 msgid "Unknown location type \"%1\" during parsing includes"
 msgstr "Neveljavna vrsta mesta \"%1\" med razčlenjevanjem vključitev"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:131
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:132
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Include:"
 msgstr "Vključi:"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:137
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:138
 #: ksieveui/templates/sievetemplateeditdialog.cpp:57
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name:"
 msgstr "Ime:"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:146
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:147
 #, kde-format
 msgctxt "@option:check"
 msgid "Optional"
 msgstr "Izbirno"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:150
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:151
 #, kde-format
 msgctxt "@option:check"
 msgid "Once"
 msgstr "Enkrat"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:222
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:223
 #, kde-format
 msgid ""
 "The \"include\" command takes an optional \"location\" parameter, an "
@@ -2195,7 +2261,7 @@ msgstr ""
 "optional\" ter argument z enim nizom, ki predstavlja ime skripta, ki bo "
 "vključen v obdelovanje v tem trenutku."
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:343
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:344
 #, kde-format
 msgid "We can not add more includes elements."
 msgstr "Več predmetov vključitev ni mogoče dodati."
@@ -2250,79 +2316,79 @@ msgctxt "@title:window"
 msgid "Description"
 msgstr "Opis"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:133
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:129
 #, kde-format
 msgctxt "Move selected filter up."
 msgid "Up"
 msgstr "Gor"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:134
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:130
 #, kde-format
 msgctxt "Move selected filter down."
 msgid "Down"
 msgstr "Dol"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:135
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:131
 #, kde-format
 msgctxt "Move selected filter to the top."
 msgid "Top"
 msgstr "Na vrh"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:136
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:132
 #, kde-format
 msgctxt "Move selected filter to the bottom."
 msgid "Bottom"
 msgstr "Na dno"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:148
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:144
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "New Script"
 msgstr "Nov skript"
+
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:150
+#, kde-format
+msgctxt "@info:tooltip"
+msgid "Delete Script"
+msgstr "Izbriši skript"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:154
 #, kde-format
 msgctxt "@info:tooltip"
-msgid "Delete Script"
-msgstr "Izbriši skript"
-
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:158
-#, kde-format
-msgctxt "@info:tooltip"
 msgid "Rename Script"
 msgstr "Preimenuj skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:164
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:160
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Edit Script Description"
 msgstr "Uredi opis skripta"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:193
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:189
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "New Script"
 msgstr "Nov skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:198
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:194
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Rename Script"
 msgstr "Preimenuj skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:203
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:199
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit Script Description"
 msgstr "Uredi opis skripta"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:208
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:204
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete Script"
 msgstr "Izbriši skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:258
 #: ksieveui/widgets/managesievewidget.cpp:261
 #: ksieveui/widgets/managesievewidget.cpp:268
 #: ksieveui/widgets/managesievewidget.cpp:278
@@ -2331,39 +2397,49 @@ msgctxt "@title:window"
 msgid "New Script"
 msgstr "Nov skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:258
 #, kde-format
 msgid "New script name:"
 msgstr "Novo ime skripta:"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:274
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:270
 #, kde-format
 msgid "Do you want to delete \"%1\" script?"
 msgstr "Ali želite izbrisati skript \"%1\"?"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:275
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:271
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Script"
 msgstr "Izbriši skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:295
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:291
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Script"
 msgstr "Preimenuj skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:295
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:291
 #, kde-format
 msgid "New name for the script:"
 msgstr "Novo ime skripta:"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:484
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
+#, kde-format
+msgid "A \";\" is missing after \"require\"."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
+#, kde-format
+msgid "Only one rule is supported in a \"foreverypart\" loop."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
 msgid "forEveryPart is not supported by your server"
 msgstr "Vaš strežnik ne podpira forEveryPart"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:588
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:681
 #, kde-format
 msgid "Script part %1"
 msgstr "Del skripta %1"
@@ -2474,17 +2550,17 @@ msgstr ""
 "Ni mogoče dobiti podrobnosti\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:110
+#: ksieveui/debug/sievedebugdialog.cpp:109
 #, kde-format
 msgid "Collecting data for account '%1'…\n"
 msgstr "Zbiranje podatkov za račun '%1'…\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:111
+#: ksieveui/debug/sievedebugdialog.cpp:110
 #, kde-format
 msgid "------------------------------------------------------------\n"
 msgstr "------------------------------------------------------------\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:125
+#: ksieveui/debug/sievedebugdialog.cpp:124
 #, kde-format
 msgid ""
 "(Account does not support Sieve)\n"
@@ -2493,12 +2569,12 @@ msgstr ""
 "(račun nima podpore za Sieve)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:156
+#: ksieveui/debug/sievedebugdialog.cpp:157
 #, kde-format
 msgid "Contents of script '%1':\n"
 msgstr "Vsebina skripta '%1':\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:187
+#: ksieveui/debug/sievedebugdialog.cpp:188
 #, kde-format
 msgid ""
 "(This script is empty)\n"
@@ -2507,7 +2583,7 @@ msgstr ""
 "(ta skript je prazen)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:190
+#: ksieveui/debug/sievedebugdialog.cpp:191
 #, kde-format
 msgid ""
 "------------------------------------------------------------\n"
@@ -2520,22 +2596,22 @@ msgstr ""
 "------------------------------------------------------------\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:208
+#: ksieveui/debug/sievedebugdialog.cpp:209
 #, kde-format
 msgid "Sieve capabilities:\n"
 msgstr "Zmožnosti Sieve:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:211
+#: ksieveui/debug/sievedebugdialog.cpp:212
 #, kde-format
 msgid "(No special capabilities available)"
 msgstr "(ni posebnih zmožnosti)"
 
-#: ksieveui/debug/sievedebugdialog.cpp:219
+#: ksieveui/debug/sievedebugdialog.cpp:220
 #, kde-format
 msgid "Available Sieve scripts:\n"
 msgstr "Razpoložljivi skripti Sieve:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:222
+#: ksieveui/debug/sievedebugdialog.cpp:223
 #, kde-format
 msgid ""
 "(No Sieve scripts available on this server)\n"
@@ -2544,7 +2620,7 @@ msgstr ""
 "(na tem strežniku ni nobenega skripta Sieve)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:229
+#: ksieveui/debug/sievedebugdialog.cpp:230
 #, kde-format
 msgid ""
 "Active script: '%1'\n"
@@ -2705,33 +2781,47 @@ msgstr "Napaka med nalaganjem strani o %1"
 msgid "Help about: %1"
 msgstr "Pomoč o: %1"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:65
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:67
 #, kde-format
 msgid "Sieve Template:"
 msgstr "Predloga Sieve:"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:90
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:92
 #, kde-format
 msgid "Editor"
 msgstr "Urejevalnik"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:144
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:146
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Show result from \"check syntax\""
 msgstr "Pokaži rezultat preverjanja skladnje"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:245
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:247
 #, kde-format
 msgid "Error during parsing"
 msgstr "Napaka med razčlenjevanjem"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:275
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:290
+#, kde-format
+msgid ""
+"The selected rule cannot be fully edited graphically. Some parts can be lost."
+msgstr ""
+
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:291
+#, fuzzy, kde-format
+#| msgctxt "@action"
+#| msgid "Edit Rule"
+msgctxt "@title:window"
+msgid "Edit Rule"
+msgstr "Uredi pravilo"
+
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:318
 #, kde-format
 msgid "Selected text is not a full sieve script"
 msgstr "Izbrano besedilo ni celotni skript za sieve"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:275
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:318
 #, kde-format
 msgctxt "@title:window"
 msgid "Parsing error"
@@ -2928,61 +3018,61 @@ msgctxt "@title:window"
 msgid "Save Web Page"
 msgstr "Shrani spletno stran"
 
-#: ksieveui/managesievescriptsdialog.cpp:68
+#: ksieveui/managesievescriptsdialog.cpp:70
 #, kde-format
 msgctxt "@title:window"
 msgid "Manage Sieve Scripts"
 msgstr "Upravljanje skriptov Sieve"
 
-#: ksieveui/managesievescriptsdialog.cpp:90
+#: ksieveui/managesievescriptsdialog.cpp:92
 #, kde-format
 msgctxt "create a new sieve script"
 msgid "New…"
 msgstr "Nov…"
 
-#: ksieveui/managesievescriptsdialog.cpp:94
+#: ksieveui/managesievescriptsdialog.cpp:96
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit…"
 msgstr "Uredi…"
 
-#: ksieveui/managesievescriptsdialog.cpp:98
+#: ksieveui/managesievescriptsdialog.cpp:100
 #, kde-format
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Izbriši"
 
-#: ksieveui/managesievescriptsdialog.cpp:102
+#: ksieveui/managesievescriptsdialog.cpp:104
 #, kde-format
 msgctxt "@action:button"
 msgid "Deactivate"
 msgstr "Deaktiviraj"
 
-#: ksieveui/managesievescriptsdialog.cpp:183
-#: ksieveui/managesievescriptsdialog.cpp:275
-#: ksieveui/widgets/managesievewidget.cpp:530
+#: ksieveui/managesievescriptsdialog.cpp:196
+#: ksieveui/managesievescriptsdialog.cpp:292
+#: ksieveui/widgets/managesievewidget.cpp:545
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
 msgstr "Napaka programa Sieve"
 
-#: ksieveui/managesievescriptsdialog.cpp:219
+#: ksieveui/managesievescriptsdialog.cpp:232
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
 msgstr "Pošiljanje skripta na strežnik za preverjanje, počakajte…"
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:285
 #, kde-format
 msgid "The Sieve script was successfully uploaded."
 msgstr "Skript Sieve je bil uspešno poslan."
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:285
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Script Upload"
 msgstr "Pošiljanje skripta Sieve"
 
-#: ksieveui/managesievescriptsdialog.cpp:272
+#: ksieveui/managesievescriptsdialog.cpp:289
 #, kde-format
 msgid ""
 "Uploading the Sieve script failed.\n"
@@ -3243,7 +3333,7 @@ msgctxt "@action:button"
 msgid "Do Not Cancel"
 msgstr "Ne preklicuj"
 
-#: ksieveui/vacation/multiimapvacationdialog.cpp:108
+#: ksieveui/vacation/multiimapvacationdialog.cpp:106
 #, kde-format
 msgctxt "@label:textbox"
 msgid ""
@@ -3273,20 +3363,20 @@ msgctxt "@label:textbox"
 msgid "&Subject of the vacation mail:"
 msgstr "Zadeva e-pošte glede dopusta:"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:113
+#: ksieveui/vacation/vacationeditwidget.cpp:114
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Start date:"
 msgstr "Datum začetka:"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:143
+#: ksieveui/vacation/vacationeditwidget.cpp:144
 #, kde-format
 msgctxt "@label:textbox"
 msgid "End date:"
 msgstr "Datum konca:"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:166
-#: ksieveui/vacation/vacationeditwidget.cpp:312
+#: ksieveui/vacation/vacationeditwidget.cpp:167
+#: ksieveui/vacation/vacationeditwidget.cpp:313
 #, kde-format
 msgid " day"
 msgid_plural " days"
@@ -3295,31 +3385,31 @@ msgstr[1] " dneh"
 msgstr[2] " dneh"
 msgstr[3] " dneh"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:168
+#: ksieveui/vacation/vacationeditwidget.cpp:169
 #, kde-format
 msgctxt "@label:textbox"
 msgid "&Resend notification only after:"
 msgstr "Ponovno pošlji obvestilo samo po:"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:181
+#: ksieveui/vacation/vacationeditwidget.cpp:182
 #, kde-format
 msgctxt "@label:textbox"
 msgid "&Send responses for these addresses:"
 msgstr "Pošlji odgovore za te na&slove:"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:207
+#: ksieveui/vacation/vacationeditwidget.cpp:208
 #, kde-format
 msgctxt "@label:textbox"
 msgid "&Action for incoming mails:"
 msgstr "Dej&anje za dohodna sporočila:"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:215
+#: ksieveui/vacation/vacationeditwidget.cpp:216
 #, kde-format
 msgctxt "@option:check"
 msgid "Do not send vacation replies to spam messages"
 msgstr "Ne pošiljaj odgovorov o dopustu na neželena sporočila"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:223
+#: ksieveui/vacation/vacationeditwidget.cpp:224
 #, kde-format
 msgctxt "@option:check"
 msgid "Only react to mail coming from domain:"
@@ -3442,38 +3532,42 @@ msgid "Empty name is not a valid name"
 msgstr "Prazno ime ni veljavno"
 
 #: ksieveui/widgets/managesievewidget.cpp:268
+#: ksieveui/widgets/managesievewidget.cpp:459
 #, kde-format
 msgid "You cannot use protected name."
 msgstr "Ne morete uporabiti zaščitenega imena."
 
 #: ksieveui/widgets/managesievewidget.cpp:278
+#: ksieveui/widgets/managesievewidget.cpp:466
 #, kde-format
 msgid "Script name already used \"%1\"."
 msgstr "Ime skripta \"%1\" je že uporabljeno."
 
-#: ksieveui/widgets/managesievewidget.cpp:447
-#: ksieveui/widgets/managesievewidget.cpp:474
+#: ksieveui/widgets/managesievewidget.cpp:449
+#: ksieveui/widgets/managesievewidget.cpp:459
+#: ksieveui/widgets/managesievewidget.cpp:466
+#: ksieveui/widgets/managesievewidget.cpp:489
 #, kde-format
 msgid "Rename Script"
 msgstr "Preimenuj skript"
 
-#: ksieveui/widgets/managesievewidget.cpp:447
+#: ksieveui/widgets/managesievewidget.cpp:449
 #, kde-format
 msgid "Script Name:"
 msgstr "Ime skripta:"
 
-#: ksieveui/widgets/managesievewidget.cpp:509
+#: ksieveui/widgets/managesievewidget.cpp:524
 #, kde-format
 msgid "Really delete script \"%1\" from the server?"
 msgstr "Ali resnično želite izbrisati skript \"%1\" s strežnika?"
 
-#: ksieveui/widgets/managesievewidget.cpp:510
+#: ksieveui/widgets/managesievewidget.cpp:525
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Sieve Script Confirmation"
 msgstr "Potrditev izbrisa skripta Sieve"
 
-#: ksieveui/widgets/managesievewidget.cpp:527
+#: ksieveui/widgets/managesievewidget.cpp:542
 #, kde-format
 msgid ""
 "Deleting the script failed.\n"
@@ -3484,7 +3578,7 @@ msgstr ""
 "Strežnik je odgovoril:\n"
 "%1"
 
-#: ksieveui/widgets/managesievewidget.cpp:579
+#: ksieveui/widgets/managesievewidget.cpp:594
 #, kde-format
 msgid "Failed to fetch the list of scripts"
 msgstr "Pridobivanje seznama skriptov ni uspelo"

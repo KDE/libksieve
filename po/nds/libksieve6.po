@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-24 01:00+0000\n"
+"POT-Creation-Date: 2026-12-27 01:05+0000\n"
 "PO-Revision-Date: 2014-09-18 22:34+0200\n"
 "Last-Translator: Sönke Dibbern <s_dibbern@web.de>\n"
 "Language-Team: Low Saxon <kde-i18n-nds@kde.org>\n"
@@ -18,38 +18,38 @@ msgstr ""
 "X-Generator: Lokalize 1.4\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 
-#: kmanagesieve/session.cpp:133
+#: kmanagesieve/session.cpp:134
 #, kde-format
 msgid "The server did not respond in time."
 msgstr ""
 
-#: kmanagesieve/session.cpp:153
+#: kmanagesieve/session.cpp:154
 #, kde-format
 msgid "The connection to the Sieve server was lost."
 msgstr ""
 
-#: kmanagesieve/session.cpp:172
+#: kmanagesieve/session.cpp:178
 #, kde-format
 msgid "The server closed the connection: %1"
 msgstr ""
 
-#: kmanagesieve/session.cpp:185
+#: kmanagesieve/session.cpp:191
 #, kde-format
 msgid "Cannot use TLS since the underlying Qt library does not support it."
 msgstr ""
 "TLS lett sik nich bruken, de bruukte Qt-Bibliotheek ünnerstütt dat nich."
 
-#: kmanagesieve/session.cpp:197
+#: kmanagesieve/session.cpp:203
 #, kde-format
 msgid "TLS encryption requested, but not supported by server."
 msgstr "TLS-Verslöteln anfraagt, man Server ünnerstütt dat nich."
 
-#: kmanagesieve/session.cpp:216
+#: kmanagesieve/session.cpp:222
 #, kde-format
 msgid "The server refused the connection: %1"
 msgstr ""
 
-#: kmanagesieve/session.cpp:242
+#: kmanagesieve/session.cpp:251
 #, kde-format
 msgid ""
 "The server does not seem to support TLS. Disable TLS if you want to connect "
@@ -58,12 +58,17 @@ msgstr ""
 "As't lett ünnerstütt de Server TLS nich. Maak dat ut, wenn Du Di ahn "
 "Verslöteln tokoppeln wullt."
 
-#: kmanagesieve/session.cpp:378
+#: kmanagesieve/session.cpp:334
+#, kde-format
+msgid "The server does not support checking scripts."
+msgstr ""
+
+#: kmanagesieve/session.cpp:397
 #, kde-format
 msgid "No username or password was provided."
 msgstr ""
 
-#: kmanagesieve/session.cpp:415
+#: kmanagesieve/session.cpp:434
 #, kde-format
 msgid ""
 "The identity of the server could not be verified:\n"
@@ -341,12 +346,12 @@ msgctxt "@info"
 msgid "Line %1: %2"
 msgstr ""
 
-#: ksievecore/managescriptsjob/checkscriptjob.cpp:65
+#: ksievecore/managescriptsjob/checkscriptjob.cpp:60
 #, kde-format
 msgid "No errors found."
 msgstr "Keen Fehlers funnen."
 
-#: ksievecore/managescriptsjob/checkscriptjob.cpp:68
+#: ksievecore/managescriptsjob/checkscriptjob.cpp:63
 #, kde-format
 msgid "An unknown error was encountered."
 msgstr "Dat geev en nich begäng Fehler."
@@ -376,8 +381,8 @@ msgid ""
 msgstr "Fehler bi't Schrieven vun't Bruker-Skript op den Server."
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
-#: ksieveui/debug/sievedebugdialog.cpp:183
-#: ksieveui/managesievescriptsdialog.cpp:180
+#: ksieveui/debug/sievedebugdialog.cpp:184
+#: ksieveui/managesievescriptsdialog.cpp:193
 #, fuzzy, kde-format
 #| msgid ""
 #| "Sieve operation failed.\n"
@@ -566,12 +571,17 @@ msgctxt "@title:window"
 msgid "Create Sieve Filter"
 msgstr "Sieve-Filter opstellen"
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:176
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
+#, kde-format
+msgid "The number %1 is too big for \"%2\""
+msgstr ""
+
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
 msgstr "Indrag \"%1\" lett sik binnen Element \"%2\" nich finnen."
 
-#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:184
+#: ksieveui/autocreatescripts/autocreatescriptutil.cpp:231
 #, kde-format
 msgid "More information"
 msgstr "Mehr Informatschonen"
@@ -685,7 +695,7 @@ msgstr ""
 "Weerten is %3 för %4"
 
 #: ksieveui/autocreatescripts/commonwidgets/sievecommonactioncondition.cpp:118
-#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:49
+#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:54
 #, kde-format
 msgid "A feature \"%1\" in condition \"%2\" is not supported by server"
 msgstr "Dat Markmaal \"%1\" binnen Bedingen \"%2\"  ünnerstütt de Server nich."
@@ -725,7 +735,7 @@ msgid "Add header"
 msgstr "Koppreeg tofögen"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:42
-#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:42
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:43
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiondate.cpp:46
 #, fuzzy, kde-format
 #| msgid "header:"
@@ -734,7 +744,6 @@ msgid "header:"
 msgstr "Koppreeg:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:51
-#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:51
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:56
 #, fuzzy, kde-format
 #| msgid "value:"
@@ -810,12 +819,27 @@ msgstr ""
 "\"media-type\" schöölt mit de Parameters na den Medientyp \"media-type\" "
 "ümwannelt warrn."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:26
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:27
 #, kde-format
 msgid "Delete header"
 msgstr "Koppreeg wegdoon"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:126
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
+#, fuzzy, kde-format
+#| msgid "value:"
+msgctxt "@option:check"
+msgid "value:"
+msgstr "Weert"
+
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:54
+#, kde-format
+msgctxt "@info:tooltip"
+msgid ""
+"If unchecked, all the headers with this name are deleted, whatever their "
+"value."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
 msgid ""
 "By default, the deleteheader action deletes all occurrences of the named "
@@ -860,7 +884,7 @@ msgctxt "@label:textbox"
 msgid "text:"
 msgstr "Text:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:145
+#: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:152
 #, kde-format
 msgid ""
 "Enclose action command is defined to allow an entire message to be enclosed "
@@ -887,26 +911,33 @@ msgstr ""
 " De Akschoon \"reject\" brickt dat inslaten \"keep\" af un wiest dat "
 "Utlevern vun de Naricht torüch."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:23
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:26
 #, kde-format
 msgid "Extract Text"
 msgstr "Text ruttrecken"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:34
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:37
 #, fuzzy, kde-format
 #| msgid "Number of characters:"
 msgctxt "@label:textbox"
 msgid "Number of characters:"
 msgstr "Tall vun Tekens:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:44
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
+#, fuzzy, kde-format
+#| msgid "all"
+msgctxt "@item:inrange All characters"
+msgid "All"
+msgstr "Allens"
+
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, fuzzy, kde-format
 #| msgid "Stored in variable name:"
 msgctxt "@label:textbox"
 msgid "Stored in variable name:"
 msgstr "Afleggt binnen Variabel:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:112
+#: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:120
 #, kde-format
 msgid ""
 "The \"extracttext\" action may be used within the context of a \"foreverypart"
@@ -1165,12 +1196,12 @@ msgctxt "@label:textbox"
 msgid "In variable:"
 msgstr "In Variabel:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:107
+#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:109
 #, kde-format
 msgid "Script needs regex support, but server does not have it."
 msgstr "Dat Skript bruukt reguleer Utdrück, man dat ünnerstütt de Server nich."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:170
+#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:176
 #, kde-format
 msgid ""
 "The \"set\" action stores the specified value in the variable identified by "
@@ -1178,7 +1209,7 @@ msgid ""
 msgstr ""
 "De Akschoon \"set\" leggt den angeven Weert binnen de nöömte Variabel af."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:173
+#: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:179
 #, kde-format
 msgid ""
 "This modifier adds the necessary quoting to ensure that the expanded text "
@@ -1204,40 +1235,47 @@ msgstr ""
 "De Akschoon \"stop\" höllt all Verarbeiden an. Wöör de inslaten \"keep\"-"
 "Befehl nich afbraken, warrt he nu utföhrt."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:28
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:30
 #, kde-format
 msgid "Vacation"
 msgstr "Oorlööf"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:47
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:49
 #, fuzzy, kde-format
 #| msgid "day:"
 msgctxt "@label:textbox"
 msgid "day:"
 msgstr "Dag:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:58
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
+#, fuzzy, kde-format
+#| msgid "Default template"
+msgctxt "@item:inrange Default interval between two replies"
+msgid "Default"
+msgstr "Standardvörlaag"
+
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, fuzzy, kde-format
 #| msgid "Message subject:"
 msgctxt "@label:textbox"
 msgid "Message subject:"
 msgstr "Bedraap:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:67
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:72
 #, fuzzy, kde-format
 #| msgid "Additional email:"
 msgctxt "@label:textbox"
 msgid "Additional email:"
 msgstr "Anner Nettpostadress:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:76
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:81
 #, fuzzy, kde-format
 #| msgid "Vacation reason:"
 msgctxt "@label:textbox"
 msgid "Vacation reason:"
 msgstr "Grund:"
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:197
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:202
 #, kde-format
 msgid ""
 "The \"vacation\" action implements a vacation autoresponder similar to the "
@@ -1250,7 +1288,7 @@ msgstr ""
 "Senner kriggt dor över en Bescheed tostüert, de Bruker is för en Stoot Tiet "
 "weg un dat warrt nich gau en Antwoort geven."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:201
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:206
 #, kde-format
 msgid ""
 "Through the \":days\" parameter, it limits the number of auto-replies to the "
@@ -1263,7 +1301,7 @@ msgstr ""
 "vun Daag. Dat kummt ok vör, een brukt dor beter Stüer över, wo faken de "
 "Oorlööf-Bescheden loosstüert warrt."
 
-#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:203
+#: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:208
 #, kde-format
 msgid ""
 "This extension defines a \":seconds\" parameter to provide more granularity "
@@ -1412,31 +1450,32 @@ msgid "Please select an action."
 msgstr "Bitte en Akschoon utsöken"
 
 #: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:143
-#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:113
+#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:114
 #, fuzzy, kde-format
 #| msgid "Add comment"
 msgctxt "@info:tooltip"
 msgid "Add comment"
 msgstr "Kommentar tofögen"
 
-#: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:278
-#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:225
+#: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:289
+#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:257
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:425
 #, fuzzy, kde-format
 #| msgid "Script name already used \"%1\"."
 msgid "Script contains unsupported feature \"%1\""
 msgstr "Skriptnaam al in Bruuk: \"%1\""
 
-#: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:414
+#: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:425
 #, kde-format
 msgid "We detected a loop if in a loop if. It's not supported"
 msgstr "\"loop if\" binnen en Slööp warrt nich ünnerstütt"
 
-#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:29
+#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:34
 #, kde-format
 msgid "Unknown tag \"%1\" during parsing condition \"%2\""
 msgstr "Nich begäng Slötelwoort \"%1\" funnen bi't Inlesen vun Bedingen \"%2\""
 
-#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:39
+#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:44
 #, kde-format
 msgid ""
 "Too many argument found for \"%1\", max value is %2, number of value found "
@@ -1445,7 +1484,7 @@ msgstr ""
 "To vele Argumenten funnen för \"%1\", de Hööchsttall is %2, Tall vun funnen "
 "Weerten is %3 för %4"
 
-#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:44
+#: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:49
 #, kde-format
 msgid "An unknown tag value \"%1\" was found during parsing condition \"%2\"."
 msgstr ""
@@ -1558,7 +1597,7 @@ msgctxt "@label:textbox"
 msgid "Item:"
 msgstr "Indrag:"
 
-#: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvironment.cpp:92
+#: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvironment.cpp:93
 #, kde-format
 msgid ""
 "The environment test retrieves the item of environment information specified "
@@ -1651,7 +1690,7 @@ msgctxt "@label:textbox"
 msgid "With value:"
 msgstr "Mit Weert:"
 
-#: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:79
+#: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:77
 #, kde-format
 msgid ""
 "The \"header\" test evaluates to true if the value of any of the named "
@@ -1746,7 +1785,7 @@ msgctxt "@label:textbox"
 msgid "Annotation:"
 msgstr "Anmarken:"
 
-#: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:83
+#: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:84
 #, kde-format
 msgid ""
 "The \"metadataexists\" test is true if all of the annotations listed in the "
@@ -2102,32 +2141,55 @@ msgstr "MB"
 msgid "GiB"
 msgstr "GB"
 
-#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:58
+#: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
+#, kde-format
+msgid "The size %1 is too big for \"%2\""
+msgstr ""
+
+#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, fuzzy, kde-format
 #| msgid "Please select an condition."
 msgctxt "@label:textbox"
 msgid "Please select a condition."
 msgstr "Bitte en Bedingen utsöken."
 
-#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:32
+#: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
+#, fuzzy, kde-format
+#| msgid "not is"
+msgctxt "@option:check Negate the condition"
+msgid "not"
+msgstr "is nich"
+
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:33
 #, kde-format
 msgid "Sieve Script"
 msgstr "Sieve-Skript"
 
-#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:140
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:74
+#, kde-format
+msgid ""
+"The graphical mode cannot show this script without changing what it does."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
+#, kde-format
+msgid "The graphical mode cannot keep all the comments of this script."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
 msgid "Error during importing script. Do you want to switch to text mode?"
 msgstr ""
 "Fehler bi't Importeren vun't Skript. Wullt Du na den Textbedrief wesseln?"
 
-#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:142
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:152
 #, fuzzy, kde-format
 #| msgid "Switch in text mode"
 msgctxt "@action:button"
 msgid "Switch to Text Mode"
 msgstr "Na Textbedrief wesseln"
 
-#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:143
+#: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:153
 #, kde-format
 msgctxt "@action:button"
 msgid "Do Not Switch"
@@ -2151,7 +2213,7 @@ msgstr ""
 "Parten, vun nerrn na baven, un bruukt dor de Anwiesen binnen den angeven "
 "Block för."
 
-#: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:92
+#: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:94
 #, kde-format
 msgid "Unknown tagValue \"%1\" during loading loop \"for\""
 msgstr "Nich begäng Betekerweert \"%1\"  binnen \"for\"-Slööp"
@@ -2175,12 +2237,13 @@ msgctxt "@option:check"
 msgid "Set value to:"
 msgstr "Weert setten op:"
 
-#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:132
+#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:134
+#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:326
 #, kde-format
 msgid "Unknown tag \"%1\" during loading of variables."
 msgstr "Nich begäng Beteker \"%1\"  binnen Variabeln."
 
-#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:182
+#: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:185
 #, kde-format
 msgid ""
 "A variable has global scope in all scripts that have declared it with the "
@@ -2208,14 +2271,14 @@ msgstr "globaal"
 msgid "Unknown location type \"%1\" during parsing includes"
 msgstr "Nich begäng Steedtyp \"%1\" bi't Inlesen vun Insluten funnen"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:131
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:132
 #, fuzzy, kde-format
 #| msgid "Include:"
 msgctxt "@label:textbox"
 msgid "Include:"
 msgstr "Insluten:"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:137
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:138
 #: ksieveui/templates/sievetemplateeditdialog.cpp:57
 #, fuzzy, kde-format
 #| msgid "Name:"
@@ -2223,21 +2286,21 @@ msgctxt "@label:textbox"
 msgid "Name:"
 msgstr "Naam:"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:146
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:147
 #, fuzzy, kde-format
 #| msgid "Optional"
 msgctxt "@option:check"
 msgid "Optional"
 msgstr "Köörwies"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:150
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:151
 #, fuzzy, kde-format
 #| msgid "Once"
 msgctxt "@option:check"
 msgid "Once"
 msgstr "Eenmaal"
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:222
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:223
 #, kde-format
 msgid ""
 "The \"include\" command takes an optional \"location\" parameter, an "
@@ -2249,7 +2312,7 @@ msgstr ""
 "un \":optional\" un en Tekenkeed as Argument, de dat Skript angifft, dat Du "
 "an disse Steed insluten wullt."
 
-#: ksieveui/autocreatescripts/sieveincludewidget.cpp:343
+#: ksieveui/autocreatescripts/sieveincludewidget.cpp:344
 #, kde-format
 msgid "We can not add more includes elements."
 msgstr "Mehr Insluten-Elementen laat sik nich tofögen."
@@ -2309,87 +2372,87 @@ msgctxt "@title:window"
 msgid "Description"
 msgstr "Beschrieven"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:133
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:129
 #, kde-format
 msgctxt "Move selected filter up."
 msgid "Up"
 msgstr "Rop"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:134
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:130
 #, kde-format
 msgctxt "Move selected filter down."
 msgid "Down"
 msgstr "Daal"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:135
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:131
 #, kde-format
 msgctxt "Move selected filter to the top."
 msgid "Top"
 msgstr "Baven"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:136
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:132
 #, kde-format
 msgctxt "Move selected filter to the bottom."
 msgid "Bottom"
 msgstr "Nerrn"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:148
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:144
 #, fuzzy, kde-format
 #| msgid "New Script"
 msgctxt "@info:tooltip"
 msgid "New Script"
 msgstr "Nieg Skript"
+
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:150
+#, fuzzy, kde-format
+#| msgid "Delete Script"
+msgctxt "@info:tooltip"
+msgid "Delete Script"
+msgstr "Skript wegdoon"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:154
 #, fuzzy, kde-format
-#| msgid "Delete Script"
-msgctxt "@info:tooltip"
-msgid "Delete Script"
-msgstr "Skript wegdoon"
-
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:158
-#, fuzzy, kde-format
 #| msgid "Save Script"
 msgctxt "@info:tooltip"
 msgid "Rename Script"
 msgstr "Skript sekern"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:164
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:160
 #, fuzzy, kde-format
 #| msgid "Edit description..."
 msgctxt "@info:tooltip"
 msgid "Edit Script Description"
 msgstr "Beschrieven bewerken..."
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:193
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:189
 #, fuzzy, kde-format
 #| msgid "New Script"
 msgctxt "@action:inmenu"
 msgid "New Script"
 msgstr "Nieg Skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:198
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:194
 #, fuzzy, kde-format
 #| msgid "Save Script"
 msgctxt "@action:inmenu"
 msgid "Rename Script"
 msgstr "Skript sekern"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:203
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:199
 #, fuzzy, kde-format
 #| msgid "Edit description..."
 msgctxt "@action:inmenu"
 msgid "Edit Script Description"
 msgstr "Beschrieven bewerken..."
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:208
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:204
 #, fuzzy, kde-format
 #| msgid "Delete Script"
 msgctxt "@action:inmenu"
 msgid "Delete Script"
 msgstr "Skript wegdoon"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:258
 #: ksieveui/widgets/managesievewidget.cpp:261
 #: ksieveui/widgets/managesievewidget.cpp:268
 #: ksieveui/widgets/managesievewidget.cpp:278
@@ -2399,43 +2462,53 @@ msgctxt "@title:window"
 msgid "New Script"
 msgstr "Nieg Skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:262
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:258
 #, fuzzy, kde-format
 #| msgid "New Script"
 msgid "New script name:"
 msgstr "Nieg Skript"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:274
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:270
 #, kde-format
 msgid "Do you want to delete \"%1\" script?"
 msgstr "Wullt Du dat Skript \"%1\" wegdoon?"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:275
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:271
 #, fuzzy, kde-format
 #| msgid "Delete Script"
 msgctxt "@title:window"
 msgid "Delete Script"
 msgstr "Skript wegdoon"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:295
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:291
 #, fuzzy, kde-format
 #| msgid "Save Script"
 msgctxt "@title:window"
 msgid "Rename Script"
 msgstr "Skript sekern"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:295
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:291
 #, fuzzy, kde-format
 #| msgid "Please enter a name for the new Sieve script:"
 msgid "New name for the script:"
 msgstr "Giff bitte en Naam för dat Sieve-Skript in:"
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:484
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
+#, kde-format
+msgid "A \";\" is missing after \"require\"."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
+#, kde-format
+msgid "Only one rule is supported in a \"foreverypart\" loop."
+msgstr ""
+
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
 msgid "forEveryPart is not supported by your server"
 msgstr "\"foreverypart\" ünnerstütt Dien Server nich."
 
-#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:588
+#: ksieveui/autocreatescripts/sievescriptlistbox.cpp:681
 #, kde-format
 msgid "Script part %1"
 msgstr "Skriptdeel %1"
@@ -2554,18 +2627,18 @@ msgid ""
 "\n"
 msgstr ""
 
-#: ksieveui/debug/sievedebugdialog.cpp:110
+#: ksieveui/debug/sievedebugdialog.cpp:109
 #, fuzzy, kde-format
 #| msgid "Collecting data for account '%1'...\n"
 msgid "Collecting data for account '%1'…\n"
 msgstr "Daten över Konto \"%1\" warrt sammelt...\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:111
+#: ksieveui/debug/sievedebugdialog.cpp:110
 #, kde-format
 msgid "------------------------------------------------------------\n"
 msgstr "------------------------------------------------------------\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:125
+#: ksieveui/debug/sievedebugdialog.cpp:124
 #, kde-format
 msgid ""
 "(Account does not support Sieve)\n"
@@ -2574,12 +2647,12 @@ msgstr ""
 "(Konto ünnerstütt Sieve nich)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:156
+#: ksieveui/debug/sievedebugdialog.cpp:157
 #, kde-format
 msgid "Contents of script '%1':\n"
 msgstr "Inholt vun dat Skript \"%1\":\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:187
+#: ksieveui/debug/sievedebugdialog.cpp:188
 #, fuzzy, kde-format
 #| msgid ""
 #| "(This script is empty.)\n"
@@ -2591,7 +2664,7 @@ msgstr ""
 "(Skript is leddig.)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:190
+#: ksieveui/debug/sievedebugdialog.cpp:191
 #, kde-format
 msgid ""
 "------------------------------------------------------------\n"
@@ -2604,22 +2677,22 @@ msgstr ""
 "------------------------------------------------------------\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:208
+#: ksieveui/debug/sievedebugdialog.cpp:209
 #, kde-format
 msgid "Sieve capabilities:\n"
 msgstr "Sieve-Könen:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:211
+#: ksieveui/debug/sievedebugdialog.cpp:212
 #, kde-format
 msgid "(No special capabilities available)"
 msgstr "(Keen besünner Könen verföögbor)"
 
-#: ksieveui/debug/sievedebugdialog.cpp:219
+#: ksieveui/debug/sievedebugdialog.cpp:220
 #, kde-format
 msgid "Available Sieve scripts:\n"
 msgstr "Verföögbor Sieve-Skripten:\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:222
+#: ksieveui/debug/sievedebugdialog.cpp:223
 #, kde-format
 msgid ""
 "(No Sieve scripts available on this server)\n"
@@ -2628,7 +2701,7 @@ msgstr ""
 "(Keen Sieve-Skripten op den Server verföögbor)\n"
 "\n"
 
-#: ksieveui/debug/sievedebugdialog.cpp:229
+#: ksieveui/debug/sievedebugdialog.cpp:230
 #, fuzzy, kde-format
 #| msgid ""
 #| "Active script: %1\n"
@@ -2817,33 +2890,46 @@ msgstr "Fehler bi't Laden vun de Siet över %1"
 msgid "Help about: %1"
 msgstr "Hülp to: %1"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:65
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:67
 #, kde-format
 msgid "Sieve Template:"
 msgstr "Sieve-Vörlaag:"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:90
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:92
 #, kde-format
 msgid "Editor"
 msgstr "Editor"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:144
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:146
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Show result from \"check syntax\""
 msgstr ""
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:245
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:247
 #, kde-format
 msgid "Error during parsing"
 msgstr "Fehler bi't Inlesen"
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:275
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:290
+#, kde-format
+msgid ""
+"The selected rule cannot be fully edited graphically. Some parts can be lost."
+msgstr ""
+
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:291
+#, fuzzy, kde-format
+#| msgid "Edit"
+msgctxt "@title:window"
+msgid "Edit Rule"
+msgstr "Bewerken"
+
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:318
 #, kde-format
 msgid "Selected text is not a full sieve script"
 msgstr ""
 
-#: ksieveui/editor/sieveeditortextmodewidget.cpp:275
+#: ksieveui/editor/sieveeditortextmodewidget.cpp:318
 #, fuzzy, kde-format
 #| msgid "Sieve Parsing Error"
 msgctxt "@title:window"
@@ -3062,67 +3148,67 @@ msgctxt "@title:window"
 msgid "Save Web Page"
 msgstr ""
 
-#: ksieveui/managesievescriptsdialog.cpp:68
+#: ksieveui/managesievescriptsdialog.cpp:70
 #, fuzzy, kde-format
 #| msgid "Manage Sieve Scripts"
 msgctxt "@title:window"
 msgid "Manage Sieve Scripts"
 msgstr "Sieve-Skripten plegen"
 
-#: ksieveui/managesievescriptsdialog.cpp:90
+#: ksieveui/managesievescriptsdialog.cpp:92
 #, kde-format
 msgctxt "create a new sieve script"
 msgid "New…"
 msgstr ""
 
-#: ksieveui/managesievescriptsdialog.cpp:94
+#: ksieveui/managesievescriptsdialog.cpp:96
 #, fuzzy, kde-format
 #| msgid "Edit"
 msgctxt "@action:button"
 msgid "Edit…"
 msgstr "Bewerken"
 
-#: ksieveui/managesievescriptsdialog.cpp:98
+#: ksieveui/managesievescriptsdialog.cpp:100
 #, fuzzy, kde-format
 #| msgid "Delete"
 msgctxt "@action:button"
 msgid "Delete"
 msgstr "Wegdoon"
 
-#: ksieveui/managesievescriptsdialog.cpp:102
+#: ksieveui/managesievescriptsdialog.cpp:104
 #, fuzzy, kde-format
 #| msgid "Deactivate"
 msgctxt "@action:button"
 msgid "Deactivate"
 msgstr "Utmaken"
 
-#: ksieveui/managesievescriptsdialog.cpp:183
-#: ksieveui/managesievescriptsdialog.cpp:275
-#: ksieveui/widgets/managesievewidget.cpp:530
+#: ksieveui/managesievescriptsdialog.cpp:196
+#: ksieveui/managesievescriptsdialog.cpp:292
+#: ksieveui/widgets/managesievewidget.cpp:545
 #, fuzzy, kde-format
 #| msgid "Sieve Error"
 msgctxt "@title:window"
 msgid "Sieve Error"
 msgstr "Sieve-Fehler"
 
-#: ksieveui/managesievescriptsdialog.cpp:219
+#: ksieveui/managesievescriptsdialog.cpp:232
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
 msgstr ""
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:285
 #, kde-format
 msgid "The Sieve script was successfully uploaded."
 msgstr "Dat Sieve-Skript wöör mit Spood hoochlaadt."
 
-#: ksieveui/managesievescriptsdialog.cpp:265
+#: ksieveui/managesievescriptsdialog.cpp:285
 #, fuzzy, kde-format
 #| msgid "Sieve Script Upload"
 msgctxt "@title:window"
 msgid "Sieve Script Upload"
 msgstr "Sieve-Skript hoochladen"
 
-#: ksieveui/managesievescriptsdialog.cpp:272
+#: ksieveui/managesievescriptsdialog.cpp:289
 #, fuzzy, kde-format
 #| msgid ""
 #| "Sieve operation failed.\n"
@@ -3406,7 +3492,7 @@ msgctxt "@action:button"
 msgid "Do Not Cancel"
 msgstr ""
 
-#: ksieveui/vacation/multiimapvacationdialog.cpp:108
+#: ksieveui/vacation/multiimapvacationdialog.cpp:106
 #, fuzzy, kde-format
 #| msgid ""
 #| "KMail's Out of Office Reply functionality relies on server-side "
@@ -3442,54 +3528,54 @@ msgctxt "@label:textbox"
 msgid "&Subject of the vacation mail:"
 msgstr ""
 
-#: ksieveui/vacation/vacationeditwidget.cpp:113
+#: ksieveui/vacation/vacationeditwidget.cpp:114
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Start date:"
 msgstr ""
 
-#: ksieveui/vacation/vacationeditwidget.cpp:143
+#: ksieveui/vacation/vacationeditwidget.cpp:144
 #, kde-format
 msgctxt "@label:textbox"
 msgid "End date:"
 msgstr ""
 
-#: ksieveui/vacation/vacationeditwidget.cpp:166
-#: ksieveui/vacation/vacationeditwidget.cpp:312
+#: ksieveui/vacation/vacationeditwidget.cpp:167
+#: ksieveui/vacation/vacationeditwidget.cpp:313
 #, kde-format
 msgid " day"
 msgid_plural " days"
 msgstr[0] " Dag"
 msgstr[1] " Daag"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:168
+#: ksieveui/vacation/vacationeditwidget.cpp:169
 #, fuzzy, kde-format
 #| msgid "&Resend notification only after:"
 msgctxt "@label:textbox"
 msgid "&Resend notification only after:"
 msgstr "Bescheed eerst &nochmaal loosstüern na:"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:181
+#: ksieveui/vacation/vacationeditwidget.cpp:182
 #, fuzzy, kde-format
 #| msgid "&Send responses for these addresses:"
 msgctxt "@label:textbox"
 msgid "&Send responses for these addresses:"
 msgstr "Antwoorden för disse Adre&ssen loosstüern:"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:207
+#: ksieveui/vacation/vacationeditwidget.cpp:208
 #, kde-format
 msgctxt "@label:textbox"
 msgid "&Action for incoming mails:"
 msgstr ""
 
-#: ksieveui/vacation/vacationeditwidget.cpp:215
+#: ksieveui/vacation/vacationeditwidget.cpp:216
 #, fuzzy, kde-format
 #| msgid "Do not send vacation replies to spam messages"
 msgctxt "@option:check"
 msgid "Do not send vacation replies to spam messages"
 msgstr "Keen Oorlööf-Bescheden as Antwoort op Warven loosstüern"
 
-#: ksieveui/vacation/vacationeditwidget.cpp:223
+#: ksieveui/vacation/vacationeditwidget.cpp:224
 #, fuzzy, kde-format
 #| msgid "Only react to mail coming from domain"
 msgctxt "@option:check"
@@ -3624,41 +3710,45 @@ msgid "Empty name is not a valid name"
 msgstr ""
 
 #: ksieveui/widgets/managesievewidget.cpp:268
+#: ksieveui/widgets/managesievewidget.cpp:459
 #, kde-format
 msgid "You cannot use protected name."
 msgstr "Du kannst keen schuult Naam bruken."
 
 #: ksieveui/widgets/managesievewidget.cpp:278
+#: ksieveui/widgets/managesievewidget.cpp:466
 #, kde-format
 msgid "Script name already used \"%1\"."
 msgstr "Skriptnaam al in Bruuk: \"%1\""
 
-#: ksieveui/widgets/managesievewidget.cpp:447
-#: ksieveui/widgets/managesievewidget.cpp:474
+#: ksieveui/widgets/managesievewidget.cpp:449
+#: ksieveui/widgets/managesievewidget.cpp:459
+#: ksieveui/widgets/managesievewidget.cpp:466
+#: ksieveui/widgets/managesievewidget.cpp:489
 #, fuzzy, kde-format
 #| msgid "Save Script"
 msgid "Rename Script"
 msgstr "Skript sekern"
 
-#: ksieveui/widgets/managesievewidget.cpp:447
+#: ksieveui/widgets/managesievewidget.cpp:449
 #, fuzzy, kde-format
 #| msgid "Script name:"
 msgid "Script Name:"
 msgstr "Skriptnaam:"
 
-#: ksieveui/widgets/managesievewidget.cpp:509
+#: ksieveui/widgets/managesievewidget.cpp:524
 #, kde-format
 msgid "Really delete script \"%1\" from the server?"
 msgstr "Wullt Du dat Skript \"%1\" redig vun den Server wegdoon?"
 
-#: ksieveui/widgets/managesievewidget.cpp:510
+#: ksieveui/widgets/managesievewidget.cpp:525
 #, fuzzy, kde-format
 #| msgid "Delete Sieve Script Confirmation"
 msgctxt "@title:window"
 msgid "Delete Sieve Script Confirmation"
 msgstr "Wegdoon vun Sieve-Skript beglöven"
 
-#: ksieveui/widgets/managesievewidget.cpp:527
+#: ksieveui/widgets/managesievewidget.cpp:542
 #, fuzzy, kde-format
 #| msgid ""
 #| "Sieve operation failed.\n"
@@ -3673,7 +3763,7 @@ msgstr ""
 "De Server anter:\n"
 "%1"
 
-#: ksieveui/widgets/managesievewidget.cpp:579
+#: ksieveui/widgets/managesievewidget.cpp:594
 #, kde-format
 msgid "Failed to fetch the list of scripts"
 msgstr "Halen vun de Skript-List fehlslaan"
