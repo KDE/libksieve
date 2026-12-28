@@ -11,9 +11,9 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:05+0000\n"
-"PO-Revision-Date: 2026-12-25 14:22+0200\n"
+"PO-Revision-Date: 2026-12-27 16:24+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
-"Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
+"Language-Team: Ukrainian <kde-i18n-uk@kde.org>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -66,10 +66,9 @@ msgstr ""
 "шифрування."
 
 #: kmanagesieve/session.cpp:334
-#, fuzzy, kde-format
-#| msgid "The server did not respond in time."
+#, kde-format
 msgid "The server does not support checking scripts."
-msgstr "Сервер не надав вчасної відповіді."
+msgstr "На сервері не передбачено підтримки перевірки скриптів."
 
 #: kmanagesieve/session.cpp:397
 #, kde-format
@@ -589,7 +588,7 @@ msgstr "Створення фільтра"
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
 #, kde-format
 msgid "The number %1 is too big for \"%2\""
-msgstr ""
+msgstr "Число %1 є надто великим для «%2»"
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
@@ -826,9 +825,7 @@ msgid "Delete header"
 msgstr "Вилучити заголовок"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "value:"
+#, kde-format
 msgctxt "@option:check"
 msgid "value:"
 msgstr "значення:"
@@ -840,6 +837,8 @@ msgid ""
 "If unchecked, all the headers with this name are deleted, whatever their "
 "value."
 msgstr ""
+"Якщо не позначено, усі заголовки з цією назвою буде вилучено, яким би не "
+"було їхнє значення."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
@@ -920,11 +919,10 @@ msgid "Number of characters:"
 msgstr "Кількість символів:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
-#, fuzzy, kde-format
-#| msgid "all"
+#, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
-msgstr "все"
+msgstr "Все"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, kde-format
@@ -1234,12 +1232,10 @@ msgid "day:"
 msgstr "день:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Default template"
+#, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr "Типовий шаблон"
+msgstr "Типовий"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
@@ -2107,7 +2103,7 @@ msgstr "ГіБ"
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
 #, kde-format
 msgid "The size %1 is too big for \"%2\""
-msgstr ""
+msgstr "Розмір %1 є надто великим для «%2»"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
@@ -2116,11 +2112,10 @@ msgid "Please select a condition."
 msgstr "Будь ласка, виберіть умову."
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
-#, fuzzy, kde-format
-#| msgid "not is"
+#, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
-msgstr "не дорівнює"
+msgstr "не"
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:33
 #, kde-format
@@ -2132,11 +2127,14 @@ msgstr "Скрипт фільтрування"
 msgid ""
 "The graphical mode cannot show this script without changing what it does."
 msgstr ""
+"Цей скрипт не може бути показано у графічному режимі без зміни його "
+"функціональних можливостей."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
 #, kde-format
 msgid "The graphical mode cannot keep all the comments of this script."
 msgstr ""
+"У графічному режимі не може бути збережено усі коментарі до цього скрипту."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
@@ -2433,12 +2431,12 @@ msgstr "Нова назва скрипту:"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
 #, kde-format
 msgid "A \";\" is missing after \"require\"."
-msgstr ""
+msgstr "Пропущено «;» після «require»."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
 #, kde-format
 msgid "Only one rule is supported in a \"foreverypart\" loop."
-msgstr ""
+msgstr "У циклі «foreverypart» передбачено підтримку лише одного правила."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
@@ -2814,11 +2812,11 @@ msgstr "Помилка під час обробки"
 msgid ""
 "The selected rule cannot be fully edited graphically. Some parts can be lost."
 msgstr ""
+"Вибране правило не можна повністю редагувати у графічному режимі. Деякі "
+"частини може бути втрачено."
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Edit Rule"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
 msgstr "Змінити правило"

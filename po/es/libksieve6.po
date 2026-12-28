@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: libksieve6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:05+0000\n"
-"PO-Revision-Date: 2026-12-11 17:01+0100\n"
+"PO-Revision-Date: 2026-12-27 19:07+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -25,17 +25,17 @@ msgstr ""
 #: kmanagesieve/session.cpp:134
 #, kde-format
 msgid "The server did not respond in time."
-msgstr ""
+msgstr "El servidor no ha respondido a tiempo."
 
 #: kmanagesieve/session.cpp:154
 #, kde-format
 msgid "The connection to the Sieve server was lost."
-msgstr ""
+msgstr "Se ha perdido la conexión con el servidor Sieve."
 
 #: kmanagesieve/session.cpp:178
 #, kde-format
 msgid "The server closed the connection: %1"
-msgstr ""
+msgstr "El servidor ha cerrado la conexión: %1"
 
 #: kmanagesieve/session.cpp:191
 #, kde-format
@@ -50,7 +50,7 @@ msgstr "Solicitado cifrado TLS, pero no reconocido por el servidor."
 #: kmanagesieve/session.cpp:222
 #, kde-format
 msgid "The server refused the connection: %1"
-msgstr ""
+msgstr "El servidor ha rechazado la conexión: %1"
 
 #: kmanagesieve/session.cpp:251
 #, kde-format
@@ -64,12 +64,12 @@ msgstr ""
 #: kmanagesieve/session.cpp:334
 #, kde-format
 msgid "The server does not support checking scripts."
-msgstr ""
+msgstr "El servidor no permite comprobar guiones."
 
 #: kmanagesieve/session.cpp:397
 #, kde-format
 msgid "No username or password was provided."
-msgstr ""
+msgstr "No se ha proporcionado el usuario o la contraseña."
 
 #: kmanagesieve/session.cpp:434
 #, kde-format
@@ -77,18 +77,20 @@ msgid ""
 "The identity of the server could not be verified:\n"
 "%1"
 msgstr ""
+"No se ha podido verificar la identidad del servidor:\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:205
 #, kde-format
 msgid "The server sent an invalid response."
-msgstr ""
+msgstr "El servidor ha enviado una respuesta no válida."
 
 #: kmanagesieve/sessionthread.cpp:259
 #, kde-format
 msgid ""
 "Could not authenticate with the server.\n"
 "%1"
-msgstr ""
+msgstr "No se ha podido autenticar con el servidor.n %1"
 
 #: kmanagesieve/sessionthread.cpp:332
 #, kde-format
@@ -106,7 +108,7 @@ msgstr ""
 #: kmanagesieve/sessionthread.cpp:469
 #, kde-format
 msgid "The TLS negotiation with the server failed."
-msgstr ""
+msgstr "La negociación TLS con el servidor ha fallado."
 
 #: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
@@ -592,7 +594,7 @@ msgstr "Crear filtro sieve"
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
 #, kde-format
 msgid "The number %1 is too big for \"%2\""
-msgstr ""
+msgstr "El número %1 es demasiado grande para «%2»"
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
@@ -834,9 +836,7 @@ msgid "Delete header"
 msgstr "Borrar cabecera"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "value:"
+#, kde-format
 msgctxt "@option:check"
 msgid "value:"
 msgstr "valor:"
@@ -848,6 +848,8 @@ msgid ""
 "If unchecked, all the headers with this name are deleted, whatever their "
 "value."
 msgstr ""
+"Si no está marcado, se borran todas las cabeceras con este nombre, sin tener "
+"en cuenta su valor."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
@@ -926,11 +928,10 @@ msgid "Number of characters:"
 msgstr "Número de caracteres:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
-#, fuzzy, kde-format
-#| msgid "all"
+#, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
-msgstr "todo"
+msgstr "Todos"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, kde-format
@@ -1243,12 +1244,10 @@ msgid "day:"
 msgstr "día:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Default template"
+#, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr "Plantilla predeterminada"
+msgstr "Predeterminado"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
@@ -2118,7 +2117,7 @@ msgstr "GiB"
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
 #, kde-format
 msgid "The size %1 is too big for \"%2\""
-msgstr ""
+msgstr "El tamaño %1 es demasiado grande para «%2»"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
@@ -2127,11 +2126,10 @@ msgid "Please select a condition."
 msgstr "Seleccione una condición."
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
-#, fuzzy, kde-format
-#| msgid "not is"
+#, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
-msgstr "no es"
+msgstr "no"
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:33
 #, kde-format
@@ -2142,12 +2140,13 @@ msgstr "Guion Sieve"
 #, kde-format
 msgid ""
 "The graphical mode cannot show this script without changing what it does."
-msgstr ""
+msgstr "El modo gráfico no puede mostrar este guion sin cambiar lo que hace."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
 #, kde-format
 msgid "The graphical mode cannot keep all the comments of this script."
 msgstr ""
+"El modo gráfico no puede conservar todos los comentarios de este guion."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
@@ -2444,12 +2443,12 @@ msgstr "Nuevo nombre para el guion:"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
 #, kde-format
 msgid "A \";\" is missing after \"require\"."
-msgstr ""
+msgstr "Falta una «;» tras «require»."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
 #, kde-format
 msgid "Only one rule is supported in a \"foreverypart\" loop."
-msgstr ""
+msgstr "Solo se puede usar una regla en un bucle «foreverypart»."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
@@ -2825,11 +2824,11 @@ msgstr "Error durante el análisis"
 msgid ""
 "The selected rule cannot be fully edited graphically. Some parts can be lost."
 msgstr ""
+"La regla seleccionada no se puede editar completamente de forma gráfica. Se "
+"pueden perder algunas partes."
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Edit Rule"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
 msgstr "Editar regla"
@@ -3138,8 +3137,7 @@ msgid "&Start TLS nonetheless"
 msgstr "&Iniciar TLS en cualquier caso"
 
 #: ksieveui/sessionuiproxy.cpp:48
-#, fuzzy, kde-format
-#| msgid "Sieve Authentication Details"
+#, kde-format
 msgctxt "@title:window"
 msgid "Sieve Authentication Details"
 msgstr "Detalles de autenticación Sieve"

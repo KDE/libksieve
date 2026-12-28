@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:05+0000\n"
-"PO-Revision-Date: 2026-12-24 07:26+0100\n"
+"PO-Revision-Date: 2026-12-27 08:35+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -63,10 +63,9 @@ msgstr ""
 "onemogočite TLS."
 
 #: kmanagesieve/session.cpp:334
-#, fuzzy, kde-format
-#| msgid "The server did not respond in time."
+#, kde-format
 msgid "The server does not support checking scripts."
-msgstr "Strežnik se ni pravočasno odzval."
+msgstr "Strežnik ne podpira preverjanja skript."
 
 #: kmanagesieve/session.cpp:397
 #, kde-format
@@ -601,7 +600,7 @@ msgstr "Ustvari filter Sieve"
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
 #, kde-format
 msgid "The number %1 is too big for \"%2\""
-msgstr ""
+msgstr "Število %1 je preveliko za \"%2\""
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
@@ -838,9 +837,7 @@ msgid "Delete header"
 msgstr "Izbriši glavo"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "value:"
+#, kde-format
 msgctxt "@option:check"
 msgid "value:"
 msgstr "vrednost:"
@@ -852,6 +849,8 @@ msgid ""
 "If unchecked, all the headers with this name are deleted, whatever their "
 "value."
 msgstr ""
+"Če možnost ni označena, se izbrišejo vse glave s tem imenom, ne glede na "
+"njihovo vrednost."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
@@ -929,11 +928,10 @@ msgid "Number of characters:"
 msgstr "Število znakov:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
-#, fuzzy, kde-format
-#| msgid "all"
+#, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
-msgstr "vse"
+msgstr "Vse"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, kde-format
@@ -1238,12 +1236,10 @@ msgid "day:"
 msgstr "dan:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Default template"
+#, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr "Privzeta predloga"
+msgstr "Privzeto"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
@@ -2103,7 +2099,7 @@ msgstr "GiB"
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
 #, kde-format
 msgid "The size %1 is too big for \"%2\""
-msgstr ""
+msgstr "Velikost %1 je prevelika za \"%2\""
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
@@ -2112,8 +2108,7 @@ msgid "Please select a condition."
 msgstr "Prosimo, izberite pogoj."
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
-#, fuzzy, kde-format
-#| msgid "not is"
+#, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
 msgstr "ni"
@@ -2128,11 +2123,13 @@ msgstr "Skript Sieve"
 msgid ""
 "The graphical mode cannot show this script without changing what it does."
 msgstr ""
+"Grafični način ne more prikazati te skripte, ne da bi pri tem spremenil "
+"njeno delovanje."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
 #, kde-format
 msgid "The graphical mode cannot keep all the comments of this script."
-msgstr ""
+msgstr "Grafični način ne more ohraniti vseh komentarjev v tem skriptu."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
@@ -2427,12 +2424,12 @@ msgstr "Novo ime skripta:"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
 #, kde-format
 msgid "A \";\" is missing after \"require\"."
-msgstr ""
+msgstr "Za \"require\" manjka \";\"."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
 #, kde-format
 msgid "Only one rule is supported in a \"foreverypart\" loop."
-msgstr ""
+msgstr "V zanki \"foreverypart\" je podprto samo eno pravilo."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
@@ -2807,11 +2804,11 @@ msgstr "Napaka med razčlenjevanjem"
 msgid ""
 "The selected rule cannot be fully edited graphically. Some parts can be lost."
 msgstr ""
+"Izbranega pravila ni mogoče v celoti grafično urejati. Nekateri deli se "
+"lahko izgubijo."
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Edit Rule"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
 msgstr "Uredi pravilo"

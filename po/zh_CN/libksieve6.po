@@ -754,11 +754,10 @@ msgid "Delete header"
 msgstr "删除头部"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
-#, fuzzy, kde-format
-#| msgid "Value"
+#, kde-format
 msgctxt "@option:check"
 msgid "value:"
-msgstr "价值"
+msgstr ""
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:54
 #, kde-format
@@ -839,11 +838,10 @@ msgid "Number of characters:"
 msgstr ""
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
-#, fuzzy, kde-format
-#| msgid "all"
+#, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
-msgstr "全部"
+msgstr ""
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, kde-format
@@ -1122,12 +1120,10 @@ msgid "day:"
 msgstr ""
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Default template"
+#, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr "默认模板"
+msgstr ""
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
@@ -1947,11 +1943,10 @@ msgid "Please select a condition."
 msgstr ""
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
-#, fuzzy, kde-format
-#| msgid "not is"
+#, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
-msgstr "不是"
+msgstr ""
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:33
 #, kde-format
@@ -2619,12 +2614,10 @@ msgid ""
 msgstr ""
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@title:menu"
-#| msgid "Edit"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
-msgstr "编辑"
+msgstr ""
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:318
 #, kde-format

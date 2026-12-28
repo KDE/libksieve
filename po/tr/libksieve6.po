@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:05+0000\n"
-"PO-Revision-Date: 2026-12-24 17:28+0300\n"
+"PO-Revision-Date: 2026-12-27 17:23+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -63,10 +63,9 @@ msgstr ""
 "istiyorsanız TLS’yi kapatın."
 
 #: kmanagesieve/session.cpp:334
-#, fuzzy, kde-format
-#| msgid "The server did not respond in time."
+#, kde-format
 msgid "The server does not support checking scripts."
-msgstr "Sunucu, zamanında yanıt vermedi."
+msgstr "Sunucu, denetim betiklerini desteklemiyor."
 
 #: kmanagesieve/session.cpp:397
 #, kde-format
@@ -585,7 +584,7 @@ msgstr "Sieve Süzgeci Oluştur"
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
 #, kde-format
 msgid "The number %1 is too big for \"%2\""
-msgstr ""
+msgstr "%1 sayısı, “%2” için pek büyük"
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
@@ -819,9 +818,7 @@ msgid "Delete header"
 msgstr "Üst Bilgiyi Sil"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "value:"
+#, kde-format
 msgctxt "@option:check"
 msgid "value:"
 msgstr "Değer:"
@@ -833,6 +830,8 @@ msgid ""
 "If unchecked, all the headers with this name are deleted, whatever their "
 "value."
 msgstr ""
+"İşareti kaldırılırsa değerleri ne olursa olsun bu ada iye tüm üst bilgiler "
+"silinecektir."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
@@ -909,11 +908,10 @@ msgid "Number of characters:"
 msgstr "Karakter sayısı:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
-#, fuzzy, kde-format
-#| msgid "all"
+#, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
-msgstr "tümü"
+msgstr "Tümü"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, kde-format
@@ -1220,12 +1218,10 @@ msgid "day:"
 msgstr "Gün:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Default template"
+#, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr "Varsayılan şablon"
+msgstr "Varsayılan"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
@@ -2083,7 +2079,7 @@ msgstr "GiB"
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
 #, kde-format
 msgid "The size %1 is too big for \"%2\""
-msgstr ""
+msgstr "%1 boyutu, “%2” için pek büyük"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
@@ -2092,11 +2088,10 @@ msgid "Please select a condition."
 msgstr "Lütfen bir koşul seçin."
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
-#, fuzzy, kde-format
-#| msgid "not is"
+#, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
-msgstr "şu değil:"
+msgstr "değil"
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:33
 #, kde-format
@@ -2107,12 +2102,12 @@ msgstr "Sieve Betiği"
 #, kde-format
 msgid ""
 "The graphical mode cannot show this script without changing what it does."
-msgstr ""
+msgstr "Grafiksel kip, ne yaptığını değiştirmeden bu betiği gösteremez."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
 #, kde-format
 msgid "The graphical mode cannot keep all the comments of this script."
-msgstr ""
+msgstr "Grafiksel kip, bu betiğin tüm yorumlarını tutamaz."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
@@ -2405,12 +2400,12 @@ msgstr "Betik için yeni ad:"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
 #, kde-format
 msgid "A \";\" is missing after \"require\"."
-msgstr ""
+msgstr "“require” sonrası bir “;” eksik."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
 #, kde-format
 msgid "Only one rule is supported in a \"foreverypart\" loop."
-msgstr ""
+msgstr "Bir “foreverypart” döngüsünde, yalnızca bir kural desteklenir."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
@@ -2786,11 +2781,11 @@ msgstr "Ayrıştırma sırasında hata"
 msgid ""
 "The selected rule cannot be fully edited graphically. Some parts can be lost."
 msgstr ""
+"Seçili kural grafiksel olarak bütünüyle düzenlenemez. Bazı kısımlar "
+"kaybolabilir."
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Edit Rule"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
 msgstr "Kuralı Düzenle"

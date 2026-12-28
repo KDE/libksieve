@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:05+0000\n"
-"PO-Revision-Date: 2026-12-24 06:47+0100\n"
+"PO-Revision-Date: 2026-12-27 05:48+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -60,10 +60,9 @@ msgstr ""
 "გარეშე გნებავთ."
 
 #: kmanagesieve/session.cpp:334
-#, fuzzy, kde-format
-#| msgid "The server did not respond in time."
+#, kde-format
 msgid "The server does not support checking scripts."
-msgstr "სერვერმა პასუხი დროზე არ გვიპასუხა."
+msgstr "სერვერს სკრიპტების შემოწმების მხარდაჭერა არ აქვს."
 
 #: kmanagesieve/session.cpp:397
 #, kde-format
@@ -581,7 +580,7 @@ msgstr "Sieve-ის ფილტრის შექმნა"
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
 #, kde-format
 msgid "The number %1 is too big for \"%2\""
-msgstr ""
+msgstr "რიცხვი %1 მეტისმეტად დიდია \"%2\"-სთვის"
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
@@ -817,9 +816,7 @@ msgid "Delete header"
 msgstr "თავსართის წაშლა"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "value:"
+#, kde-format
 msgctxt "@option:check"
 msgid "value:"
 msgstr "მნიშვნელობა:"
@@ -831,6 +828,8 @@ msgid ""
 "If unchecked, all the headers with this name are deleted, whatever their "
 "value."
 msgstr ""
+"თუ გამორთულია, ყველა თავსართი ამ სახელით წაიშლება მათი მნიშვნელობის "
+"მიუხედავად."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
@@ -909,8 +908,7 @@ msgid "Number of characters:"
 msgstr "სიმბოლოების რაოდენობა:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
-#, fuzzy, kde-format
-#| msgid "all"
+#, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
 msgstr "ყველა"
@@ -1221,12 +1219,10 @@ msgid "day:"
 msgstr "დღე:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Default template"
+#, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr "ნაგულისხმევი შაბლონი"
+msgstr "ნაგულისხმევი"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
@@ -2092,7 +2088,7 @@ msgstr "გიბ"
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
 #, kde-format
 msgid "The size %1 is too big for \"%2\""
-msgstr ""
+msgstr "%1-ის ზომა მეტისმეტად დიდია \"%2\"-სთვის"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
@@ -2101,11 +2097,10 @@ msgid "Please select a condition."
 msgstr "აირჩიეთ პირობა."
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
-#, fuzzy, kde-format
-#| msgid "not is"
+#, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
-msgstr "არ არის"
+msgstr "არ"
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:33
 #, kde-format
@@ -2117,11 +2112,13 @@ msgstr "Sieve-ის სკრიპტი"
 msgid ""
 "The graphical mode cannot show this script without changing what it does."
 msgstr ""
+"გრაფიკულ რეჟიმს არ შეუძლია ამ სკრიპტის ჩვენება იმის შეუცვლელად თუ რას "
+"აკეთებს ის."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
 #, kde-format
 msgid "The graphical mode cannot keep all the comments of this script."
-msgstr ""
+msgstr "გრაფიკულ რეჟიმს არ შეუძლია, ამ სკრიპტის ყველა კომენტარი შეინარჩუნოს."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
@@ -2416,12 +2413,12 @@ msgstr "ახალი სახელი სკრიპტისთვის:
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
 #, kde-format
 msgid "A \";\" is missing after \"require\"."
-msgstr ""
+msgstr "\"require\"-ს შემდეგ \";\" აკლია."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
 #, kde-format
 msgid "Only one rule is supported in a \"foreverypart\" loop."
-msgstr ""
+msgstr "მარყუჟში \"foreveryparty\", მხოლოდ, ერთი წესია მხარდაჭერილი."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
@@ -2795,11 +2792,11 @@ msgstr "შეცდომა დამუშავებისას"
 msgid ""
 "The selected rule cannot be fully edited graphically. Some parts can be lost."
 msgstr ""
+"არჩეული წესის სრულად გრაფიკული ჩასწორება შეუძლია. შეიძლება, მისი ზოგიერთი "
+"ნაწილი დაიკარგოს."
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Edit Rule"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
 msgstr "წესის ჩასწორება"
