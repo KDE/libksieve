@@ -8,6 +8,7 @@
 #include <QMap>
 #include <QSignalSpy>
 #include <QSslCertificate>
+#include <QSslConfiguration>
 #include <QSslKey>
 #include <QSslSocket>
 #include <QTcpServer>
@@ -155,6 +156,7 @@ class SieveJobTest : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void initTestCase();
     void cleanup();
     void listAndGet();
     void connectionRefused();
@@ -173,6 +175,12 @@ private Q_SLOTS:
     void scriptUrl_data();
     void scriptUrl();
 };
+
+void SieveJobTest::initTestCase()
+{
+    // Load the CA certificates now, as it is slow with ASAN and could make the first connection time out.
+    QSslConfiguration::defaultConfiguration();
+}
 
 void SieveJobTest::cleanup()
 {

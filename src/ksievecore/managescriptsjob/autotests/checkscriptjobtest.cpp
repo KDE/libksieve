@@ -9,6 +9,7 @@
 #include <KManageSieve/SieveJob>
 #include <QHostAddress>
 #include <QSignalSpy>
+#include <QSslConfiguration>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QTest>
@@ -21,6 +22,12 @@ CheckScriptJobTest::CheckScriptJobTest(QObject *parent)
 }
 
 CheckScriptJobTest::~CheckScriptJobTest() = default;
+
+void CheckScriptJobTest::initTestCase()
+{
+    // Load the CA certificates now, as it is slow with ASAN and could make the first connection time out.
+    QSslConfiguration::defaultConfiguration();
+}
 
 void CheckScriptJobTest::canBeStarted()
 {
