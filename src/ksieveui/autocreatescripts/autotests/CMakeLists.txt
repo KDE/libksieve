@@ -37,6 +37,13 @@ endmacro()
 add_sieveeditor_autocreatescripts(selectheadertypecomboboxtest.cpp "../sieveconditions/widgets/selectheadertypecombobox.cpp;../autocreatescriptutil.cpp")
 add_sieveeditor_autocreatescripts(selectheadersdialogtest.cpp "../sieveconditions/widgets/selectheadertypecombobox.cpp;../autocreatescriptutil.cpp")
 add_sieveeditor_autocreatescripts(sieveeditorgraphicalmodewidgettest.cpp "${ksieveui_sieveeditor_autocreatescripts_LIB_SRCS};../../tests/capability.cpp")
+# Slow with ASAN
+set_tests_properties(
+    sieveeditor-autocreatescripts-sieveeditorgraphicalmodewidgettest
+    PROPERTIES
+        TIMEOUT
+            300
+)
 add_sieveeditor_autocreatescripts(sievedatespinboxtest.cpp "")
 add_sieveeditor_autocreatescripts(scriptcompareutiltest.cpp "")
 add_sieveeditor_autocreatescripts(regexpeditorlineedittest.cpp "")
