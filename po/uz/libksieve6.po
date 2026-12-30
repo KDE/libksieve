@@ -107,7 +107,7 @@ msgstr ""
 #: kmanagesieve/sessionthread.cpp:469
 #, kde-format
 msgid "The TLS negotiation with the server failed."
-msgstr "Server bilan TLS keluşuvi amalga oşmadi."
+msgstr "Server bilan TLS kelişuvi amalga oşmadi."
 
 #: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
@@ -726,7 +726,7 @@ msgid ""
 "are treated additively."
 msgstr ""
 "Addflag [IMAP] bayroqlari röyxatiga bayroqlar qöşiş uçun işlatiladi. U avval "
-"örnatilgan bayroqlarni almaştirmaydi. Bu addflag ning bir neçta marta uşraşi "
+"örnatilgan bayroqlarni almaştirmaydi. Bu addflag ning bir neçta marta uçraşi "
 "qöşiş tarzida bajarilişini bildiradi."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:26
@@ -839,12 +839,12 @@ msgid ""
 "header field."
 msgstr ""
 "Standart böyiça, deleteheader amali nomlangan sarlavha maydonining barça "
-"uşraşlarini öçiradi."
+"uçraşlarini öçiradi."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondiscard.cpp:25
 #, kde-format
 msgid "Discard is used to silently throw away the message."
-msgstr "Discard xabarni jimina taşlab yuboriş uçun işlatiladi."
+msgstr "Discard xabarni jimgina taşlab yuboriş uçun işlatiladi."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:24
 #, kde-format
@@ -1125,7 +1125,7 @@ msgid ""
 "only and returns processing control to the script that includes it."
 msgstr ""
 "\"return\" buyruği faqat bevosita qöşilgan skriptni qayta işlaşni töxtatadi "
-"va bošqaruvni uni qöşgan skriptga qaytaradi."
+"va boşqaruvni uni qöşgan skriptga qaytaradi."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetflags.cpp:15
 #, kde-format
@@ -1253,7 +1253,7 @@ msgid ""
 "provide correspondents with notification that the user is away for an "
 "extended period of time and that they should not expect quick responses."
 msgstr ""
-"\"vacation\" amali Unixʼning köp versiyalarida mavjud bölgan vacation "
+"\"vacation\" amali Unixning köp versiyalarida mavjud bölgan vacation "
 "buyruğiga öxşaş taʼtil avtojavob beruvçisini amalga oşiradi. Uning maqsadi "
 "xat yozuvçilarga foydalanuvçi uzoq vaqt davomida yöqligi va tezkor javob "
 "kutmasliklari kerakligi haqida xabar berişdir."
@@ -2071,12 +2071,12 @@ msgstr "Bayt"
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizetypecombobox.cpp:27
 #, kde-format
 msgid "KiB"
-msgstr "Kb"
+msgstr "KiB"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizetypecombobox.cpp:28
 #, kde-format
 msgid "MiB"
-msgstr "Mb"
+msgstr "MiB"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizetypecombobox.cpp:29
 #, kde-format
@@ -2432,7 +2432,7 @@ msgstr "Skript qismi %1"
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:36
 #, kde-format
 msgid "Includes"
-msgstr "Qöşimalar"
+msgstr "Qöşilmalar"
 
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:40
 #, kde-format
@@ -3265,7 +3265,7 @@ msgstr "Xabarni yönaltiriş va nusxa qöşiş"
 #: ksieveui/templates/sievedefaulttemplate.cpp:66
 #, kde-format
 msgid "Destroy mail posted by…"
-msgstr "Tomonidan yuborilgan xatni yöq qiliş…"
+msgstr "… tomonidan yuborilgan xatni yöq qiliş"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:79
 #, kde-format
@@ -3328,7 +3328,7 @@ msgid ""
 "You have not yet configured an IMAP server for this. You can do this on the "
 "\"Filtering\" tab of the IMAP account configuration."
 msgstr ""
-"KMailʼning Ofisdan taşqarida javob beriş funksiyasi server tomonidagi "
+"KMailning Ofisdan taşqarida javob beriş funksiyasi server tomonidagi "
 "filtrlaşga tayanadi. Siz buning uçun hali IMAP serverini sozlamagansiz. Buni "
 "IMAP hisobi sozlamalarining \"Filtrlaş\" varaqasida qilişingiz mumkin."
 
