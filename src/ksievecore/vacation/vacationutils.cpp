@@ -54,8 +54,7 @@ QString KSieveCore::VacationUtils::mailAction(KSieveCore::VacationUtils::MailAct
     case CopyTo:
         return i18n("Copy to");
     }
-    Q_UNREACHABLE();
-    return {};
+    Q_UNREACHABLE_RETURN({});
 }
 
 KSieveCore::VacationUtils::MailAction KSieveCore::VacationUtils::defaultMailAction()
