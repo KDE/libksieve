@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kdepim\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:05+0000\n"
+"POT-Creation-Date: 2026-12-31 01:01+0000\n"
 "PO-Revision-Date: 2014-01-31 19:22+0100\n"
 "Last-Translator: Samir Ribić <megaribi@epn.ba>\n"
 "Language-Team: Bosnian <bs@li.org>\n"
@@ -555,7 +555,7 @@ msgstr "Redirekcija"
 msgid "Copy to"
 msgstr ""
 
-#: ksievecore/vacation/vacationutils.cpp:69
+#: ksievecore/vacation/vacationutils.cpp:68
 #, kde-format
 msgid ""
 "I am out of office till %1.\n"

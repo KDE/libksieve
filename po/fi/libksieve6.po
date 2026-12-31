@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:05+0000\n"
+"POT-Creation-Date: 2026-12-31 01:01+0000\n"
 "PO-Revision-Date: 2025-10-31 20:06+0200\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -542,7 +542,7 @@ msgstr "Edennä…"
 msgid "Copy to"
 msgstr "Kopioi…"
 
-#: ksievecore/vacation/vacationutils.cpp:69
+#: ksievecore/vacation/vacationutils.cpp:68
 #, kde-format
 msgid ""
 "I am out of office till %1.\n"

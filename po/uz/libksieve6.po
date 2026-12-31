@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: libksieve6\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:05+0000\n"
+"POT-Creation-Date: 2026-12-31 01:01+0000\n"
 "PO-Revision-Date: 2026-11-20 15:46+0500\n"
 "Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
 "Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
@@ -547,7 +547,7 @@ msgstr "Qayta yönaltiriş"
 msgid "Copy to"
 msgstr "Nusxasini yuboriş"
 
-#: ksievecore/vacation/vacationutils.cpp:69
+#: ksievecore/vacation/vacationutils.cpp:68
 #, kde-format
 msgid ""
 "I am out of office till %1.\n"

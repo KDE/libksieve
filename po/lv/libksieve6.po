@@ -1,52 +1,52 @@
-# Copyright (C) YEAR This_file_is_part_of_KDE
-# This file is distributed under the same license as the PACKAGE package.
+# Latvian translation for libksieve.
+# This file is distributed under the same license as the libksieve package.
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
 #
-# Viesturs Zariņš <viesturs.zarins@algorego.com>, 2008.
 msgid ""
 msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-27 01:05+0000\n"
-"PO-Revision-Date: 2008-08-12 15:17+0300\n"
-"Last-Translator: Viesturs Zariņš <viesturs.zarins@algorego.com>\n"
-"Language-Team: lv <locale@laka.lv>\n"
+"POT-Creation-Date: 2026-12-31 01:01+0000\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 0.2\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
+"X-Generator: Poedit 3.10\n"
 
 #: kmanagesieve/session.cpp:134
 #, kde-format
 msgid "The server did not respond in time."
-msgstr ""
+msgstr "Serveris laikus neatbildēja."
 
 #: kmanagesieve/session.cpp:154
 #, kde-format
 msgid "The connection to the Sieve server was lost."
-msgstr ""
+msgstr "Savienojums ar Sieve serveri ir zudis."
 
 #: kmanagesieve/session.cpp:178
 #, kde-format
 msgid "The server closed the connection: %1"
-msgstr ""
+msgstr "Serveris aizvēra savienojumu: %1"
 
 #: kmanagesieve/session.cpp:191
 #, kde-format
 msgid "Cannot use TLS since the underlying Qt library does not support it."
-msgstr ""
+msgstr "Nevar izmantot TLS, jo pamatā esošā Qt bibliotēka to neatbalsta."
 
 #: kmanagesieve/session.cpp:203
 #, kde-format
 msgid "TLS encryption requested, but not supported by server."
-msgstr ""
+msgstr "Pieprasīta TLS šifrēšana, bet serveris to neatbalsta."
 
 #: kmanagesieve/session.cpp:222
 #, kde-format
 msgid "The server refused the connection: %1"
-msgstr ""
+msgstr "Serveris noraidīja savienojumu: %1"
 
 #: kmanagesieve/session.cpp:251
 #, kde-format
@@ -54,16 +54,18 @@ msgid ""
 "The server does not seem to support TLS. Disable TLS if you want to connect "
 "without encryption."
 msgstr ""
+"Šķiet, ka serveris neatbalsta TLS. Izslēdziet TLS, ja vēlaties savienoties "
+"bez šifrēšanas."
 
 #: kmanagesieve/session.cpp:334
 #, kde-format
 msgid "The server does not support checking scripts."
-msgstr ""
+msgstr "Serveris neatbalsta skriptu pārbaudi."
 
 #: kmanagesieve/session.cpp:397
 #, kde-format
 msgid "No username or password was provided."
-msgstr ""
+msgstr "Nav norādīts lietotājvārds vai parole."
 
 #: kmanagesieve/session.cpp:434
 #, kde-format
@@ -71,11 +73,13 @@ msgid ""
 "The identity of the server could not be verified:\n"
 "%1"
 msgstr ""
+"Neizdevās pārbaudīt servera identitāti:\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:205
 #, kde-format
 msgid "The server sent an invalid response."
-msgstr ""
+msgstr "Serveris nosūtīja nederīgu atbildi."
 
 #: kmanagesieve/sessionthread.cpp:259
 #, kde-format
@@ -83,6 +87,8 @@ msgid ""
 "Could not authenticate with the server.\n"
 "%1"
 msgstr ""
+"Neizdevās autentificēties serverī.\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:332
 #, kde-format
@@ -92,11 +98,15 @@ msgid ""
 "The server responded:\n"
 "%1"
 msgstr ""
+"Autentifikācija neizdevās.\n"
+"Visticamāk, parole ir nepareiza.\n"
+"Serveris atbildēja:\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:469
 #, kde-format
 msgid "The TLS negotiation with the server failed."
-msgstr ""
+msgstr "TLS sarunas ar serveri neizdevās."
 
 #: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
@@ -106,6 +116,10 @@ msgid ""
 "The server responded:\n"
 "%1"
 msgstr ""
+"Skripts netika veiksmīgi augšupielādēts.\n"
+"Visticamāk, skriptā ir kļūdas.\n"
+"Serveris atbildēja:\n"
+"%1"
 
 #: kmanagesieve/sievejob.cpp:200
 #, kde-format
@@ -113,34 +127,36 @@ msgid ""
 "The script did not upload successfully.\n"
 "The script may contain errors."
 msgstr ""
+"Skripts netika veiksmīgi augšupielādēts.\n"
+"Skriptā var būt kļūdas."
 
 #: ksieve/error.cpp:91
 #, kde-format
 msgid "Parse error: Carriage Return (CR) without Line Feed (LF)"
-msgstr "Parsēšaans kļūda: Carriage Return (CR) bez Line Feed (LF)"
+msgstr "Parsēšanas kļūda: Carriage Return (CR) bez Line Feed (LF)"
 
 #: ksieve/error.cpp:95
 #, kde-format
 msgid ""
 "Parse error: Unquoted Slash ('/') without Asterisk ('*'). Broken Comment?"
 msgstr ""
-"Parsēšanas kļūda: Slīpsvīrta ('/') ārpus pēdiņām, bet bez zvaigznītes ('*'). "
+"Parsēšanas kļūda: slīpsvītra („/“) ārpus pēdiņām bez zvaigznītes („*“). "
 "Bojāts komentārs?"
 
 #: ksieve/error.cpp:99
 #, kde-format
 msgid "Parse error: Illegal Character"
-msgstr "Parsēšanas kļūda: Nelegāla rakstzīme"
+msgstr "Parsēšanas kļūda: neatļauta rakstzīme"
 
 #: ksieve/error.cpp:102
 #, kde-format
 msgid "Parse error: Unexpected Character, probably a missing space?"
-msgstr "Parsēšanas kļūda: Negaidīta rakstzīme, varbūt trūkst atstarpes?"
+msgstr "Parsēšanas kļūda: negaidīta rakstzīme, varbūt trūkst atstarpes?"
 
 #: ksieve/error.cpp:105
 #, kde-format
 msgid "Parse error: Tag Name has leading Digits"
-msgstr "Parsēšanas kļūda: Taga nosaukums sākas ar ciparu"
+msgstr "Parsēšanas kļūda: birkas nosaukums sākas ar cipariem"
 
 #: ksieve/error.cpp:109
 #, kde-format
@@ -148,211 +164,217 @@ msgid ""
 "Parse error: Only whitespace and #comments may follow \"text:\" on the same "
 "line"
 msgstr ""
-"Parsēšanas kļūda: Pēc \"text:\" tajā pašā rindā drīkst sekot tikai atstarpes "
-"un #komentāri"
+"Parsēšanas kļūda: aiz „text:“ tajā pašā rindā drīkst būt tikai atstarpes un "
+"#komentāri"
 
 #: ksieve/error.cpp:113
 #, kde-format
 msgid "Parse error: Number out of Range (must be smaller than %1)"
-msgstr "Parsēšanas kļūda: Skaitlis par lielu (jābūt mazākam par %1)"
+msgstr "Parsēšanas kļūda: skaitlis ārpus diapazona (jābūt mazākam par %1)"
 
 #: ksieve/error.cpp:116
 #, kde-format
 msgid "Parse error: Invalid UTF-8 sequence"
-msgstr "Parsēšanas kļūda: Nederīga UTF-8 virkne"
+msgstr "Parsēšanas kļūda: nederīga UTF-8 virkne"
 
 #: ksieve/error.cpp:119
 #, kde-format
 msgid ""
 "Parse error: Premature end of Multiline String (did you forget the '.'?)"
 msgstr ""
-"Parsēšanas kļūda: Negaidītas daudzrindu virknes beigas (vai aizmirsāt '.' ?)"
+"Parsēšanas kļūda: priekšlaicīgas daudzrindu virknes beigas (vai aizmirsāt "
+"„.“?)"
 
 #: ksieve/error.cpp:122
 #, kde-format
 msgid "Parse error: Premature end of Quoted String (missing closing '\"')"
 msgstr ""
-"Parsēšanas kļūda: Negaidītas virknes pēdiņās beigas (trūkst aizverošās '\"')"
+"Parsēšanas kļūda: priekšlaicīgas pēdiņās ietvertas virknes beigas (trūkst "
+"aizverošās „\"“)"
 
 #: ksieve/error.cpp:125
 #, kde-format
 msgid "Parse error: Premature end of String List (missing closing ']')"
 msgstr ""
-"Parsēšanas kļūda: Negaidītas virkņu saraksta beigas (trūkst aizverošās ']')"
+"Parsēšanas kļūda: priekšlaicīgas virkņu saraksta beigas (trūkst aizverošās "
+"„]“)"
 
 #: ksieve/error.cpp:128
 #, kde-format
 msgid "Parse error: Premature end of Test List (missing closing ')')"
 msgstr ""
-"Parsēšanas kļūda: Negaidītas testu saraksta beigas (trūkst aizverošās ')')"
+"Parsēšanas kļūda: priekšlaicīgas testu saraksta beigas (trūkst aizverošās "
+"„)“)"
 
 #: ksieve/error.cpp:131
 #, kde-format
 msgid "Parse error: Premature end of Block (missing closing '}')"
-msgstr "Parsēšanas kļūda: Negaidītas bloka beigas (trūkst aizverošās '}')"
+msgstr "Parsēšanas kļūda: priekšlaicīgas bloka beigas (trūkst aizverošās „}“)"
 
 #: ksieve/error.cpp:134
 #, kde-format
 msgid "Parse error: Missing Whitespace"
-msgstr "Parsēšanas kļūda: Trūkst atstarpju"
+msgstr "Parsēšanas kļūda: trūkst atstarpes"
 
 #: ksieve/error.cpp:137
 #, kde-format
 msgid "Parse error: Missing ';' or Block"
-msgstr "Parsēšanas kļūda: Trūkst ';' vai bloka"
+msgstr "Parsēšanas kļūda: trūkst „;“ vai bloka"
 
 #: ksieve/error.cpp:140
 #, kde-format
 msgid "Parse error: Expected ';' or '{', got something else"
-msgstr "Parsēšanas kļūda: Gaidīts ';' vai '{', bet nolasīts kas cits"
+msgstr "Parsēšanas kļūda: gaidīts „;“ vai „{“, bet saņemts kas cits"
 
 #: ksieve/error.cpp:143 ksieve/error.cpp:158
 #, kde-format
 msgid "Parse error: Expected Command, got something else"
-msgstr "Parsēšanas kļūda: Gaidīta komanda, bet nolasīts kas cits"
+msgstr "Parsēšanas kļūda: gaidīta komanda, bet saņemts kas cits"
 
 #: ksieve/error.cpp:146
 #, kde-format
 msgid "Parse error: Trailing, Leading or Duplicate Commas in String List"
 msgstr ""
-"Parsēšanas kļūda:  Lieki komati virkņu saraksta sākumā, beigās vai dubultā "
-"pa vidu"
+"Parsēšanas kļūda: lieki komati virkņu saraksta beigās, sākumā vai dubulti"
 
 #: ksieve/error.cpp:149
 #, kde-format
 msgid "Parse error: Trailing, Leading or Duplicate Commas in Test List"
 msgstr ""
-"Parsēšanas kļūda:  Lieki komati testu saraksta sākumā, beigās vai dubultā pa "
-"vidu"
+"Parsēšanas kļūda: lieki komati testu saraksta beigās, sākumā vai dubulti"
 
 #: ksieve/error.cpp:152
 #, kde-format
 msgid "Parse error: Missing ',' between Strings in String List"
-msgstr "Parsēšanas kļūda:  Trūkst komatu starp virknēm virkņu sarakstā"
+msgstr "Parsēšanas kļūda: virkņu sarakstā starp virknēm trūkst „,“"
 
 #: ksieve/error.cpp:155
 #, kde-format
 msgid "Parse error: Missing ',' between Tests in Test List"
-msgstr "Parsēšanas kļūda:  Trūkst komatu starp testiem testu sarakstā"
+msgstr "Parsēšanas kļūda: testu sarakstā starp testiem trūkst „,“"
 
 #: ksieve/error.cpp:161
 #, kde-format
 msgid "Parse error: Only Strings allowed in String Lists"
-msgstr "Parsēšanas kļūda:  Virkņu sarakstā atļautas tikai virknes"
+msgstr "Parsēšanas kļūda: virkņu sarakstos atļautas tikai virknes"
 
 #: ksieve/error.cpp:164
 #, kde-format
 msgid "Parse error: Only Tests allowed in Test Lists"
-msgstr "Parsēšanas kļūda: Testu sarakstā atļauti tikai testi"
+msgstr "Parsēšanas kļūda: testu sarakstos atļauti tikai testi"
 
 #: ksieve/error.cpp:169
 #, kde-format
 msgid "\"require\" must be first command"
-msgstr "\"require\" ir jābūt pirmajai komandai"
+msgstr "„require“ jābūt pirmajai komandai"
 
 #: ksieve/error.cpp:172
 #, kde-format
 msgid "\"require\" missing for command \"%1\""
-msgstr "Trūkst \"require\" komandā \"%1\""
+msgstr "Komandai „%1“ trūkst „require“"
 
 #: ksieve/error.cpp:175
 #, kde-format
 msgid "\"require\" missing for test \"%1\""
-msgstr "Trūkst \"require\" testā \"%1\""
+msgstr "Testam „%1“ trūkst „require“"
 
 #: ksieve/error.cpp:178
 #, kde-format
 msgid "\"require\" missing for comparator \"%1\""
-msgstr "Trūkst \"require\" salīdzinātājā \"%1\""
+msgstr "Salīdzinātājam „%1“ trūkst „require“"
 
 #: ksieve/error.cpp:181
 #, kde-format
 msgid "Command \"%1\" not supported"
-msgstr "Komanda \"%1\" nav atbalstīta"
+msgstr "Komanda „%1“ netiek atbalstīta"
 
 #: ksieve/error.cpp:184
 #, kde-format
 msgid "Test \"%1\" not supported"
-msgstr "Tests \"%1\" nav atbalstīts"
+msgstr "Tests „%1“ netiek atbalstīts"
 
 #: ksieve/error.cpp:187
 #, kde-format
 msgid "Comparator \"%1\" not supported"
-msgstr "Salīdzinātājs \"%1\" nav atbalstīts"
+msgstr "Salīdzinātājs „%1“ netiek atbalstīts"
 
 #: ksieve/error.cpp:190
 #, kde-format
 msgid "Site Policy Limit Violation: Test nesting too deep (max. %1)"
-msgstr "Pārkāpta vietnes politika: Testi pārāk dziļi iekļauti (maks. ir %1)"
+msgstr ""
+"Pārkāpts vietnes politikas ierobežojums: testi ligzdoti pārāk dziļi (maks. "
+"%1)"
 
 #: ksieve/error.cpp:193
 #, kde-format
 msgid "Site Policy Limit Violation: Block nesting too deep (max. %1)"
-msgstr "Pārkāpta vietnes politika: Bloki pārāk dziļi iekļauti (maks. ir %1)"
+msgstr ""
+"Pārkāpts vietnes politikas ierobežojums: bloki ligzdoti pārāk dziļi (maks. "
+"%1)"
 
 #: ksieve/error.cpp:196
 #, kde-format
 msgid "Invalid Argument \"%1\" to \"%2\""
-msgstr "Nederīgs arguments \"%1\" ar \"%2\""
+msgstr "Nederīgs arguments „%1“ komandai „%2“"
 
 #: ksieve/error.cpp:199
 #, kde-format
 msgid "Conflicting Arguments: \"%1\" and \"%2\""
-msgstr "Konfliktējoši argumenti: \"%1\" un \"%2\""
+msgstr "Konfliktējoši argumenti: „%1“ un „%2“"
 
 #: ksieve/error.cpp:202
 #, kde-format
 msgid "Argument \"%1\" Repeated"
-msgstr "Arguments \"%1\" ir atkārtots"
+msgstr "Arguments „%1“ atkārtots"
 
 #: ksieve/error.cpp:205
 #, kde-format
 msgid "Command \"%1\" violates command ordering constraints"
-msgstr "Komanda \"%1\" pārkāpj komandu kārtības ierobežojumus"
+msgstr "Komanda „%1“ pārkāpj komandu secības ierobežojumus"
 
 #: ksieve/error.cpp:210
 #, kde-format
 msgid "Incompatible Actions \"%1\" and \"%2\" requested"
-msgstr "Pieprasītas nesavietojamas darbības \"%1\" un \"%2\""
+msgstr "Pieprasītas nesaderīgas darbības „%1“ un „%2“"
 
 #: ksieve/error.cpp:213
 #, kde-format
 msgid "Mail Loop detected"
-msgstr "Noteikta cilpa pastā"
+msgstr "Konstatēts pasta cikls"
 
 #: ksieve/error.cpp:216
 #, kde-format
 msgid "Site Policy Limit Violation: Too many Actions requested (max. %1)"
 msgstr ""
-"Pārkāpts vientes politikas ierobežojums: Pieprasīts pārāk daudz darbību "
-"(maks. ir %1)"
+"Pārkāpts vietnes politikas ierobežojums: pieprasīts pārāk daudz darbību "
+"(maks. %1)"
 
 #: ksieve/error.cpp:219
 #, kde-format
 msgid "Unknown error"
-msgstr "Neiznāma kļūda"
+msgstr "Nezināma kļūda"
 
 #: ksieve/rulescript.cpp:159
 #, kde-format
 msgctxt "@info"
 msgid "Line %1: %2"
-msgstr ""
+msgstr "%1. rinda: %2"
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:60
 #, kde-format
 msgid "No errors found."
-msgstr ""
+msgstr "Kļūdas netika atrastas."
 
 #: ksievecore/managescriptsjob/checkscriptjob.cpp:63
 #, kde-format
 msgid "An unknown error was encountered."
-msgstr ""
+msgstr "Radās nezināma kļūda."
 
 #: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:52
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:42
 #, kde-format
 msgid "Path is not specified."
-msgstr ""
+msgstr "Ceļš nav norādīts."
 
 #: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:95
 #, kde-format
@@ -361,6 +383,9 @@ msgid ""
 "The server responded:\n"
 "%1"
 msgstr ""
+"Kļūda, rakstot serverī „MASTER“ skriptu.\n"
+"Serveris atbildēja:\n"
+"%1"
 
 #: ksievecore/managescriptsjob/generateglobalscriptjob.cpp:132
 #, kde-format
@@ -369,6 +394,9 @@ msgid ""
 "The server responded:\n"
 "%1"
 msgstr ""
+"Kļūda, rakstot serverī „User“ skriptu.\n"
+"Serveris atbildēja:\n"
+"%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:64
 #: ksieveui/debug/sievedebugdialog.cpp:184
@@ -379,42 +407,45 @@ msgid ""
 "The server responded:\n"
 "%1"
 msgstr ""
+"Skripta saņemšana neizdevās.\n"
+"Serveris atbildēja:\n"
+"%1"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:70
 #, kde-format
 msgid "Script is empty. (%1)"
-msgstr ""
+msgstr "Skripts ir tukšs. (%1)"
 
 #: ksievecore/managescriptsjob/parseuserscriptjob.cpp:78
 #, kde-format
 msgid "Script parsing error."
-msgstr ""
+msgstr "Skripta parsēšanas kļūda."
 
 #: ksievecore/managescriptsjob/renamescriptjob.cpp:56
 #, kde-format
 msgid "Impossible to start job"
-msgstr ""
+msgstr "Nav iespējams sākt darbu"
 
 #: ksievecore/managescriptsjob/renamescriptjob.cpp:64
 #, kde-format
 msgid "An error occurred during loading the sieve script."
-msgstr ""
+msgstr "Ielādējot Sieve skriptu, radās kļūda."
 
 #: ksievecore/managescriptsjob/renamescriptjob.cpp:78
 #, kde-format
 msgid "An error occurred during saving the sieve script."
-msgstr ""
+msgstr "Saglabājot Sieve skriptu, radās kļūda."
 
 #: ksievecore/managescriptsjob/renamescriptjob.cpp:88
 #, kde-format
 msgid "An error occurred during deleting the sieve script."
-msgstr ""
+msgstr "Dzēšot Sieve skriptu, radās kļūda."
 
 #. i18n: ectx: label, entry (AllowOutOfOfficeSettings), group (OutOfOffice)
 #: ksievecore/settings/sieve-vacation.kcfg:16
 #, kde-format
 msgid "Allow out-of-office settings to be changeable by the user."
-msgstr ""
+msgstr "Ļaut lietotājam mainīt „Neesmu birojā“ iestatījumus."
 
 #. i18n: ectx: label, entry (AllowOutOfOfficeUploadButNoSettings), group (OutOfOffice)
 #: ksievecore/settings/sieve-vacation.kcfg:20
@@ -424,18 +455,23 @@ msgid ""
 "changing any settings, such as the domain to react to or the spam reaction "
 "switch."
 msgstr ""
+"Ļaut lietotājiem augšupielādēt „Neesmu birojā“ Sieve skriptus, bet neļaut "
+"mainīt nekādus iestatījumus, piemēram, domēnu, uz kuru reaģēt, vai mēstuļu "
+"reakcijas slēdzi."
 
 #. i18n: ectx: label, entry (OutOfOfficeDomain), group (OutOfOffice)
 #: ksievecore/settings/sieve-vacation.kcfg:24
 #, kde-format
 msgid "Send out-of-office replies to mails coming from this domain only."
-msgstr ""
+msgstr "Sūtīt „Neesmu birojā“ atbildes tikai uz vēstulēm no šī domēna."
 
 #. i18n: ectx: label, entry (OutOfOfficeReactToSpam), group (OutOfOffice)
 #: ksievecore/settings/sieve-vacation.kcfg:28
 #, kde-format
 msgid "Allow out-of-office replies to be sent to messages marked as SPAM."
 msgstr ""
+"Ļaut sūtīt „Neesmu birojā“ atbildes arī uz vēstulēm, kas atzīmētas kā "
+"mēstules."
 
 #. i18n: ectx: label, entry (CheckOutOfOfficeOnStartup), group (OutOfOffice)
 #: ksievecore/settings/sieve-vacation.kcfg:32
@@ -443,11 +479,13 @@ msgstr ""
 msgid ""
 "Check if there is still an active out-of-office reply configured on startup."
 msgstr ""
+"Palaišanas laikā pārbaudīt, vai joprojām ir konfigurēta aktīva „Neesmu "
+"birojā“ atbilde."
 
 #: ksievecore/vacation/vacationcheckjob.cpp:125
 #, kde-format
 msgid "ParseUserScriptJob failed: %1"
-msgstr ""
+msgstr "ParseUserScriptJob neizdevās: %1"
 
 #: ksievecore/vacation/vacationcheckjob.cpp:140
 #, kde-format
@@ -456,6 +494,9 @@ msgid ""
 "The server responded:\n"
 "%1"
 msgstr ""
+"Neizdevās iegūt Sieve skriptu sarakstu.\n"
+"Serveris atbildēja:\n"
+"%1"
 
 #: ksievecore/vacation/vacationcreatescriptjob.cpp:143
 #, kde-format
@@ -463,6 +504,8 @@ msgid ""
 "Sieve script installed successfully on the server '%1'.\n"
 "Out of Office reply is now active."
 msgstr ""
+"Sieve skripts veiksmīgi instalēts serverī „%1“.\n"
+"„Neesmu birojā“ atbilde tagad ir aktīva."
 
 #: ksievecore/vacation/vacationcreatescriptjob.cpp:146
 #, kde-format
@@ -470,40 +513,42 @@ msgid ""
 "Sieve script installed successfully on the server '%1'.\n"
 "Out of Office reply has been deactivated."
 msgstr ""
+"Sieve skripts veiksmīgi instalēts serverī „%1“.\n"
+"„Neesmu birojā“ atbilde ir deaktivizēta."
 
 #: ksievecore/vacation/vacationcreatescriptjob.cpp:150
 #, kde-format
 msgid "Impossible to install script on server '%1'"
-msgstr ""
+msgstr "Nav iespējams instalēt skriptu serverī „%1“"
 
 #: ksievecore/vacation/vacationutils.cpp:42
 #, kde-format
 msgid "Out of office till %1"
-msgstr ""
+msgstr "Neesmu birojā līdz %1"
 
 #: ksievecore/vacation/vacationutils.cpp:49
 #: ksieveui/autocreatescripts/sieveactions/sieveactionkeep.cpp:21
 #, kde-format
 msgid "Keep"
-msgstr ""
+msgstr "Paturēt"
 
 #: ksievecore/vacation/vacationutils.cpp:51
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondiscard.cpp:14
 #, kde-format
 msgid "Discard"
-msgstr ""
+msgstr "Atmest"
 
 #: ksievecore/vacation/vacationutils.cpp:53
 #, kde-format
 msgid "Redirect to"
-msgstr ""
+msgstr "Pārvirzīt uz"
 
 #: ksievecore/vacation/vacationutils.cpp:55
 #, kde-format
 msgid "Copy to"
-msgstr ""
+msgstr "Kopēt uz"
 
-#: ksievecore/vacation/vacationutils.cpp:69
+#: ksievecore/vacation/vacationutils.cpp:68
 #, kde-format
 msgid ""
 "I am out of office till %1.\n"
@@ -517,116 +562,127 @@ msgid ""
 "Yours sincerely,\n"
 "-- \"enter your name and email address here\"\n"
 msgstr ""
+"Neesmu birojā līdz %1.\n"
+"\n"
+"Steidzamos gadījumos, lūdzu, sazinieties ar „aizvietotāju atvaļinājuma "
+"laikā“\n"
+"\n"
+"e-pasts: „aizvietotāja e-pasta adrese“\n"
+"tālrunis: +49 711 1111 11\n"
+"fakss:  +49 711 1111 12\n"
+"\n"
+"Ar cieņu\n"
+"-- „ievadiet šeit savu vārdu un e-pasta adresi“\n"
 
 #: ksieveui/autocreatescripts/autocreatescriptdialog.cpp:27
 #, kde-format
 msgctxt "@title:window"
 msgid "Create Sieve Filter"
-msgstr ""
+msgstr "Izveidot Sieve filtru"
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
 #, kde-format
 msgid "The number %1 is too big for \"%2\""
-msgstr ""
+msgstr "„%2“: skaitlis %1 ir pārāk liels"
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
 msgid "Cannot find item \"%1\" in widget \"%2\""
-msgstr ""
+msgstr "Nevar atrast vienumu „%1“ logrīkā „%2“"
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:231
 #, kde-format
 msgid "More information"
-msgstr ""
+msgstr "Sīkāka informācija"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectconvertparameterwidget.cpp:33
 #, kde-format
 msgid ""
 "Not enough arguments for SelectConvertParameterWidget. Expected 2 arguments."
-msgstr ""
+msgstr "Nepietiek argumentu SelectConvertParameterWidget. Gaidīti 2 argumenti."
 
 #: ksieveui/autocreatescripts/commonwidgets/selectconvertparameterwidget.cpp:38
 #, kde-format
 msgid "Too many arguments for SelectConvertParameterWidget, \"%1\""
-msgstr ""
+msgstr "Pārāk daudz argumentu SelectConvertParameterWidget, „%1“"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectconvertparameterwidget.cpp:61
 #: ksieveui/autocreatescripts/commonwidgets/selectconvertparameterwidget.cpp:72
 #, kde-format
 msgid " px"
-msgstr ""
+msgstr " px"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmatchtypecombobox.cpp:37
 #, kde-format
 msgid "is"
-msgstr ""
+msgstr "ir"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmatchtypecombobox.cpp:38
 #, kde-format
 msgid "not is"
-msgstr ""
+msgstr "nav"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmatchtypecombobox.cpp:39
 #, kde-format
 msgid "contains"
-msgstr ""
+msgstr "satur"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmatchtypecombobox.cpp:40
 #, kde-format
 msgid "not contains"
-msgstr ""
+msgstr "nesatur"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmatchtypecombobox.cpp:41
 #, kde-format
 msgid "matches"
-msgstr ""
+msgstr "atbilst"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmatchtypecombobox.cpp:42
 #, kde-format
 msgid "not matches"
-msgstr ""
+msgstr "neatbilst"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmatchtypecombobox.cpp:44
 #, kde-format
 msgid "regex"
-msgstr ""
+msgstr "regulārā izteiksme"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmatchtypecombobox.cpp:45
 #, kde-format
 msgid "not regex"
-msgstr ""
+msgstr "nav regulārā izteiksme"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmimetypecombobox.cpp:27
 #, kde-format
 msgid "JPEG"
-msgstr ""
+msgstr "JPEG"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmimetypecombobox.cpp:28
 #, kde-format
 msgid "TIFF"
-msgstr ""
+msgstr "TIFF"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmimetypecombobox.cpp:29
 #, kde-format
 msgid "PNG"
-msgstr ""
+msgstr "PNG"
 
 #: ksieveui/autocreatescripts/commonwidgets/selectmimetypecombobox.cpp:30
 #, kde-format
 msgid "BMP"
-msgstr ""
+msgstr "BMP"
 
 #: ksieveui/autocreatescripts/commonwidgets/sievecommonactioncondition.cpp:102
 #: ksieveui/autocreatescripts/sieveactions/sieveaction.cpp:54
 #, kde-format
 msgid "An unknown tag value \"%1\" was found during parsing action \"%2\"."
-msgstr ""
+msgstr "Parsējot darbību „%2“, atrasta nezināma birkas vērtība „%1“."
 
 #: ksieveui/autocreatescripts/commonwidgets/sievecommonactioncondition.cpp:107
 #: ksieveui/autocreatescripts/sieveactions/sieveaction.cpp:42
 #, kde-format
 msgid "An unknown tag \"%1\" was found during parsing action \"%2\"."
-msgstr ""
+msgstr "Parsējot darbību „%2“, atrasta nezināma birka „%1“."
 
 #: ksieveui/autocreatescripts/commonwidgets/sievecommonactioncondition.cpp:113
 #: ksieveui/autocreatescripts/sieveactions/sieveaction.cpp:49
@@ -635,28 +691,30 @@ msgid ""
 "Too many arguments found for \"%1\", max value is %2, number of value found "
 "%3 for %4"
 msgstr ""
+"„%1“ atrasts pārāk daudz argumentu, maksimālā vērtība ir %2, %4 atrasto "
+"vērtību skaits ir %3"
 
 #: ksieveui/autocreatescripts/commonwidgets/sievecommonactioncondition.cpp:118
 #: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:54
 #, kde-format
 msgid "A feature \"%1\" in condition \"%2\" is not supported by server"
-msgstr ""
+msgstr "Serveris neatbalsta iespēju „%1“ nosacījumā „%2“"
 
 #: ksieveui/autocreatescripts/commonwidgets/sievehelpbutton.cpp:19
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Help"
-msgstr ""
+msgstr "Palīdzība"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveaction.cpp:59
 #, kde-format
 msgid "A feature \"%1\" in action \"%2\" is not supported by server"
-msgstr ""
+msgstr "Serveris neatbalsta iespēju „%1“ darbībā „%2“"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddflags.cpp:15
 #, kde-format
 msgid "Add Flags"
-msgstr ""
+msgstr "Pievienot karogus"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddflags.cpp:27
 #, kde-format
@@ -665,11 +723,14 @@ msgid ""
 "any previously set flags.  This means that multiple occurrences of addflag "
 "are treated additively."
 msgstr ""
+"Addflag izmanto, lai pievienotu karogus [IMAP] karogu sarakstam. Tas "
+"neaizstāj iepriekš iestatītos karogus. Tas nozīmē, ka vairāki addflag tiek "
+"apstrādāti summējoši."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:26
 #, kde-format
 msgid "Add header"
-msgstr ""
+msgstr "Pievienot galveni"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:42
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:43
@@ -677,64 +738,64 @@ msgstr ""
 #, kde-format
 msgctxt "@label:textbox"
 msgid "header:"
-msgstr ""
+msgstr "galvene:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:51
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:56
 #, kde-format
 msgctxt "@label:textbox"
 msgid "value:"
-msgstr ""
+msgstr "vērtība:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionaddheader.cpp:116
 #, kde-format
 msgid ""
 "The addheader action adds a header field to the existing message header."
-msgstr ""
+msgstr "Darbība addheader pievieno galvenes lauku esošajai vēstules galvenei."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionbreak.cpp:23
 #, kde-format
 msgid "Break"
-msgstr ""
+msgstr "Pārtraukt"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionbreak.cpp:34
 #: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:46
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name (optional):"
-msgstr ""
+msgstr "Nosaukums (neobligāts):"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionbreak.cpp:91
 #, kde-format
 msgid "The break command terminates the closest enclosing loop."
-msgstr ""
+msgstr "Komanda break pārtrauc tuvāko aptverošo ciklu."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionconvert.cpp:22
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionconvert.cpp:22
 #, kde-format
 msgid "Convert"
-msgstr ""
+msgstr "Pārveidot"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionconvert.cpp:33
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionconvert.cpp:33
 #, kde-format
 msgctxt "@label:textbox"
 msgid "From:"
-msgstr ""
+msgstr "No:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionconvert.cpp:41
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionconvert.cpp:41
 #, kde-format
 msgctxt "@label:textbox"
 msgid "To:"
-msgstr ""
+msgstr "Uz:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionconvert.cpp:49
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionconvert.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Parameters:"
-msgstr ""
+msgstr "Parametri:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionconvert.cpp:131
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionconvert.cpp:96
@@ -744,17 +805,20 @@ msgid ""
 "to \"media-type\" be converted to the media type in \"media-type\" using "
 "conversion parameters."
 msgstr ""
+"Darbība „convert“ nosaka, ka visas pamatteksta daļas ar multivides tipu, kas "
+"vienāds ar „media-type“, jāpārveido uz multivides tipu „media-type“, "
+"izmantojot pārveidošanas parametrus."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:27
 #, kde-format
 msgid "Delete header"
-msgstr ""
+msgstr "Dzēst galveni"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
 #, kde-format
 msgctxt "@option:check"
 msgid "value:"
-msgstr ""
+msgstr "vērtība:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:54
 #, kde-format
@@ -763,6 +827,8 @@ msgid ""
 "If unchecked, all the headers with this name are deleted, whatever their "
 "value."
 msgstr ""
+"Ja nav atzīmēts, tiek dzēstas visas galvenes ar šo nosaukumu neatkarīgi no "
+"to vērtības."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
@@ -770,30 +836,32 @@ msgid ""
 "By default, the deleteheader action deletes all occurrences of the named "
 "header field."
 msgstr ""
+"Pēc noklusējuma darbība deleteheader dzēš visus norādītā galvenes lauka "
+"gadījumus."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondiscard.cpp:25
 #, kde-format
 msgid "Discard is used to silently throw away the message."
-msgstr ""
+msgstr "Discard izmanto, lai klusi izmestu vēstuli."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:24
 #, kde-format
 msgid "Enclose"
-msgstr ""
+msgstr "Ietvert"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:35
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreplace.cpp:37
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Subject:"
-msgstr ""
+msgstr "Temats:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:44
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionexists.cpp:42
 #, kde-format
 msgctxt "@label:textbox"
 msgid "headers:"
-msgstr ""
+msgstr "galvenes:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:53
 #: ksieveui/autocreatescripts/sieveactions/sieveactionereject.cpp:32
@@ -802,7 +870,7 @@ msgstr ""
 #, kde-format
 msgctxt "@label:textbox"
 msgid "text:"
-msgstr ""
+msgstr "teksts:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionenclose.cpp:152
 #, kde-format
@@ -810,11 +878,13 @@ msgid ""
 "Enclose action command is defined to allow an entire message to be enclosed "
 "as an attachment to a new message."
 msgstr ""
+"Darbība enclose paredzēta, lai visu vēstuli ietvertu kā pielikumu jaunai "
+"vēstulei."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionereject.cpp:22
 #, kde-format
 msgid "E-Reject"
-msgstr ""
+msgstr "E-noraidīt"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionereject.cpp:88
 #, kde-format
@@ -822,29 +892,30 @@ msgid ""
 " The \"ereject\" action cancels the implicit keep and refuses delivery of a "
 "message."
 msgstr ""
+" Darbība „ereject“ atceļ netiešo paturēšanu un atsakās piegādāt vēstuli."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:26
 #, kde-format
 msgid "Extract Text"
-msgstr ""
+msgstr "Izvilkt tekstu"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:37
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Number of characters:"
-msgstr ""
+msgstr "Rakstzīmju skaits:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
 #, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
-msgstr ""
+msgstr "Visas"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Stored in variable name:"
-msgstr ""
+msgstr "Saglabāts mainīgajā ar nosaukumu:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:120
 #, kde-format
@@ -852,11 +923,13 @@ msgid ""
 "The \"extracttext\" action may be used within the context of a \"foreverypart"
 "\" loop and is used to store text into a variable"
 msgstr ""
+"Darbību „extracttext“ var izmantot „foreverypart“ cikla kontekstā, un ar to "
+"saglabā tekstu mainīgajā"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionfileinto.cpp:22
 #, kde-format
 msgid "File Into"
-msgstr ""
+msgstr "Ievietot mapē"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionfileinto.cpp:59
 #, kde-format
@@ -864,25 +937,27 @@ msgid ""
 "Action \"fileinto\" has \"copy\" argument but current server does not "
 "support it"
 msgstr ""
+"Darbībai „fileinto“ ir arguments „copy“, bet pašreizējais serveris to "
+"neatbalsta"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionfileinto.cpp:98
 #: ksieveui/autocreatescripts/sieveactions/sieveactionredirect.cpp:36
 #, kde-format
 msgctxt "@option:check"
 msgid "Keep a copy"
-msgstr ""
+msgstr "Paturēt kopiju"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionfileinto.cpp:104
 #, kde-format
 msgctxt "@option:check"
 msgid "Create folder"
-msgstr ""
+msgstr "Izveidot mapi"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionfileinto.cpp:149
 #, kde-format
 msgid ""
 "The \"fileinto\" action delivers the message into the specified mailbox."
-msgstr ""
+msgstr "Darbība „fileinto“ piegādā vēstuli norādītajā pastkastītē."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionfileinto.cpp:152
 #, kde-format
@@ -891,6 +966,9 @@ msgid ""
 "interpreter to create the specified mailbox, if needed, before attempting to "
 "deliver the message into the specified mailbox."
 msgstr ""
+"Ja norādīts neobligātais arguments „:create“, tas liek Sieve interpretatoram "
+"vajadzības gadījumā izveidot norādīto pastkastīti, pirms mēģināt piegādāt "
+"tajā vēstuli."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionfileinto.cpp:157
 #, kde-format
@@ -899,6 +977,9 @@ msgid ""
 "cancel the implicit \"keep\". Instead, it merely files or redirects a copy "
 "in addition to whatever else is happening to the message."
 msgstr ""
+"Ja norādīts neobligātais atslēgvārds „:copy“, iezīmētā komanda neatceļ "
+"netiešo „keep“. Tā vietā tā tikai ievieto mapē vai pārvirza kopiju papildus "
+"visam pārējam, kas notiek ar vēstuli."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionkeep.cpp:45
 #, kde-format
@@ -907,46 +988,49 @@ msgid ""
 "actions, if no filtering happens at all; generally, this simply means to "
 "file the message into the user's main mailbox."
 msgstr ""
+"Darbība „keep“ ir tā darbība, ko veic visu citu darbību vietā, ja filtrēšana "
+"nenotiek vispār; parasti tas vienkārši nozīmē ievietot vēstuli lietotāja "
+"galvenajā pastkastītē."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionkeep.cpp:56
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Add flags:"
-msgstr ""
+msgstr "Pievienot karogus:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionnotify.cpp:25
 #, kde-format
 msgid "Notify"
-msgstr ""
+msgstr "Paziņot"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionnotify.cpp:41
 #, kde-format
 msgctxt "@label:textbox"
 msgid "message:"
-msgstr ""
+msgstr "ziņojums:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionnotify.cpp:50
 #, kde-format
 msgctxt "@label:textbox"
 msgid "method:"
-msgstr ""
+msgstr "metode:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionnotify.cpp:134
 #, kde-format
 msgid ""
 "The \"notify\" action specifies that a notification should be sent to a user."
-msgstr ""
+msgstr "Darbība „notify“ nosaka, ka lietotājam jānosūta paziņojums."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionredirect.cpp:23
 #, kde-format
 msgid "Redirect"
-msgstr ""
+msgstr "Pārvirzīt"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionredirect.cpp:42
 #, kde-format
 msgctxt "@option:check"
 msgid "Use list"
-msgstr ""
+msgstr "Izmantot sarakstu"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionredirect.cpp:140
 #, kde-format
@@ -956,6 +1040,10 @@ msgid ""
 "action makes no changes to the message body or existing headers, but it may "
 "add new headers."
 msgstr ""
+"Darbību „redirect“ izmanto, lai nosūtītu vēstuli citam lietotājam uz "
+"norādīto adresi, kā to dara pasta pārsūtīšanas funkcija. Darbība „redirect“ "
+"nemaina vēstules pamattekstu vai esošās galvenes, bet var pievienot jaunas "
+"galvenes."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionredirect.cpp:144
 #, kde-format
@@ -964,11 +1052,14 @@ msgid ""
 "cancel the implicit \"keep\". Instead, it redirects a copy in addition to "
 "whatever else is happening to the message."
 msgstr ""
+"Ja norādīts neobligātais atslēgvārds „:copy“, iezīmētā komanda neatceļ "
+"netiešo „keep“. Tā vietā tā pārvirza kopiju papildus visam pārējam, kas "
+"notiek ar vēstuli."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreject.cpp:22
 #, kde-format
 msgid "Reject"
-msgstr ""
+msgstr "Noraidīt"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreject.cpp:88
 #, kde-format
@@ -976,11 +1067,12 @@ msgid ""
 " The \"reject\" action cancels the implicit keep and refuses delivery of a "
 "message."
 msgstr ""
+" Darbība „reject“ atceļ netiešo paturēšanu un atsakās piegādāt vēstuli."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionremoveflags.cpp:15
 #, kde-format
 msgid "Remove Flags"
-msgstr ""
+msgstr "Noņemt karogus"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionremoveflags.cpp:27
 #, kde-format
@@ -989,17 +1081,21 @@ msgid ""
 "clears flags previously set by \"set\"/\"addflag\". Calling removeflag with "
 "a flag that wasn't set before is not an error and is ignored."
 msgstr ""
+"Removeflag izmanto, lai noņemtu karogus no [IMAP] karogu saraksta. "
+"Removeflag notīra karogus, kas iepriekš iestatīti ar „set“/„addflag“. "
+"Removeflag izsaukšana ar karogu, kas iepriekš nebija iestatīts, nav kļūda un "
+"tiek ignorēta."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreplace.cpp:26
 #, kde-format
 msgid "Replace"
-msgstr ""
+msgstr "Aizstāt"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreplace.cpp:46
 #, kde-format
 msgctxt "@label:textbox"
 msgid "from:"
-msgstr ""
+msgstr "no:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreplace.cpp:144
 #, kde-format
@@ -1007,11 +1103,13 @@ msgid ""
 "The \"replace\" command is defined to allow a MIME part to be replaced with "
 "the text supplied in the command."
 msgstr ""
+"Komanda „replace“ paredzēta, lai MIME daļu aizstātu ar komandā norādīto "
+"tekstu."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreturn.cpp:15
 #, kde-format
 msgid "Return"
-msgstr ""
+msgstr "Atgriezties"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionreturn.cpp:32
 #, kde-format
@@ -1019,11 +1117,13 @@ msgid ""
 "The \"return\" command stops processing of the immediately included script "
 "only and returns processing control to the script that includes it."
 msgstr ""
+"Komanda „return“ aptur tikai tieši iekļautā skripta apstrādi un atgriež "
+"apstrādes vadību skriptam, kas to iekļauj."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetflags.cpp:15
 #, kde-format
 msgid "Set Flags"
-msgstr ""
+msgstr "Iestatīt karogus"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetflags.cpp:26
 #, kde-format
@@ -1031,17 +1131,19 @@ msgid ""
 "Setflag is used for setting [IMAP] system flags or keywords. Setflag "
 "replaces any previously set flags."
 msgstr ""
+"Setflag izmanto [IMAP] sistēmas karogu vai atslēgvārdu iestatīšanai. Setflag "
+"aizstāj visus iepriekš iestatītos karogus."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:25
 #, kde-format
 msgid "Variable"
-msgstr ""
+msgstr "Mainīgais"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:43
 #, kde-format
 msgctxt "@option:check"
 msgid "Protect special character"
-msgstr ""
+msgstr "Aizsargāt speciālās rakstzīmes"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:49
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvironment.cpp:51
@@ -1051,18 +1153,18 @@ msgstr ""
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Value:"
-msgstr ""
+msgstr "Vērtība:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:58
 #, kde-format
 msgctxt "@label:textbox"
 msgid "In variable:"
-msgstr ""
+msgstr "Mainīgajā:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:109
 #, kde-format
 msgid "Script needs regex support, but server does not have it."
-msgstr ""
+msgstr "Skriptam vajadzīgs regulāro izteiksmju atbalsts, bet serverim tā nav."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:176
 #, kde-format
@@ -1070,6 +1172,7 @@ msgid ""
 "The \"set\" action stores the specified value in the variable identified by "
 "name."
 msgstr ""
+"Darbība „set“ saglabā norādīto vērtību mainīgajā, ko identificē nosaukums."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionsetvariable.cpp:179
 #, kde-format
@@ -1079,11 +1182,15 @@ msgid ""
 "Every character with special meaning (. , *, ? , etc.) is prefixed with \\ "
 "in the expansion"
 msgstr ""
+"Šis modifikators pievieno vajadzīgo citēšanu, lai nodrošinātu, ka izvērstais "
+"teksts atbilst tikai burtiskam gadījumam, ja to izmanto kā :regex parametru. "
+"Katrai rakstzīmei ar īpašu nozīmi (. , *, ? utt.) izvēršanā tiek pievienots "
+"prefikss \\"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionstop.cpp:16
 #, kde-format
 msgid "Stop"
-msgstr ""
+msgstr "Apturēt"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionstop.cpp:27
 #, kde-format
@@ -1091,41 +1198,43 @@ msgid ""
 "The \"stop\" action ends all processing.  If the implicit keep has not been "
 "cancelled, then it is taken."
 msgstr ""
+"Darbība „stop“ beidz visu apstrādi. Ja netiešā paturēšana nav atcelta, tā "
+"tiek izpildīta."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:30
 #, kde-format
 msgid "Vacation"
-msgstr ""
+msgstr "Atvaļinājums"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "day:"
-msgstr ""
+msgstr "diena:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
 #, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr ""
+msgstr "Noklusējums"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Message subject:"
-msgstr ""
+msgstr "Vēstules temats:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:72
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Additional email:"
-msgstr ""
+msgstr "Papildu e-pasts:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:81
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Vacation reason:"
-msgstr ""
+msgstr "Atvaļinājuma iemesls:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:202
 #, kde-format
@@ -1135,6 +1244,10 @@ msgid ""
 "provide correspondents with notification that the user is away for an "
 "extended period of time and that they should not expect quick responses."
 msgstr ""
+"Darbība „vacation“ īsteno atvaļinājuma automātisko atbildētāju, līdzīgu "
+"komandai vacation, kas pieejama daudzās Unix versijās. Tās mērķis ir paziņot "
+"sarakstes partneriem, ka lietotājs ilgāku laiku ir prom un nevajag gaidīt "
+"ātras atbildes."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:206
 #, kde-format
@@ -1144,6 +1257,9 @@ msgid ""
 "are cases when one needs more granularity, if one would like to generate "
 "\"vacation\" replies more frequently."
 msgstr ""
+"Ar parametru „:days“ tā ierobežo automātisko atbilžu skaitu vienam sūtītājam "
+"līdz vienai ik pēc [n] dienām norādīto dienu skaitu. Taču ir gadījumi, kad "
+"vajadzīga lielāka precizitāte, ja „vacation“ atbildes jāģenerē biežāk."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:208
 #, kde-format
@@ -1151,166 +1267,168 @@ msgid ""
 "This extension defines a \":seconds\" parameter to provide more granularity "
 "for such situations."
 msgstr ""
+"Šis paplašinājums definē parametru „:seconds“, lai šādās situācijās "
+"nodrošinātu lielāku precizitāti."
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/addresslineedit.cpp:28
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Define Email Address…"
-msgstr ""
+msgstr "Definējiet e-pasta adresi…"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/multilineedit.cpp:15
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter message…"
-msgstr ""
+msgstr "Ievadiet ziņojumu…"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectaddheaderpositioncombobox.cpp:25
 #, kde-format
 msgid "Insert at the beginning"
-msgstr ""
+msgstr "Ievietot sākumā"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectaddheaderpositioncombobox.cpp:26
 #, kde-format
 msgid "Append at the end"
-msgstr ""
+msgstr "Pievienot beigās"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:32
 #, kde-format
 msgctxt "@title:window"
 msgid "Flags"
-msgstr ""
+msgstr "Karogi"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:74
 #, kde-format
 msgid "Deleted"
-msgstr ""
+msgstr "Dzēsta"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:77
 #, kde-format
 msgid "Answered"
-msgstr ""
+msgstr "Atbildēta"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:80
 #, kde-format
 msgid "Flagged"
-msgstr ""
+msgstr "Atzīmēta"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:83
 #, kde-format
 msgid "Seen"
-msgstr ""
+msgstr "Redzēta"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:88
 #, kde-format
 msgid "Draft"
-msgstr ""
+msgstr "Melnraksts"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:125
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Click on button for selecting flags…"
-msgstr ""
+msgstr "Noklikšķiniet uz pogas, lai izvēlētos karogus…"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:129
 #, kde-format
 msgid "…"
-msgstr ""
+msgstr "…"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectflagswidget.cpp:130
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Select Flags"
-msgstr ""
+msgstr "Izvēlēties karogus"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectimportancecombobox.cpp:27
 #, kde-format
 msgid "high importance"
-msgstr ""
+msgstr "liela svarīguma"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectimportancecombobox.cpp:28
 #, kde-format
 msgid "normal importance"
-msgstr ""
+msgstr "parasta svarīguma"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectimportancecombobox.cpp:29
 #, kde-format
 msgid "low importance"
-msgstr ""
+msgstr "maza svarīguma"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvacationcombobox.cpp:26
 #, kde-format
 msgid "days"
-msgstr ""
+msgstr "dienas"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvacationcombobox.cpp:27
 #, kde-format
 msgid "seconds"
-msgstr ""
+msgstr "sekundes"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvariablemodifiercombobox.cpp:26
 #, kde-format
 msgid "None"
-msgstr ""
+msgstr "Nav"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvariablemodifiercombobox.cpp:27
 #, kde-format
 msgid "Lower"
-msgstr ""
+msgstr "Mazie burti"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvariablemodifiercombobox.cpp:28
 #, kde-format
 msgid "Upper"
-msgstr ""
+msgstr "Lielie burti"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvariablemodifiercombobox.cpp:29
 #, kde-format
 msgid "Lower first letter"
-msgstr ""
+msgstr "Pirmais burts mazais"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvariablemodifiercombobox.cpp:30
 #, kde-format
 msgid "Upper first letter"
-msgstr ""
+msgstr "Pirmais burts lielais"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvariablemodifiercombobox.cpp:31
 #, kde-format
 msgid "Quote wildcard"
-msgstr ""
+msgstr "Citēt aizstājējzīmi"
 
 #: ksieveui/autocreatescripts/sieveactions/widgets/selectvariablemodifiercombobox.cpp:32
 #, kde-format
 msgid "Length"
-msgstr ""
+msgstr "Garums"
 
 #: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:66
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Please select an action."
-msgstr ""
+msgstr "Lūdzu, izvēlieties darbību."
 
 #: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:143
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:114
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Add comment"
-msgstr ""
+msgstr "Pievienot komentāru"
 
 #: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:289
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:257
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:425
 #, kde-format
 msgid "Script contains unsupported feature \"%1\""
-msgstr ""
+msgstr "Skripts satur neatbalstītu iespēju „%1“"
 
 #: ksieveui/autocreatescripts/sieveactionwidgetlister.cpp:425
 #, kde-format
 msgid "We detected a loop if in a loop if. It's not supported"
-msgstr ""
+msgstr "Konstatēts „loop if“ cikla „if“ iekšienē. Tas netiek atbalstīts"
 
 #: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:34
 #, kde-format
 msgid "Unknown tag \"%1\" during parsing condition \"%2\""
-msgstr ""
+msgstr "Parsējot nosacījumu „%2“, atrasta nezināma birka „%1“"
 
 #: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:44
 #, kde-format
@@ -1318,30 +1436,32 @@ msgid ""
 "Too many argument found for \"%1\", max value is %2, number of value found "
 "%3 for %4"
 msgstr ""
+"„%1“ atrasts pārāk daudz argumentu, maksimālā vērtība ir %2, %4 atrasto "
+"vērtību skaits ir %3"
 
 #: ksieveui/autocreatescripts/sieveconditions/sievecondition.cpp:49
 #, kde-format
 msgid "An unknown tag value \"%1\" was found during parsing condition \"%2\"."
-msgstr ""
+msgstr "Parsējot nosacījumu „%2“, atrasta nezināma birkas vērtība „%1“."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionaddress.cpp:27
 #, kde-format
 msgid "Address"
-msgstr ""
+msgstr "Adrese"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionaddress.cpp:56
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvelope.cpp:58
 #, kde-format
 msgctxt "@label:textbox"
 msgid "address:"
-msgstr ""
+msgstr "adrese:"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionaddress.cpp:63
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvelope.cpp:66
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Use ; to separate emails"
-msgstr ""
+msgstr "E-pasta adreses atdaliet ar ;"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionaddress.cpp:98
 #, kde-format
@@ -1351,11 +1471,14 @@ msgid ""
 "specified part of the address, as modified by the comparator and the match "
 "keyword."
 msgstr ""
+"Tests „address“ salīdzina interneta adreses strukturētās galvenēs, kas satur "
+"adreses. Tas atgriež „patiess“, ja kāda galvene satur kādu atslēgu "
+"norādītajā adreses daļā, ņemot vērā salīdzinātāju un atbilstības atslēgvārdu."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionbody.cpp:24
 #, kde-format
 msgid "Body"
-msgstr ""
+msgstr "Pamatteksts"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionbody.cpp:89
 #, kde-format
@@ -1364,11 +1487,14 @@ msgid ""
 "anything following the first empty line after the header.  (The empty line "
 "itself, if present, is not considered to be part of the body.)"
 msgstr ""
+"Tests body salīdzina e-pasta vēstules pamatteksta saturu, t.i., visu, kas "
+"seko pirmajai tukšajai rindai aiz galvenes. (Pati tukšā rinda, ja tāda ir, "
+"netiek uzskatīta par pamatteksta daļu.)"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditioncurrentdate.cpp:23
 #, kde-format
 msgid "Currentdate"
-msgstr ""
+msgstr "Pašreizējais datums"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditioncurrentdate.cpp:80
 #, kde-format
@@ -1376,13 +1502,15 @@ msgid ""
 "The currentdate test is similar to the date test, except that it operates on "
 "the current date/time rather than a value extracted from the message header."
 msgstr ""
+"Tests currentdate ir līdzīgs testam date, tikai tas darbojas ar pašreizējo "
+"datumu/laiku, nevis vērtību, kas iegūta no vēstules galvenes."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiondate.cpp:27
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:44
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:237
 #, kde-format
 msgid "Date"
-msgstr ""
+msgstr "Datums"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiondate.cpp:97
 #, kde-format
@@ -1390,11 +1518,13 @@ msgid ""
 "The date test matches date/time information derived from headers containing "
 "date-time values."
 msgstr ""
+"Tests date salīdzina datuma/laika informāciju, kas iegūta no galvenēm ar "
+"datuma-laika vērtībām."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvelope.cpp:28
 #, kde-format
 msgid "Envelope"
-msgstr ""
+msgstr "Aploksne"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvelope.cpp:109
 #, kde-format
@@ -1402,17 +1532,19 @@ msgid ""
 "The \"envelope\" test is true if the specified part of the [SMTP] (or "
 "equivalent) envelope matches the specified key."
 msgstr ""
+"Tests „envelope“ ir patiess, ja norādītā [SMTP] (vai līdzvērtīgas) aploksnes "
+"daļa atbilst norādītajai atslēgai."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvironment.cpp:25
 #, kde-format
 msgid "Environment"
-msgstr ""
+msgstr "Vide"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvironment.cpp:35
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Item:"
-msgstr ""
+msgstr "Vienums:"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionenvironment.cpp:93
 #, kde-format
@@ -1421,21 +1553,23 @@ msgid ""
 "by the name string and matches it to the values specified in the key-list "
 "argument."
 msgstr ""
+"Tests environment iegūst vides informācijas vienumu, ko norāda nosaukuma "
+"virkne, un salīdzina to ar vērtībām, kas norādītas argumentā key-list."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionexists.cpp:24
 #, kde-format
 msgid "Exists"
-msgstr ""
+msgstr "Pastāv"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionexists.cpp:37
 #, kde-format
 msgid "exists"
-msgstr ""
+msgstr "pastāv"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionexists.cpp:38
 #, kde-format
 msgid "not exists"
-msgstr ""
+msgstr "nepastāv"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionexists.cpp:65
 #, kde-format
@@ -1444,27 +1578,29 @@ msgid ""
 "argument exist within the message.  All of the headers must exist or the "
 "test is false."
 msgstr ""
+"Tests „exists“ ir patiess, ja argumentā header-names uzskaitītās galvenes "
+"pastāv vēstulē. Jāpastāv visām galvenēm, citādi tests ir nepatiess."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionfalse.cpp:22
 #, kde-format
 msgid "False"
-msgstr ""
+msgstr "Nepatiess"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionfalse.cpp:33
 #, kde-format
 msgctxt "@label:textbox"
 msgid "false"
-msgstr ""
+msgstr "nepatiess"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionfalse.cpp:45
 #, kde-format
 msgid "The \"false\" test always evaluates to false."
-msgstr ""
+msgstr "Tests „false“ vienmēr dod rezultātu „nepatiess“."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionhasflag.cpp:27
 #, kde-format
 msgid "Has Flag"
-msgstr ""
+msgstr "Ir karogs"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionhasflag.cpp:49
 #, kde-format
@@ -1473,6 +1609,8 @@ msgid ""
 "Variable name\n"
 " (if empty it uses internal variable):"
 msgstr ""
+"Mainīgā nosaukums\n"
+" (ja tukšs, izmanto iekšējo mainīgo):"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionhasflag.cpp:130
 #, kde-format
@@ -1480,17 +1618,19 @@ msgid ""
 "The hasflag test evaluates to true if any of the variables matches any flag "
 "name."
 msgstr ""
+"Tests hasflag ir patiess, ja kāds no mainīgajiem atbilst kādam karoga "
+"nosaukumam."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:25
 #, kde-format
 msgid "Header"
-msgstr ""
+msgstr "Galvene"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:49
 #, kde-format
 msgctxt "@label:textbox"
 msgid "With value:"
-msgstr ""
+msgstr "Ar vērtību:"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionheader.cpp:77
 #, kde-format
@@ -1498,17 +1638,19 @@ msgid ""
 "The \"header\" test evaluates to true if the value of any of the named "
 "headers, ignoring leading and trailing whitespace, matches any key."
 msgstr ""
+"Tests „header“ ir patiess, ja kādas no nosauktajām galvenēm vērtība, neņemot "
+"vērā sākuma un beigu atstarpes, atbilst kādai atslēgai."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionihave.cpp:23
 #, kde-format
 msgid "IHave"
-msgstr ""
+msgstr "IHave"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionihave.cpp:37
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Use \",\" to separate capabilities"
-msgstr ""
+msgstr "Iespējas atdaliet ar „,“"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionihave.cpp:69
 #, kde-format
@@ -1516,11 +1658,13 @@ msgid ""
 "The \"ihave\" test provides a means for Sieve scripts to test for the "
 "existence of a given extension prior to actually using it."
 msgstr ""
+"Tests „ihave“ ļauj Sieve skriptiem pārbaudīt, vai noteikts paplašinājums "
+"pastāv, pirms to izmantot."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmailboxexists.cpp:22
 #, kde-format
 msgid "Mailbox exists"
-msgstr ""
+msgstr "Pastkastīte pastāv"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmailboxexists.cpp:68
 #, kde-format
@@ -1529,11 +1673,14 @@ msgid ""
 "names\" argument exist in the mailstore, and each allows the user in whose "
 "context the Sieve script runs to \"deliver\" messages into it."
 msgstr ""
+"Tests „mailboxexists“ ir patiess, ja visas argumentā „mailbox-names“ "
+"uzskaitītās pastkastītes pastāv pasta krātuvē un katra ļauj lietotājam, kura "
+"kontekstā darbojas Sieve skripts, tajā „piegādāt“ vēstules."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadata.cpp:28
 #, kde-format
 msgid "Meta Data"
-msgstr ""
+msgstr "Metadati"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadata.cpp:48
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:35
@@ -1541,15 +1688,14 @@ msgstr ""
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Mailbox:"
-msgstr ""
+msgstr "Pastkastīte:"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadata.cpp:58
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionservermetadata.cpp:56
-#, fuzzy, kde-format
-#| msgid "Unknown error"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Annotations:"
-msgstr "Neiznāma kļūda"
+msgstr "Anotācijas:"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadata.cpp:123
 #, kde-format
@@ -1559,19 +1705,21 @@ msgid ""
 "list\". The test returns true if the annotation exists and its value matches "
 "any of the keys."
 msgstr ""
+"Šis tests iegūst pastkastītes „mailbox“ anotācijas „annotation-name“ "
+"vērtību. Iegūtā vērtība tiek salīdzināta ar „key-list“. Tests atgriež "
+"„patiess“, ja anotācija pastāv un tās vērtība atbilst kādai no atslēgām."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:24
 #, kde-format
 msgid "Metadata exists"
-msgstr ""
+msgstr "Metadati pastāv"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:44
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionservermetadataexists.cpp:33
-#, fuzzy, kde-format
-#| msgid "Unknown error"
+#, kde-format
 msgctxt "@label:textbox"
 msgid "Annotation:"
-msgstr "Neiznāma kļūda"
+msgstr "Anotācija:"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionmetadataexists.cpp:84
 #, kde-format
@@ -1579,11 +1727,13 @@ msgid ""
 "The \"metadataexists\" test is true if all of the annotations listed in the "
 "\"annotation-names\" argument exist for the specified mailbox."
 msgstr ""
+"Tests „metadataexists“ ir patiess, ja visas argumentā „annotation-names“ "
+"uzskaitītās anotācijas pastāv norādītajai pastkastītei."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionservermetadata.cpp:27
 #, kde-format
 msgid "Server Meta Data"
-msgstr ""
+msgstr "Servera metadati"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionservermetadata.cpp:121
 #, kde-format
@@ -1592,11 +1742,14 @@ msgid ""
 "The retrieved value is compared to the \"key-list\". The test returns true "
 "if the annotation exists and its value matches any of the keys."
 msgstr ""
+"Šis tests iegūst servera anotācijas „annotation-name“ vērtību. Iegūtā "
+"vērtība tiek salīdzināta ar „key-list“. Tests atgriež „patiess“, ja "
+"anotācija pastāv un tās vērtība atbilst kādai no atslēgām."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionservermetadataexists.cpp:22
 #, kde-format
 msgid "Server Meta Data Exists"
-msgstr ""
+msgstr "Servera metadati pastāv"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionservermetadataexists.cpp:69
 #, kde-format
@@ -1604,21 +1757,23 @@ msgid ""
 "The \"servermetadataexists\" test is true if all of the server annotations "
 "listed in the \"annotation-names\" argument exist."
 msgstr ""
+"Tests „servermetadataexists“ ir patiess, ja visas argumentā „annotation-"
+"names“ uzskaitītās servera anotācijas pastāv."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionsize.cpp:22
 #, kde-format
 msgid "Size"
-msgstr ""
+msgstr "Izmērs"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionsize.cpp:35
 #, kde-format
 msgid "under"
-msgstr ""
+msgstr "zem"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionsize.cpp:36
 #, kde-format
 msgid "over"
-msgstr ""
+msgstr "virs"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionsize.cpp:59
 #, kde-format
@@ -1627,17 +1782,19 @@ msgid ""
 "tagged argument of \":over\" or \":under\", followed by a number "
 "representing the size of the message."
 msgstr ""
+"Tests „size“ attiecas uz vēstules izmēru. Tas pieņem iezīmētu argumentu „:"
+"over“ vai „:under“, kam seko skaitlis, kas norāda vēstules izmēru."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionspamtest.cpp:25
 #, kde-format
 msgid "Spam Test"
-msgstr ""
+msgstr "Mēstuļu tests"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionspamtest.cpp:38
 #, kde-format
 msgctxt "@option:check"
 msgid "Percent"
-msgstr ""
+msgstr "Procenti"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionspamtest.cpp:111
 #, kde-format
@@ -1646,27 +1803,29 @@ msgid ""
 "of either \"spamtest\" or \"spamtestplus\" for use with the capability "
 "mechanism."
 msgstr ""
+"Sieve īstenojumi, kas īsteno testu „spamtest“, iespēju mehānismam izmanto "
+"identifikatoru „spamtest“ vai „spamtestplus“."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiontrue.cpp:22
 #, kde-format
 msgid "True"
-msgstr ""
+msgstr "Patiess"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiontrue.cpp:33
 #, kde-format
 msgctxt "@label:textbox"
 msgid "true"
-msgstr ""
+msgstr "patiess"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditiontrue.cpp:45
 #, kde-format
 msgid "The \"true\" test always evaluates to true."
-msgstr ""
+msgstr "Tests „true“ vienmēr dod rezultātu „patiess“."
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionvirustest.cpp:24
 #, kde-format
 msgid "Virus Test"
-msgstr ""
+msgstr "Vīrusu tests"
 
 #: ksieveui/autocreatescripts/sieveconditions/sieveconditionvirustest.cpp:92
 #, kde-format
@@ -1674,293 +1833,295 @@ msgid ""
 "Sieve implementations that implement the \"virustest\" test have an "
 "identifier of \"virustest\" for use with the capability mechanism."
 msgstr ""
+"Sieve īstenojumiem, kas īsteno testu „virustest“, iespēju mehānismam ir "
+"identifikators „virustest“."
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectaddresspartcombobox.cpp:28
 #, kde-format
 msgid "all"
-msgstr ""
+msgstr "viss"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectaddresspartcombobox.cpp:29
 #, kde-format
 msgid "localpart"
-msgstr ""
+msgstr "lokālā daļa"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectaddresspartcombobox.cpp:30
 #, kde-format
 msgid "domain"
-msgstr ""
+msgstr "domēns"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectaddresspartcombobox.cpp:32
 #, kde-format
 msgid "user"
-msgstr ""
+msgstr "lietotājs"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectaddresspartcombobox.cpp:33
 #, kde-format
 msgid "detail"
-msgstr ""
+msgstr "detaļa"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectbodytypewidget.cpp:35
 #, kde-format
 msgid "raw"
-msgstr ""
+msgstr "neapstrādāts"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectbodytypewidget.cpp:36
 #, kde-format
 msgid "content"
-msgstr ""
+msgstr "saturs"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectbodytypewidget.cpp:37
 #, kde-format
 msgid "text"
-msgstr ""
+msgstr "teksts"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:41
 #, kde-format
 msgid "Year"
-msgstr ""
+msgstr "Gads"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:42
 #, kde-format
 msgid "Month"
-msgstr ""
+msgstr "Mēnesis"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:43
 #, kde-format
 msgid "Day"
-msgstr ""
+msgstr "Diena"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:45
 #, kde-format
 msgid "Julian"
-msgstr ""
+msgstr "Jūlija"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:46
 #, kde-format
 msgid "Hour"
-msgstr ""
+msgstr "Stunda"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:47
 #, kde-format
 msgid "Minute"
-msgstr ""
+msgstr "Minūte"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:48
 #, kde-format
 msgid "Second"
-msgstr ""
+msgstr "Sekunde"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:49
 #, kde-format
 msgid "Time"
-msgstr ""
+msgstr "Laiks"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:50
 #, kde-format
 msgid "iso8601"
-msgstr ""
+msgstr "iso8601"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:51
 #, kde-format
 msgid "std11"
-msgstr ""
+msgstr "std11"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:52
 #, kde-format
 msgid "Zone"
-msgstr ""
+msgstr "Josla"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectdatewidget.cpp:53
 #, kde-format
 msgid "Weekday"
-msgstr ""
+msgstr "Nedēļas diena"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:28
 msgid "Select multiple headers…"
-msgstr ""
+msgstr "Izvēlēties vairākas galvenes…"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:35
 #, kde-format
 msgctxt "@title:window"
 msgid "Headers"
-msgstr ""
+msgstr "Galvenes"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:54
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Add new header:"
-msgstr ""
+msgstr "Pievienot jaunu galveni:"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:227
 #, kde-format
 msgid "From"
-msgstr ""
+msgstr "No"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:228
 #, kde-format
 msgid "To"
-msgstr ""
+msgstr "Kam"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:229
 #, kde-format
 msgid "Reply To"
-msgstr ""
+msgstr "Atbildēt"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:230
 #, kde-format
 msgid "Cc"
-msgstr ""
+msgstr "Kopija"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:231
 #, kde-format
 msgid "Bcc"
-msgstr ""
+msgstr "Neredzamā kopija"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:232
 #, kde-format
 msgid "Resent From"
-msgstr ""
+msgstr "Pārsūtīts no"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:233
 #, kde-format
 msgid "Resent To"
-msgstr ""
+msgstr "Pārsūtīts kam"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:234
 #, kde-format
 msgid "Sender"
-msgstr ""
+msgstr "Sūtītājs"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:236
 #, kde-format
 msgid "Subject"
-msgstr ""
+msgstr "Temats"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:238
 #, kde-format
 msgid "Message Id"
-msgstr ""
+msgstr "Vēstules ID"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectheadertypecombobox.cpp:239
 #, kde-format
 msgid "Content type"
-msgstr ""
+msgstr "Satura tips"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectrelationalmatchtype.cpp:57
 #, kde-format
 msgid "Value"
-msgstr ""
+msgstr "Vērtība"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectrelationalmatchtype.cpp:58
 #, kde-format
 msgid "Count"
-msgstr ""
+msgstr "Skaits"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectrelationalmatchtype.cpp:62
 #, kde-format
 msgid "Greater than"
-msgstr ""
+msgstr "Lielāks par"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectrelationalmatchtype.cpp:63
 #, kde-format
 msgid "Greater than or equal"
-msgstr ""
+msgstr "Lielāks vai vienāds ar"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectrelationalmatchtype.cpp:64
 #, kde-format
 msgid "Less than"
-msgstr ""
+msgstr "Mazāks par"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectrelationalmatchtype.cpp:65
 #, kde-format
 msgid "Less than or equal"
-msgstr ""
+msgstr "Mazāks vai vienāds ar"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectrelationalmatchtype.cpp:66
 #, kde-format
 msgid "Equal to"
-msgstr ""
+msgstr "Vienāds ar"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectrelationalmatchtype.cpp:67
 #, kde-format
 msgid "Not equal to"
-msgstr ""
+msgstr "Nav vienāds ar"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizetypecombobox.cpp:26
 #, kde-format
 msgid "Bytes"
-msgstr ""
+msgstr "Baiti"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizetypecombobox.cpp:27
 #, kde-format
 msgid "KiB"
-msgstr ""
+msgstr "KiB"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizetypecombobox.cpp:28
 #, kde-format
 msgid "MiB"
-msgstr ""
+msgstr "MiB"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizetypecombobox.cpp:29
 #, kde-format
 msgid "GiB"
-msgstr ""
+msgstr "GiB"
 
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
 #, kde-format
 msgid "The size %1 is too big for \"%2\""
-msgstr ""
+msgstr "„%2“: izmērs %1 ir pārāk liels"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Please select a condition."
-msgstr ""
+msgstr "Lūdzu, izvēlieties nosacījumu."
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
 #, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
-msgstr ""
+msgstr "ne"
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:33
 #, kde-format
 msgid "Sieve Script"
-msgstr ""
+msgstr "Sieve skripts"
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:74
 #, kde-format
 msgid ""
 "The graphical mode cannot show this script without changing what it does."
-msgstr ""
+msgstr "Grafiskajā režīmā šo skriptu nevar parādīt, nemainot tā darbību."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
 #, kde-format
 msgid "The graphical mode cannot keep all the comments of this script."
-msgstr ""
+msgstr "Grafiskajā režīmā nevar saglabāt visus šī skripta komentārus."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
 msgid "Error during importing script. Do you want to switch to text mode?"
-msgstr ""
+msgstr "Kļūda, importējot skriptu. Vai vēlaties pārslēgties uz teksta režīmu?"
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:152
 #, kde-format
 msgctxt "@action:button"
 msgid "Switch to Text Mode"
-msgstr ""
+msgstr "Pārslēgties uz teksta režīmu"
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:153
 #, kde-format
 msgctxt "@action:button"
 msgid "Do Not Switch"
-msgstr ""
+msgstr "Nepārslēgties"
 
 #: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:31
 #, kde-format
 msgctxt "@option:check"
 msgid "Add ForEveryPart loop"
-msgstr ""
+msgstr "Pievienot ForEveryPart ciklu"
 
 #: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:63
 #, kde-format
@@ -1969,34 +2130,37 @@ msgid ""
 "a message, including nested parts, depth first, and applies the commands in "
 "the specified block to each of them."
 msgstr ""
+"„foreverypart“ ir iterators, kas iziet cauri katrai vēstules MIME daļai, "
+"ieskaitot ligzdotās daļas, vispirms dziļumā, un katrai no tām piemēro "
+"norādītā bloka komandas."
 
 #: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:94
 #, kde-format
 msgid "Unknown tagValue \"%1\" during loading loop \"for\""
-msgstr ""
+msgstr "Ielādējot ciklu „for“, atrasta nezināma tagValue „%1“"
 
 #: ksieveui/autocreatescripts/sieveforeverypartwidget.cpp:104
 #, kde-format
 msgid "Unknown tag \"%1\" during loading loop \"for\""
-msgstr ""
+msgstr "Ielādējot ciklu „for“, atrasta nezināma birka „%1“"
 
 #: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:61
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Variable name:"
-msgstr ""
+msgstr "Mainīgā nosaukums:"
 
 #: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:68
 #, kde-format
 msgctxt "@option:check"
 msgid "Set value to:"
-msgstr ""
+msgstr "Iestatīt vērtību uz:"
 
 #: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:134
 #: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:326
 #, kde-format
 msgid "Unknown tag \"%1\" during loading of variables."
-msgstr ""
+msgstr "Ielādējot mainīgos, atrasta nezināma birka „%1“."
 
 #: ksieveui/autocreatescripts/sieveglobalvariablewidget.cpp:185
 #, kde-format
@@ -2006,46 +2170,49 @@ msgid ""
 "it global, the name specifies a separate, non-global variable within that "
 "script."
 msgstr ""
+"Mainīgajam ir globāls tvērums visos skriptos, kas to deklarējuši ar komandu "
+"„global“. Ja skripts izmanto šo mainīgā nosaukumu, nedeklarējot to kā "
+"globālu, nosaukums apzīmē atsevišķu, neglobālu mainīgo šajā skriptā."
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:45
 #, kde-format
 msgid "personal"
-msgstr ""
+msgstr "personisks"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:46
 #, kde-format
 msgid "global"
-msgstr ""
+msgstr "globāls"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:60
 #, kde-format
 msgid "Unknown location type \"%1\" during parsing includes"
-msgstr ""
+msgstr "Parsējot iekļāvumus, atrasts nezināms atrašanās vietas tips „%1“"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:132
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Include:"
-msgstr ""
+msgstr "Iekļaut:"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:138
 #: ksieveui/templates/sievetemplateeditdialog.cpp:57
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Name:"
-msgstr ""
+msgstr "Nosaukums:"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:147
 #, kde-format
 msgctxt "@option:check"
 msgid "Optional"
-msgstr ""
+msgstr "Neobligāts"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:151
 #, kde-format
 msgctxt "@option:check"
 msgid "Once"
-msgstr ""
+msgstr "Vienreiz"
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:223
 #, kde-format
@@ -2055,133 +2222,136 @@ msgid ""
 "single string argument representing the name of the script to include for "
 "processing at that point."
 msgstr ""
+"Komanda „include“ pieņem neobligātu parametru „location“, neobligātu "
+"parametru „:once“, neobligātu parametru „:optional“ un vienu virknes "
+"argumentu, kas norāda skripta nosaukumu, ko šajā vietā iekļaut apstrādei."
 
 #: ksieveui/autocreatescripts/sieveincludewidget.cpp:344
 #, kde-format
 msgid "We can not add more includes elements."
-msgstr ""
+msgstr "Vairāk iekļaušanas elementu pievienot nevar."
 
 #: ksieveui/autocreatescripts/sievescriptblockwidget.cpp:37
 #, kde-format
 msgid "Conditions"
-msgstr ""
+msgstr "Nosacījumi"
 
 #: ksieveui/autocreatescripts/sievescriptblockwidget.cpp:40
 #, kde-format
 msgctxt "@option:radio"
 msgid "Match all messages"
-msgstr ""
+msgstr "Atbilst visas vēstules"
 
 #: ksieveui/autocreatescripts/sievescriptblockwidget.cpp:41
 #, kde-format
 msgctxt "@option:radio"
 msgid "Match a&ll of the following"
-msgstr ""
+msgstr "Atbilst v&isi šie"
 
 #: ksieveui/autocreatescripts/sievescriptblockwidget.cpp:42
 #, kde-format
 msgctxt "@option:radio"
 msgid "Match an&y of the following"
-msgstr ""
+msgstr "Atbilst ja&bkurš no šiem"
 
 #: ksieveui/autocreatescripts/sievescriptblockwidget.cpp:70
 #, kde-format
 msgid "Actions"
-msgstr ""
+msgstr "Darbības"
 
 #: ksieveui/autocreatescripts/sievescriptblockwidget.cpp:85
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Add new block:"
-msgstr ""
+msgstr "Pievienot jaunu bloku:"
 
 #: ksieveui/autocreatescripts/sievescriptblockwidget.cpp:89
 #, kde-format
 msgid "\"elsif\" block"
-msgstr ""
+msgstr "„elsif“ bloks"
 
 #: ksieveui/autocreatescripts/sievescriptblockwidget.cpp:90
 #, kde-format
 msgid "\"else\" block"
-msgstr ""
+msgstr "„else“ bloks"
 
 #: ksieveui/autocreatescripts/sievescriptdescriptiondialog.cpp:27
 #, kde-format
 msgctxt "@title:window"
 msgid "Description"
-msgstr ""
+msgstr "Apraksts"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:129
 #, kde-format
 msgctxt "Move selected filter up."
 msgid "Up"
-msgstr ""
+msgstr "Uz augšu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:130
 #, kde-format
 msgctxt "Move selected filter down."
 msgid "Down"
-msgstr ""
+msgstr "Uz leju"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:131
 #, kde-format
 msgctxt "Move selected filter to the top."
 msgid "Top"
-msgstr ""
+msgstr "Uz sākumu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:132
 #, kde-format
 msgctxt "Move selected filter to the bottom."
 msgid "Bottom"
-msgstr ""
+msgstr "Uz beigām"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:144
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "New Script"
-msgstr ""
+msgstr "Jauns skripts"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:150
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Delete Script"
-msgstr ""
+msgstr "Dzēst skriptu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:154
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Rename Script"
-msgstr ""
+msgstr "Pārdēvēt skriptu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:160
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Edit Script Description"
-msgstr ""
+msgstr "Rediģēt skripta aprakstu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:189
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "New Script"
-msgstr ""
+msgstr "Jauns skripts"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:194
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Rename Script"
-msgstr ""
+msgstr "Pārdēvēt skriptu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:199
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Edit Script Description"
-msgstr ""
+msgstr "Rediģēt skripta aprakstu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:204
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Delete Script"
-msgstr ""
+msgstr "Dzēst skriptu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:258
 #: ksieveui/widgets/managesievewidget.cpp:261
@@ -2190,136 +2360,137 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "New Script"
-msgstr ""
+msgstr "Jauns skripts"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:258
 #, kde-format
 msgid "New script name:"
-msgstr ""
+msgstr "Jaunā skripta nosaukums:"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:270
 #, kde-format
 msgid "Do you want to delete \"%1\" script?"
-msgstr ""
+msgstr "Vai vēlaties dzēst skriptu „%1“?"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:271
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Script"
-msgstr ""
+msgstr "Dzēst skriptu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:291
 #, kde-format
 msgctxt "@title:window"
 msgid "Rename Script"
-msgstr ""
+msgstr "Pārdēvēt skriptu"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:291
 #, kde-format
 msgid "New name for the script:"
-msgstr ""
+msgstr "Jaunais skripta nosaukums:"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
 #, kde-format
 msgid "A \";\" is missing after \"require\"."
-msgstr ""
+msgstr "Aiz „require“ trūkst „;“."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
 #, kde-format
 msgid "Only one rule is supported in a \"foreverypart\" loop."
-msgstr ""
+msgstr "Ciklā „foreverypart“ tiek atbalstīts tikai viens noteikums."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
 msgid "forEveryPart is not supported by your server"
-msgstr ""
+msgstr "Jūsu serveris neatbalsta forEveryPart"
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:681
 #, kde-format
 msgid "Script part %1"
-msgstr ""
+msgstr "Skripta daļa %1"
 
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:36
 #, kde-format
 msgid "Includes"
-msgstr ""
+msgstr "Iekļāvumi"
 
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:40
 #, kde-format
 msgid "Global Variable"
-msgstr ""
+msgstr "Globāls mainīgais"
 
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:46
 #, kde-format
 msgid "ForEveryPart"
-msgstr ""
+msgstr "ForEveryPart"
 
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:95
 #, kde-format
 msgid ""
 "Script should always have just one \"Else\" block. We cannot add another one."
 msgstr ""
+"Skriptam vienmēr jābūt tikai vienam blokam „Else“. Citu pievienot nevar."
 
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:111
 #, kde-format
 msgid "Main block"
-msgstr ""
+msgstr "Galvenais bloks"
 
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:113
 #, kde-format
 msgid "Block \"Elsif\""
-msgstr ""
+msgstr "Bloks „Elsif“"
 
 #: ksieveui/autocreatescripts/sievescriptpage.cpp:115
 #, kde-format
 msgid "Block \"Else\""
-msgstr ""
+msgstr "Bloks „Else“"
 
 #: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:29
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Parsing Error"
-msgstr ""
+msgstr "Sieve parsēšanas kļūda"
 
 #: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:38
 #: ksieveui/scriptsparsing/parsingresultdialog.cpp:40
 #, kde-format
 msgid "Save As…"
-msgstr ""
+msgstr "Saglabāt kā…"
 
 #: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:49
 #, kde-format
 msgid "Sieve script:"
-msgstr ""
+msgstr "Sieve skripts:"
 
 #: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:51
 #, kde-format
 msgid "Errors reported:"
-msgstr ""
+msgstr "Ziņotās kļūdas:"
 
 #: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:63
 #, kde-format
 msgid "All Files (*)"
-msgstr ""
+msgstr "Visas datnes (*)"
 
 #: ksieveui/autocreatescripts/sievescriptparsingerrordialog.cpp:64
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Log To File"
-msgstr ""
+msgstr "Saglabāt žurnālu datnē"
 
 #: ksieveui/autocreatescripts/sievescripttabwidget.cpp:47
 #: ksieveui/editor/sieveeditortabwidget.cpp:45
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Close Tab"
-msgstr ""
+msgstr "Aizvērt cilni"
 
 #: ksieveui/debug/sievedebugdialog.cpp:39
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Diagnostics"
-msgstr ""
+msgstr "Sieve diagnostika"
 
 #: ksieveui/debug/sievedebugdialog.cpp:65
 #, kde-format
@@ -2327,11 +2498,13 @@ msgid ""
 "Collecting diagnostic information about Sieve support…\n"
 "\n"
 msgstr ""
+"Vāc diagnostikas informāciju par Sieve atbalstu…\n"
+"\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:68
 #, kde-format
 msgid "No IMAP resource found."
-msgstr ""
+msgstr "IMAP resurss nav atrasts."
 
 #: ksieveui/debug/sievedebugdialog.cpp:92
 #, kde-format
@@ -2339,16 +2512,18 @@ msgid ""
 "Unable to get the info\n"
 "\n"
 msgstr ""
+"Nevar iegūt informāciju\n"
+"\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:109
 #, kde-format
 msgid "Collecting data for account '%1'…\n"
-msgstr ""
+msgstr "Vāc datus kontam „%1“…\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:110
 #, kde-format
 msgid "------------------------------------------------------------\n"
-msgstr ""
+msgstr "------------------------------------------------------------\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:124
 #, kde-format
@@ -2356,11 +2531,13 @@ msgid ""
 "(Account does not support Sieve)\n"
 "\n"
 msgstr ""
+"(Konts neatbalsta Sieve)\n"
+"\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:157
 #, kde-format
 msgid "Contents of script '%1':\n"
-msgstr ""
+msgstr "Skripta „%1“ saturs:\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:188
 #, kde-format
@@ -2368,6 +2545,8 @@ msgid ""
 "(This script is empty)\n"
 "\n"
 msgstr ""
+"(Šis skripts ir tukšs)\n"
+"\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:191
 #, kde-format
@@ -2377,21 +2556,25 @@ msgid ""
 "------------------------------------------------------------\n"
 "\n"
 msgstr ""
+"------------------------------------------------------------\n"
+"%1\n"
+"------------------------------------------------------------\n"
+"\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:209
 #, kde-format
 msgid "Sieve capabilities:\n"
-msgstr ""
+msgstr "Sieve iespējas:\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:212
 #, kde-format
 msgid "(No special capabilities available)"
-msgstr ""
+msgstr "(Nav pieejamu īpašu iespēju)"
 
 #: ksieveui/debug/sievedebugdialog.cpp:220
 #, kde-format
 msgid "Available Sieve scripts:\n"
-msgstr ""
+msgstr "Pieejamie Sieve skripti:\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:223
 #, kde-format
@@ -2399,6 +2582,8 @@ msgid ""
 "(No Sieve scripts available on this server)\n"
 "\n"
 msgstr ""
+"(Šajā serverī nav pieejamu Sieve skriptu)\n"
+"\n"
 
 #: ksieveui/debug/sievedebugdialog.cpp:230
 #, kde-format
@@ -2406,62 +2591,64 @@ msgid ""
 "Active script: '%1'\n"
 "\n"
 msgstr ""
+"Aktīvais skripts: „%1“\n"
+"\n"
 
 #: ksieveui/editor/sieveeditor.cpp:37
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit Sieve Script"
-msgstr ""
+msgstr "Rediģēt Sieve skriptu"
 
 #: ksieveui/editor/sieveeditor.cpp:170
 #, kde-format
 msgid "Script is modified. Do you want to close editor?"
-msgstr ""
+msgstr "Skripts ir mainīts. Vai vēlaties aizvērt redaktoru?"
 
 #: ksieveui/editor/sieveeditor.cpp:172
 #, kde-format
 msgctxt "@action:button"
 msgid "Close Editor"
-msgstr ""
+msgstr "Aizvērt redaktoru"
 
 #: ksieveui/editor/sieveeditor.cpp:173
 #, kde-format
 msgctxt "@action:button"
 msgid "Do Not Close"
-msgstr ""
+msgstr "Neaizvērt"
 
 #: ksieveui/editor/sieveeditorabstractwidget.cpp:31
 #, kde-format
 msgid "Sieve Files (*.siv);;All Files (*)"
-msgstr ""
+msgstr "Sieve datnes (*.siv);;Visas datnes (*)"
 
 #: ksieveui/editor/sieveeditorabstractwidget.cpp:32
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Script"
-msgstr ""
+msgstr "Saglabāt skriptu"
 
 #: ksieveui/editor/sieveeditorabstractwidget.cpp:58
 #, kde-format
 msgid "You will overwrite script. Do you want to continue?"
-msgstr ""
+msgstr "Jūs pārrakstīsiet skriptu. Vai vēlaties turpināt?"
 
 #: ksieveui/editor/sieveeditorabstractwidget.cpp:59
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Script"
-msgstr ""
+msgstr "Importēt skriptu"
 
 #: ksieveui/editor/sieveeditorabstractwidget.cpp:66
 #, kde-format
 msgid "*.siv;;sieve files (*.siv);;all files (*)"
-msgstr ""
+msgstr "*.siv;;Sieve datnes (*.siv);;visas datnes (*)"
 
 #: ksieveui/editor/sieveeditorabstractwidget.cpp:67
 #, kde-format
 msgctxt "@title:window"
 msgid "Import Script Sieve"
-msgstr ""
+msgstr "Importēt Sieve skriptu"
 
 #: ksieveui/editor/sieveeditorabstractwidget.cpp:73
 #, kde-format
@@ -2469,216 +2656,220 @@ msgid ""
 "Could not load the file %1:\n"
 "\"%2\" is the detailed error description."
 msgstr ""
+"Nevarēja ielādēt datni %1:\n"
+"kļūdas apraksts: „%2“."
 
 #: ksieveui/editor/sieveeditorabstractwidget.cpp:77
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Editor Error"
-msgstr ""
+msgstr "Sieve redaktora kļūda"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:65
 #, kde-format
 msgctxt "@action"
 msgid "Go to Line"
-msgstr ""
+msgstr "Iet uz rindu"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:70
 #, kde-format
 msgctxt "@action"
 msgid "Comment"
-msgstr ""
+msgstr "Komentēt"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:74
 #, kde-format
 msgctxt "@action"
 msgid "Uncomment"
-msgstr ""
+msgstr "Atkomentēt"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:78
 #, kde-format
 msgctxt "@action"
 msgid "Debug Sieve Script…"
-msgstr ""
+msgstr "Atkļūdot Sieve skriptu…"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:96
 #, kde-format
 msgctxt "@action"
 msgid "Wordwrap"
-msgstr ""
+msgstr "Vārdu aplaušana"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:113
 #, kde-format
 msgctxt "@title:menu"
 msgid "File"
-msgstr ""
+msgstr "Datne"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:116
 #, kde-format
 msgctxt "@title:menu"
 msgid "Edit"
-msgstr ""
+msgstr "Rediģēt"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:136
 #, kde-format
 msgctxt "@title:menu"
 msgid "View"
-msgstr ""
+msgstr "Skats"
 
 #: ksieveui/editor/sieveeditormenubar.cpp:142
 #, kde-format
 msgctxt "@title:menu"
 msgid "Tools"
-msgstr ""
+msgstr "Rīki"
 
 #: ksieveui/editor/sieveeditortabwidget.cpp:51
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Close All Other Tabs"
-msgstr ""
+msgstr "Aizvērt visas pārējās cilnes"
 
 #: ksieveui/editor/sieveeditortabwidget.cpp:56
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Close All Tabs"
-msgstr ""
+msgstr "Aizvērt visas cilnes"
 
 #: ksieveui/editor/sieveeditortabwidget.cpp:153
 #, kde-format
 msgid "Help"
-msgstr ""
+msgstr "Palīdzība"
 
 #: ksieveui/editor/sieveeditortabwidget.cpp:164
 #, kde-format
 msgid "Error during load page about %1"
-msgstr ""
+msgstr "Kļūda, ielādējot lapu par %1"
 
 #: ksieveui/editor/sieveeditortabwidget.cpp:182
 #, kde-format
 msgid "Help about: %1"
-msgstr ""
+msgstr "Palīdzība par: %1"
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:67
 #, kde-format
 msgid "Sieve Template:"
-msgstr ""
+msgstr "Sieve veidne:"
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:92
 #, kde-format
 msgid "Editor"
-msgstr ""
+msgstr "Redaktors"
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:146
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Show result from \"check syntax\""
-msgstr ""
+msgstr "Rādīt „sintakses pārbaudes“ rezultātu"
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:247
 #, kde-format
 msgid "Error during parsing"
-msgstr ""
+msgstr "Kļūda parsēšanas laikā"
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:290
 #, kde-format
 msgid ""
 "The selected rule cannot be fully edited graphically. Some parts can be lost."
 msgstr ""
+"Izvēlēto noteikumu nevar pilnībā rediģēt grafiski. Dažas daļas var tikt "
+"zaudētas."
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
 #, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
-msgstr ""
+msgstr "Rediģēt noteikumu"
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:318
 #, kde-format
 msgid "Selected text is not a full sieve script"
-msgstr ""
+msgstr "Atlasītais teksts nav pilns Sieve skripts"
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:318
 #, kde-format
 msgctxt "@title:window"
 msgid "Parsing error"
-msgstr ""
+msgstr "Parsēšanas kļūda"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:42
 #, kde-format
 msgctxt "@action"
 msgid "Check Syntax"
-msgstr ""
+msgstr "Pārbaudīt sintaksi"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:47
 #, kde-format
 msgid "Import…"
-msgstr ""
+msgstr "Importēt…"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:49
 #, kde-format
 msgctxt "@action"
 msgid "Create Rules Graphically…"
-msgstr ""
+msgstr "Izveidot noteikumus grafiski…"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:63
 #, kde-format
 msgid "Share…"
-msgstr ""
+msgstr "Kopīgot…"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:69
 #, kde-format
 msgctxt "@action"
 msgid "Server Info"
-msgstr ""
+msgstr "Servera informācija"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:113
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Script name:"
-msgstr ""
+msgstr "Skripta nosaukums:"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:384
 #, kde-format
 msgid "Simple Mode"
-msgstr ""
+msgstr "Vienkāršais režīms"
 
 #: ksieveui/editor/sieveeditorwidget.cpp:384
 #, kde-format
 msgid "Advanced Mode"
-msgstr ""
+msgstr "Papildu režīms"
 
 #: ksieveui/editor/sieveinfodialog.cpp:27
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Server Support"
-msgstr ""
+msgstr "Sieve servera atbalsts"
 
 #: ksieveui/editor/sieveinfowidget.cpp:30
 #, kde-format
 msgid "Sieve server supports:"
-msgstr ""
+msgstr "Sieve serveris atbalsta:"
 
 #: ksieveui/editor/sievetextedit.cpp:320
 #, kde-format
 msgctxt "@action"
 msgid "Quick Ask"
-msgstr ""
+msgstr "Ātrais jautājums"
 
 #: ksieveui/editor/sievetextedit.cpp:330
 #, kde-format
 msgctxt "@action"
 msgid "Insert Rule"
-msgstr ""
+msgstr "Ievietot noteikumu"
 
 #: ksieveui/editor/sievetextedit.cpp:344
 #, kde-format
 msgctxt "@action"
 msgid "Help about: '%1'"
-msgstr ""
+msgstr "Palīdzība par: „%1“"
 
 #: ksieveui/editor/sievetextedit.cpp:353
 #, kde-format
 msgctxt "@action"
 msgid "Edit Rule"
-msgstr ""
+msgstr "Rediģēt noteikumu"
 
 #: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:21
 #, kde-format
@@ -2686,139 +2877,141 @@ msgid ""
 "Some errors were found during parsing. <a href=\"sieveerrordetails"
 "\">(Details…)</a>"
 msgstr ""
+"Parsējot atrastas dažas kļūdas. <a href=\"sieveerrordetails\">(Sīkāka "
+"informācija…)</a>"
 
 #: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:26
 #, kde-format
 msgctxt "@action"
 msgid "Switch to Graphical Mode"
-msgstr ""
+msgstr "Pārslēgties uz grafisko režīmu"
 
 #: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:30
 #, kde-format
 msgctxt "@action"
 msgid "Stay in Text Mode"
-msgstr ""
+msgstr "Palikt teksta režīmā"
 
 #: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:36
 #, kde-format
 msgctxt "@action"
 msgid "Switch to Text Mode"
-msgstr ""
+msgstr "Pārslēgties uz teksta režīmu"
 
 #: ksieveui/editor/warningwidget/sieveeditorparsingmissingfeaturewarning.cpp:40
 #, kde-format
 msgctxt "@action"
 msgid "Stay in Graphical Mode"
-msgstr ""
+msgstr "Palikt grafiskajā režīmā"
 
 #: ksieveui/editor/warningwidget/sieveeditorwarning.cpp:17
 #, kde-format
 msgid "We cannot parse script. We cannot switch to graphical mode"
-msgstr ""
+msgstr "Skriptu nevar parsēt. Nevar pārslēgties uz grafisko režīmu"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:39
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Close"
-msgstr ""
+msgstr "Aizvērt"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:42
 #, kde-format
 msgid "Close"
-msgstr ""
+msgstr "Aizvērt"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:48
 #, kde-format
 msgctxt "Find text"
 msgid "F&ind:"
-msgstr ""
+msgstr "Me&klēt:"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:53
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Text to search for"
-msgstr ""
+msgstr "Meklējamais teksts"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:58
 #, kde-format
 msgctxt "Find and go to the next search match"
 msgid "Next"
-msgstr ""
+msgstr "Nākamais"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:59
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Jump to next match"
-msgstr ""
+msgstr "Pāriet uz nākamo atbilstību"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:64
 #, kde-format
 msgctxt "Find and go to the previous search match"
 msgid "Previous"
-msgstr ""
+msgstr "Iepriekšējais"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:65
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Jump to previous match"
-msgstr ""
+msgstr "Pāriet uz iepriekšējo atbilstību"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:71
 #, kde-format
 msgid "Options"
-msgstr ""
+msgstr "Opcijas"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:72
 #, kde-format
 msgctxt "@info:tooltip"
 msgid "Modify search behavior"
-msgstr ""
+msgstr "Mainīt meklēšanas uzvedību"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:74
 #, kde-format
 msgid "Case sensitive"
-msgstr ""
+msgstr "Reģistrjutīgs"
 
 #: ksieveui/editor/webengine/findbar/findbarbase.cpp:90
 #, kde-format
 msgid "Phrase not found"
-msgstr ""
+msgstr "Frāze nav atrasta"
 
 #: ksieveui/editor/webengine/sieveeditorwebengineview.cpp:51
 #, kde-format
 msgctxt "@title:window"
 msgid "Save Web Page"
-msgstr ""
+msgstr "Saglabāt tīmekļa lapu"
 
 #: ksieveui/managesievescriptsdialog.cpp:70
 #, kde-format
 msgctxt "@title:window"
 msgid "Manage Sieve Scripts"
-msgstr ""
+msgstr "Pārvaldīt Sieve skriptus"
 
 #: ksieveui/managesievescriptsdialog.cpp:92
 #, kde-format
 msgctxt "create a new sieve script"
 msgid "New…"
-msgstr ""
+msgstr "Jauns…"
 
 #: ksieveui/managesievescriptsdialog.cpp:96
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit…"
-msgstr ""
+msgstr "Rediģēt…"
 
 #: ksieveui/managesievescriptsdialog.cpp:100
 #, kde-format
 msgctxt "@action:button"
 msgid "Delete"
-msgstr ""
+msgstr "Dzēst"
 
 #: ksieveui/managesievescriptsdialog.cpp:104
 #, kde-format
 msgctxt "@action:button"
 msgid "Deactivate"
-msgstr ""
+msgstr "Deaktivizēt"
 
 #: ksieveui/managesievescriptsdialog.cpp:196
 #: ksieveui/managesievescriptsdialog.cpp:292
@@ -2826,23 +3019,23 @@ msgstr ""
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Error"
-msgstr ""
+msgstr "Sieve kļūda"
 
 #: ksieveui/managesievescriptsdialog.cpp:232
 #, kde-format
 msgid "Uploading script to server for checking it, please wait…"
-msgstr ""
+msgstr "Augšupielādē skriptu serverī pārbaudei, lūdzu, uzgaidiet…"
 
 #: ksieveui/managesievescriptsdialog.cpp:285
 #, kde-format
 msgid "The Sieve script was successfully uploaded."
-msgstr ""
+msgstr "Sieve skripts veiksmīgi augšupielādēts."
 
 #: ksieveui/managesievescriptsdialog.cpp:285
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Script Upload"
-msgstr ""
+msgstr "Sieve skripta augšupielāde"
 
 #: ksieveui/managesievescriptsdialog.cpp:289
 #, kde-format
@@ -2851,17 +3044,20 @@ msgid ""
 "The server responded:\n"
 "%1"
 msgstr ""
+"Sieve skripta augšupielāde neizdevās.\n"
+"Serveris atbildēja:\n"
+"%1"
 
 #: ksieveui/scriptsparsing/parsingresultdialog.cpp:33
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Parsing"
-msgstr ""
+msgstr "Sieve parsēšana"
 
 #: ksieveui/scriptsparsing/parsingresultdialog.cpp:70
 #, kde-format
 msgid "XML Files (*.xml);;All Files (*)"
-msgstr ""
+msgstr "XML datnes (*.xml);;Visas datnes (*)"
 
 #: ksieveui/sessionuiproxy.cpp:33
 #, kde-format
@@ -2871,24 +3067,27 @@ msgid ""
 "You can choose to try to initiate TLS negotiations nonetheless, or cancel "
 "the operation."
 msgstr ""
+"Tika pieprasīta TLS šifrēšana, bet jūsu Sieve serveris savās iespējās TLS "
+"nepiedāvā.\n"
+"Varat tomēr mēģināt uzsākt TLS sarunas vai atcelt darbību."
 
 #: ksieveui/sessionuiproxy.cpp:35
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Server Does Not Advertise TLS"
-msgstr ""
+msgstr "Sieve serveris nepiedāvā TLS"
 
 #: ksieveui/sessionuiproxy.cpp:36
 #, kde-format
 msgctxt "@action:button"
 msgid "&Start TLS nonetheless"
-msgstr ""
+msgstr "Tomēr &sākt TLS"
 
 #: ksieveui/sessionuiproxy.cpp:48
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Authentication Details"
-msgstr ""
+msgstr "Sieve autentifikācijas dati"
 
 #: ksieveui/sessionuiproxy.cpp:50
 #, kde-format
@@ -2896,6 +3095,8 @@ msgid ""
 "Please enter your authentication details for your sieve account "
 "\"%1\" (usually the same as your email password):"
 msgstr ""
+"Lūdzu, ievadiet Sieve konta „%1“ autentifikācijas datus (parasti tā pati "
+"parole, kas e-pastam):"
 
 #: ksieveui/sessionuiproxy.cpp:64
 #, kde-format
@@ -2903,46 +3104,48 @@ msgid ""
 "The Sieve server on %1 has reported an error:\n"
 "%2"
 msgstr ""
+"Sieve serveris %1 ziņoja kļūdu:\n"
+"%2"
 
 #: ksieveui/sessionuiproxy.cpp:64
 #, kde-format
 msgctxt "@title:window"
 msgid "Sieve Manager"
-msgstr ""
+msgstr "Sieve pārvaldnieks"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerdialog.cpp:32
 #, kde-format
 msgctxt "@title:window"
 msgid "Debug Sieve Script"
-msgstr ""
+msgstr "Atkļūdot Sieve skriptu"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerdialog.cpp:44
 #, kde-format
 msgid "Apply Changes"
-msgstr ""
+msgstr "Lietot izmaiņas"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerdialog.cpp:53
 #, kde-format
 msgctxt "@action:button"
 msgid "Debug"
-msgstr ""
+msgstr "Atkļūdot"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerdialog.cpp:54
 #, kde-format
 msgid "Debug"
-msgstr ""
+msgstr "Atkļūdošana"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:47
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Email path:"
-msgstr ""
+msgstr "E-pasta ceļš:"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:61
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Extension:"
-msgstr ""
+msgstr "Paplašinājums:"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:66
 #, kde-format
@@ -2951,49 +3154,51 @@ msgid ""
 "Activate extension with \"+<name of extension>\", deactivate it with \"-"
 "<name of extension>\""
 msgstr ""
+"Aktivizējiet paplašinājumu ar „+<paplašinājuma nosaukums>“, deaktivizējiet "
+"ar „-<paplašinājuma nosaukums>“"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:98
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Display check script result…"
-msgstr ""
+msgstr "Rādīt skripta pārbaudes rezultātu…"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:146
 #, kde-format
 msgid "Script text is empty."
-msgstr ""
+msgstr "Skripta teksts ir tukšs."
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:150
 #, kde-format
 msgid "Email file must be installed locally."
-msgstr ""
+msgstr "E-pasta datnei jābūt instalētai lokāli."
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:156
 #, kde-format
 msgid "Failed to open temporary file."
-msgstr ""
+msgstr "Neizdevās atvērt pagaidu datni."
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerfrontendwidget.cpp:221
 #, kde-format
 msgid "Script still contains debug method. Remove it please."
-msgstr ""
+msgstr "Skripts joprojām satur atkļūdošanas metodi. Lūdzu, noņemiet to."
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:28
 #, kde-format
 msgctxt "@action"
 msgid "Clear"
-msgstr ""
+msgstr "Notīrīt"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerresulteditor.cpp:39
 #, kde-format
 msgid "Text Files (*.txt);;All Files (*)"
-msgstr ""
+msgstr "Teksta datnes (*.txt);;Visas datnes (*)"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggertextedit.cpp:31
 #, kde-format
 msgctxt "@action"
 msgid "Add debug here"
-msgstr ""
+msgstr "Pievienot atkļūdošanu šeit"
 
 #: ksieveui/sievescriptdebugger/sievescriptdebuggerwidget.cpp:37
 #, kde-format
@@ -3002,93 +3207,95 @@ msgid ""
 "\"sieve-test\" was not found on system. Please install it. (See in Dovecot "
 "package)"
 msgstr ""
+"„sieve-test“ sistēmā netika atrasts. Lūdzu, instalējiet to. (Skatiet Dovecot "
+"pakotni)"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:16
 #, kde-format
 msgid "Filter on Mailing List-ID"
-msgstr ""
+msgstr "Filtrēt pēc vēstkopas List-ID"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:25
 #, kde-format
 msgid "Filter on Subject"
-msgstr ""
+msgstr "Filtrēt pēc temata"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:33
 #, kde-format
 msgid "Filter on Spamassassin"
-msgstr ""
+msgstr "Filtrēt pēc Spamassassin"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:41
 #, kde-format
 msgid "Flag messages"
-msgstr ""
+msgstr "Atzīmēt vēstules ar karogu"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:49
 #, kde-format
 msgid "Forward Message"
-msgstr ""
+msgstr "Pārsūtīt vēstuli"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:57
 #, kde-format
 msgid "Forward Message and add copy"
-msgstr ""
+msgstr "Pārsūtīt vēstuli un pievienot kopiju"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:66
 #, kde-format
 msgid "Destroy mail posted by…"
-msgstr ""
+msgstr "Iznīcināt vēstules, ko nosūtījis…"
 
 #: ksieveui/templates/sievedefaulttemplate.cpp:79
 #, kde-format
 msgid "Vacations"
-msgstr ""
+msgstr "Atvaļinājumi"
 
 #: ksieveui/templates/sievetemplateeditdialog.cpp:37
 #, kde-format
 msgctxt "@title:window"
 msgid "Default template"
-msgstr ""
+msgstr "Noklusējuma veidne"
 
 #: ksieveui/templates/sievetemplateeditdialog.cpp:37
 #, kde-format
 msgctxt "@title:window"
 msgid "Template"
-msgstr ""
+msgstr "Veidne"
 
 #: ksieveui/templates/sievetemplatewidget.cpp:110
 #, kde-format
 msgid "You can drag and drop element on editor to import template"
-msgstr ""
+msgstr "Elementus var vilkt un nomest redaktorā, lai importētu veidni"
 
 #: ksieveui/vacation/multiimapvacationdialog.cpp:49
 #, kde-format
 msgctxt "@title:window"
 msgid "Configure \"Out of Office\" Replies"
-msgstr ""
+msgstr "Konfigurēt „Neesmu birojā“ atbildes"
 
 #: ksieveui/vacation/multiimapvacationdialog.cpp:75
 #, kde-format
 msgctxt "@info"
 msgid "Do you really want to cancel?"
-msgstr ""
+msgstr "Vai tiešām vēlaties atcelt?"
 
 #: ksieveui/vacation/multiimapvacationdialog.cpp:76
 #, kde-format
 msgctxt "@title:window"
 msgid "Confirmation"
-msgstr ""
+msgstr "Apstiprinājums"
 
 #: ksieveui/vacation/multiimapvacationdialog.cpp:77
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel Editing"
-msgstr ""
+msgstr "Atcelt rediģēšanu"
 
 #: ksieveui/vacation/multiimapvacationdialog.cpp:78
 #, kde-format
 msgctxt "@action:button"
 msgid "Do Not Cancel"
-msgstr ""
+msgstr "Neatcelt"
 
 #: ksieveui/vacation/multiimapvacationdialog.cpp:106
 #, kde-format
@@ -3098,75 +3305,78 @@ msgid ""
 "You have not yet configured an IMAP server for this. You can do this on the "
 "\"Filtering\" tab of the IMAP account configuration."
 msgstr ""
+"KMail „Neesmu birojā“ atbilžu funkcionalitāte balstās uz servera puses "
+"filtrēšanu. IMAP serveris šim nolūkam vēl nav konfigurēts. To var izdarīt "
+"IMAP konta konfigurācijas cilnē „Filtrēšana“."
 
 #: ksieveui/vacation/vacationeditwidget.cpp:53
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Configure vacation notifications to be sent:"
-msgstr ""
+msgstr "Konfigurēt nosūtāmos atvaļinājuma paziņojumus:"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:61
 #, kde-format
 msgctxt "@option:check"
 msgid "&Activate vacation notifications"
-msgstr ""
+msgstr "&Aktivizēt atvaļinājuma paziņojumus"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:81
 #, kde-format
 msgctxt "@label:textbox"
 msgid "&Subject of the vacation mail:"
-msgstr ""
+msgstr "Atvaļinājuma vēstules &temats:"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:114
 #, kde-format
 msgctxt "@label:textbox"
 msgid "Start date:"
-msgstr ""
+msgstr "Sākuma datums:"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:144
 #, kde-format
 msgctxt "@label:textbox"
 msgid "End date:"
-msgstr ""
+msgstr "Beigu datums:"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:167
 #: ksieveui/vacation/vacationeditwidget.cpp:313
 #, kde-format
 msgid " day"
 msgid_plural " days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
+msgstr[0] " diena"
+msgstr[1] " dienas"
+msgstr[2] " dienu"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:169
 #, kde-format
 msgctxt "@label:textbox"
 msgid "&Resend notification only after:"
-msgstr ""
+msgstr "Atkā&rtoti sūtīt paziņojumu tikai pēc:"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:182
 #, kde-format
 msgctxt "@label:textbox"
 msgid "&Send responses for these addresses:"
-msgstr ""
+msgstr "&Sūtīt atbildes šīm adresēm:"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:208
 #, kde-format
 msgctxt "@label:textbox"
 msgid "&Action for incoming mails:"
-msgstr ""
+msgstr "&Darbība ar ienākošajām vēstulēm:"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:216
 #, kde-format
 msgctxt "@option:check"
 msgid "Do not send vacation replies to spam messages"
-msgstr ""
+msgstr "Nesūtīt atvaļinājuma atbildes uz mēstulēm"
 
 #: ksieveui/vacation/vacationeditwidget.cpp:224
 #, kde-format
 msgctxt "@option:check"
 msgid "Only react to mail coming from domain:"
-msgstr ""
+msgstr "Reaģēt tikai uz vēstulēm no domēna:"
 
 #: ksieveui/vacation/vacationmanager.cpp:57
 #, kde-format
@@ -3174,24 +3384,26 @@ msgid ""
 "There is still an active out-of-office reply configured.\n"
 "Do you want to edit it?"
 msgstr ""
+"Joprojām ir konfigurēta aktīva „Neesmu birojā“ atbilde.\n"
+"Vai vēlaties to rediģēt?"
 
 #: ksieveui/vacation/vacationmanager.cpp:59
 #, kde-format
 msgctxt "@title:window"
 msgid "Out-of-office reply still active"
-msgstr ""
+msgstr "„Neesmu birojā“ atbilde joprojām aktīva"
 
 #: ksieveui/vacation/vacationmanager.cpp:60
 #, kde-format
 msgctxt "@action:button"
 msgid "Edit"
-msgstr ""
+msgstr "Rediģēt"
 
 #: ksieveui/vacation/vacationmanager.cpp:61
 #, kde-format
 msgctxt "@action:button"
 msgid "Ignore"
-msgstr ""
+msgstr "Ignorēt"
 
 #: ksieveui/vacation/vacationpagewidget.cpp:48
 #, kde-format
@@ -3201,6 +3413,9 @@ msgid ""
 "extensions;without it, KMail cannot install out-of-office replies for you."
 "Please contact your system administrator."
 msgstr ""
+"Jūsu serveris neiekļāva „vacation“ atbalstīto Sieve paplašinājumu sarakstā; "
+"bez tā KMail nevar instalēt jums „Neesmu birojā“ atbildes. Lūdzu, "
+"sazinieties ar sistēmas administratoru."
 
 #: ksieveui/vacation/vacationwarningwidget.cpp:20
 #, kde-format
@@ -3209,84 +3424,87 @@ msgid ""
 "no longer able to determine the parameters for the autoreplies. Default "
 "values will be used."
 msgstr ""
+"Kāds (iespējams, jūs) mainīja atvaļinājuma skriptu serverī. KMail vairs "
+"nevar noteikt automātisko atbilžu parametrus. Tiks izmantotas noklusējuma "
+"vērtības."
 
 #: ksieveui/widgets/custommanagesievewidget.cpp:91
 #, kde-format
 msgid "No Sieve URL configured"
-msgstr ""
+msgstr "Nav konfigurēts Sieve URL"
 
 #: ksieveui/widgets/managesievetreeview.cpp:16
 #: ksieveui/widgets/managesievetreeview.cpp:30
 #, kde-format
 msgid "No IMAP server configured…"
-msgstr ""
+msgstr "Nav konfigurēts IMAP serveris…"
 
 #: ksieveui/widgets/managesievetreeview.cpp:20
 #, kde-format
 msgid "Available Scripts"
-msgstr ""
+msgstr "Pieejamie skripti"
 
 #: ksieveui/widgets/managesievetreeview.cpp:39
 #, kde-format
 msgid "Network down."
-msgstr ""
+msgstr "Tīkls nav pieejams."
 
 #: ksieveui/widgets/managesievewidget.cpp:169
 #, kde-format
 msgid "Edit Script…"
-msgstr ""
+msgstr "Rediģēt skriptu…"
 
 #: ksieveui/widgets/managesievewidget.cpp:170
 #, kde-format
 msgid "Rename Script…"
-msgstr ""
+msgstr "Pārdēvēt skriptu…"
 
 #: ksieveui/widgets/managesievewidget.cpp:172
 #, kde-format
 msgid "Delete Script"
-msgstr ""
+msgstr "Dzēst skriptu"
 
 #: ksieveui/widgets/managesievewidget.cpp:175
 #, kde-format
 msgid "Deactivate Script"
-msgstr ""
+msgstr "Deaktivizēt skriptu"
 
 #: ksieveui/widgets/managesievewidget.cpp:181
 #, kde-format
 msgid "New Script…"
-msgstr ""
+msgstr "Jauns skripts…"
 
 #: ksieveui/widgets/managesievewidget.cpp:253
 #, kde-format
 msgid "New Sieve Script"
-msgstr ""
+msgstr "Jauns Sieve skripts"
 
 #: ksieveui/widgets/managesievewidget.cpp:254
 #, kde-format
 msgid "Please enter a name for the new Sieve script:"
-msgstr ""
+msgstr "Lūdzu, ievadiet jaunā Sieve skripta nosaukumu:"
 
 #: ksieveui/widgets/managesievewidget.cpp:256
 #, kde-format
 msgid "unnamed"
-msgstr ""
+msgstr "nenosaukts"
 
 #: ksieveui/widgets/managesievewidget.cpp:261
 #, kde-format
 msgid "Empty name is not a valid name"
-msgstr ""
+msgstr "Tukšs nosaukums nav derīgs nosaukums"
 
 #: ksieveui/widgets/managesievewidget.cpp:268
 #: ksieveui/widgets/managesievewidget.cpp:459
 #, kde-format
 msgid "You cannot use protected name."
-msgstr ""
+msgstr "Aizsargātu nosaukumu izmantot nevar."
 
 #: ksieveui/widgets/managesievewidget.cpp:278
 #: ksieveui/widgets/managesievewidget.cpp:466
 #, kde-format
 msgid "Script name already used \"%1\"."
-msgstr ""
+msgstr "Skripta nosaukums „%1“ jau tiek izmantots."
 
 #: ksieveui/widgets/managesievewidget.cpp:449
 #: ksieveui/widgets/managesievewidget.cpp:459
@@ -3294,23 +3512,23 @@ msgstr ""
 #: ksieveui/widgets/managesievewidget.cpp:489
 #, kde-format
 msgid "Rename Script"
-msgstr ""
+msgstr "Pārdēvēt skriptu"
 
 #: ksieveui/widgets/managesievewidget.cpp:449
 #, kde-format
 msgid "Script Name:"
-msgstr ""
+msgstr "Skripta nosaukums:"
 
 #: ksieveui/widgets/managesievewidget.cpp:524
 #, kde-format
 msgid "Really delete script \"%1\" from the server?"
-msgstr ""
+msgstr "Vai tiešām dzēst skriptu „%1“ no servera?"
 
 #: ksieveui/widgets/managesievewidget.cpp:525
 #, kde-format
 msgctxt "@title:window"
 msgid "Delete Sieve Script Confirmation"
-msgstr ""
+msgstr "Sieve skripta dzēšanas apstiprinājums"
 
 #: ksieveui/widgets/managesievewidget.cpp:542
 #, kde-format
@@ -3319,14 +3537,17 @@ msgid ""
 "The server responded:\n"
 "%1"
 msgstr ""
+"Skripta dzēšana neizdevās.\n"
+"Serveris atbildēja:\n"
+"%1"
 
 #: ksieveui/widgets/managesievewidget.cpp:594
 #, kde-format
 msgid "Failed to fetch the list of scripts"
-msgstr ""
+msgstr "Neizdevās ienest skriptu sarakstu"
 
 #: ksieveui/widgets/moveimapfolderwidget.cpp:24
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Define Folder"
-msgstr ""
+msgstr "Definējiet mapi"
