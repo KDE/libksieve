@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 01:01+0000\n"
-"PO-Revision-Date: 2026-12-24 09:53+0400\n"
+"PO-Revision-Date: 2026-12-31 10:29+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -22,17 +22,17 @@ msgstr ""
 #: kmanagesieve/session.cpp:134
 #, kde-format
 msgid "The server did not respond in time."
-msgstr ""
+msgstr "لم يستجب الخادم في الوقت المحدد."
 
 #: kmanagesieve/session.cpp:154
 #, kde-format
 msgid "The connection to the Sieve server was lost."
-msgstr ""
+msgstr "انقطع الاتصال بخادم Sieve."
 
 #: kmanagesieve/session.cpp:178
 #, kde-format
 msgid "The server closed the connection: %1"
-msgstr ""
+msgstr "أغلق الخادم الاتصال: %1"
 
 #: kmanagesieve/session.cpp:191
 #, kde-format
@@ -47,7 +47,7 @@ msgstr "طُلبت تعمية TLS، ولكنّ الخادم لا يدعمها."
 #: kmanagesieve/session.cpp:222
 #, kde-format
 msgid "The server refused the connection: %1"
-msgstr ""
+msgstr "رفض الخادم الاتصال: %1"
 
 #: kmanagesieve/session.cpp:251
 #, kde-format
@@ -59,12 +59,12 @@ msgstr "لا يبدو أنّ الخادم يدعم SASL. عطّل TLS إن أر�
 #: kmanagesieve/session.cpp:334
 #, kde-format
 msgid "The server does not support checking scripts."
-msgstr ""
+msgstr "لا يدعم الخادم التحقق من النصوص."
 
 #: kmanagesieve/session.cpp:397
 #, kde-format
 msgid "No username or password was provided."
-msgstr ""
+msgstr "لم يُقدَّم اسم مستخدم أو كلمة مرور."
 
 #: kmanagesieve/session.cpp:434
 #, kde-format
@@ -72,11 +72,13 @@ msgid ""
 "The identity of the server could not be verified:\n"
 "%1"
 msgstr ""
+"تعذر التحقق من هوية الخادم:\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:205
 #, kde-format
 msgid "The server sent an invalid response."
-msgstr ""
+msgstr "أرسل الخادم استجابة غير صالحة."
 
 #: kmanagesieve/sessionthread.cpp:259
 #, kde-format
@@ -84,6 +86,8 @@ msgid ""
 "Could not authenticate with the server.\n"
 "%1"
 msgstr ""
+"تعذّر الاستيثاق من الخادم.\n"
+"%1"
 
 #: kmanagesieve/sessionthread.cpp:332
 #, kde-format
@@ -101,7 +105,7 @@ msgstr ""
 #: kmanagesieve/sessionthread.cpp:469
 #, kde-format
 msgid "The TLS negotiation with the server failed."
-msgstr ""
+msgstr "فشل التفاوض على TLS مع الخادم."
 
 #: kmanagesieve/sievejob.cpp:188 kmanagesieve/sievejob.cpp:195
 #, kde-format
@@ -556,7 +560,7 @@ msgstr "أنشئ مرشح غربال"
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
 #, kde-format
 msgid "The number %1 is too big for \"%2\""
-msgstr ""
+msgstr "العدد %1 كبير جدًا بالنسبة إلى \"%2\""
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
@@ -787,9 +791,7 @@ msgid "Delete header"
 msgstr "احذف الرأس"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "value:"
+#, kde-format
 msgctxt "@option:check"
 msgid "value:"
 msgstr "القيمة:"
@@ -800,7 +802,7 @@ msgctxt "@info:tooltip"
 msgid ""
 "If unchecked, all the headers with this name are deleted, whatever their "
 "value."
-msgstr ""
+msgstr "إذا لم يُحدَّد، تُحذف كل الترويسات بهذا الاسم، أيًّا كانت قيمتها."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
@@ -873,11 +875,10 @@ msgid "Number of characters:"
 msgstr "عدد المحارف:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
-#, fuzzy, kde-format
-#| msgid "all"
+#, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
-msgstr "الكلّ"
+msgstr "الكل"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:49
 #, kde-format
@@ -1172,12 +1173,10 @@ msgid "day:"
 msgstr "يوم:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Default template"
+#, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr "القالب المبدئيّ"
+msgstr "مبدئي"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
@@ -2027,7 +2026,7 @@ msgstr "ج.بايت"
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
 #, kde-format
 msgid "The size %1 is too big for \"%2\""
-msgstr ""
+msgstr "الحجم %1 كبير جدًا بالنسبة إلى \"%2\""
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
@@ -2036,8 +2035,7 @@ msgid "Please select a condition."
 msgstr "رجاءً اختر شرطًا."
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
-#, fuzzy, kde-format
-#| msgid "not is"
+#, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
 msgstr "ليس"
@@ -2051,12 +2049,12 @@ msgstr "سكربت الغربال"
 #, kde-format
 msgid ""
 "The graphical mode cannot show this script without changing what it does."
-msgstr ""
+msgstr "لا يمكن للوضع الرسومي عرض هذا النص دون تغيير ما يفعله."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
 #, kde-format
 msgid "The graphical mode cannot keep all the comments of this script."
-msgstr ""
+msgstr "لا يمكن للوضع الرسومي الاحتفاظ بكل تعليقات هذا النص."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
@@ -2349,12 +2347,12 @@ msgstr "اسم جديد للسكربت:"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
 #, kde-format
 msgid "A \";\" is missing after \"require\"."
-msgstr ""
+msgstr "توجد فاصلة منقوطة \";\" مفقودة بعد \"require\"."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
 #, kde-format
 msgid "Only one rule is supported in a \"foreverypart\" loop."
-msgstr ""
+msgstr "تُدعم قاعدة واحدة فقط في حلقة \"foreverypart\"."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
@@ -2730,14 +2728,13 @@ msgstr "خطأ أثناء التحليل"
 msgid ""
 "The selected rule cannot be fully edited graphically. Some parts can be lost."
 msgstr ""
+"لا يمكن تحرير القاعدة المحددة تحريرًا رسوميًا كاملًا. قد تُفقد بعض الأجزاء."
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Edit Rule"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
-msgstr "حرر القاعدة"
+msgstr "تحرير القاعدة"
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:318
 #, kde-format
@@ -3040,8 +3037,7 @@ msgid "&Start TLS nonetheless"
 msgstr "اب&دأ TLS رغم ذلك"
 
 #: ksieveui/sessionuiproxy.cpp:48
-#, fuzzy, kde-format
-#| msgid "Sieve Authentication Details"
+#, kde-format
 msgctxt "@title:window"
 msgid "Sieve Authentication Details"
 msgstr "تفاصيل استيثاق الغربال"

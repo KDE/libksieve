@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: libksieve\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-31 01:01+0000\n"
-"PO-Revision-Date: 2026-12-24 09:08+0200\n"
+"PO-Revision-Date: 2026-12-31 09:33+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
@@ -56,10 +56,9 @@ msgid ""
 msgstr "לא נראה שהשרת תומך ב־TLS. יש להשבית TLS כדי להתחבר בלי הצפנה."
 
 #: kmanagesieve/session.cpp:334
-#, fuzzy, kde-format
-#| msgid "The server did not respond in time."
+#, kde-format
 msgid "The server does not support checking scripts."
-msgstr "השרת לא הגיב בזמן."
+msgstr "השרת לא תומך בבדיקת סקריפטים."
 
 #: kmanagesieve/session.cpp:397
 #, kde-format
@@ -558,7 +557,7 @@ msgstr "יצירת מסנן Sieve"
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:197
 #, kde-format
 msgid "The number %1 is too big for \"%2\""
-msgstr ""
+msgstr "המספר %1 גדול מדי בשביל „%2”"
 
 #: ksieveui/autocreatescripts/autocreatescriptutil.cpp:223
 #, kde-format
@@ -789,9 +788,7 @@ msgid "Delete header"
 msgstr "מחיקת כותרת"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:52
-#, fuzzy, kde-format
-#| msgctxt "@label:textbox"
-#| msgid "value:"
+#, kde-format
 msgctxt "@option:check"
 msgid "value:"
 msgstr "ערך:"
@@ -802,7 +799,7 @@ msgctxt "@info:tooltip"
 msgid ""
 "If unchecked, all the headers with this name are deleted, whatever their "
 "value."
-msgstr ""
+msgstr "אם האפשרות לא מסומנת, כל הכותרות בשם הזה נמחקות, ללא תלות בערך שלהן."
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactiondeleteheader.cpp:137
 #, kde-format
@@ -879,8 +876,7 @@ msgid "Number of characters:"
 msgstr "מספר התווים:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionextracttext.cpp:43
-#, fuzzy, kde-format
-#| msgid "all"
+#, kde-format
 msgctxt "@item:inrange All characters"
 msgid "All"
 msgstr "הכול"
@@ -1181,12 +1177,10 @@ msgid "day:"
 msgstr "יום:"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:56
-#, fuzzy, kde-format
-#| msgctxt "@title:window"
-#| msgid "Default template"
+#, kde-format
 msgctxt "@item:inrange Default interval between two replies"
 msgid "Default"
-msgstr "תבנית ברירת מחדל"
+msgstr "ברירת מחדל"
 
 #: ksieveui/autocreatescripts/sieveactions/sieveactionvacation.cpp:63
 #, kde-format
@@ -2041,7 +2035,7 @@ msgstr "GiB"
 #: ksieveui/autocreatescripts/sieveconditions/widgets/selectsizewidget.cpp:57
 #, kde-format
 msgid "The size %1 is too big for \"%2\""
-msgstr ""
+msgstr "הגודל %1 גדול מדי בשביל „%2”"
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:59
 #, kde-format
@@ -2050,8 +2044,7 @@ msgid "Please select a condition."
 msgstr "נא לבחור תנאי."
 
 #: ksieveui/autocreatescripts/sieveconditionwidgetlister.cpp:123
-#, fuzzy, kde-format
-#| msgid "not is"
+#, kde-format
 msgctxt "@option:check Negate the condition"
 msgid "not"
 msgstr "הוא לא"
@@ -2065,12 +2058,12 @@ msgstr "סקריפט Sieve"
 #, kde-format
 msgid ""
 "The graphical mode cannot show this script without changing what it does."
-msgstr ""
+msgstr "המצב החזותי לא יכול להציג את הסקריפט הזה מבלי לשנות את מה שהוא עושה."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:76
 #, kde-format
 msgid "The graphical mode cannot keep all the comments of this script."
-msgstr ""
+msgstr "המצב החזותי לא יכול להשאיר את כל ההערכות של הסקריפט הזה."
 
 #: ksieveui/autocreatescripts/sieveeditorgraphicalmodewidget.cpp:150
 #, kde-format
@@ -2363,12 +2356,12 @@ msgstr "שם חדש לסקריפט:"
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:440
 #, kde-format
 msgid "A \";\" is missing after \"require\"."
-msgstr ""
+msgstr "חסר „;” אחרי „require” (דורש)."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:538
 #, kde-format
 msgid "Only one rule is supported in a \"foreverypart\" loop."
-msgstr ""
+msgstr "יש תמיכה בכלל אחד בלבד בלולאת „foreverypart” (לכל חלק)."
 
 #: ksieveui/autocreatescripts/sievescriptlistbox.cpp:543
 #, kde-format
@@ -2744,11 +2737,10 @@ msgstr "שגיאה במהלך הפיענוח"
 msgid ""
 "The selected rule cannot be fully edited graphically. Some parts can be lost."
 msgstr ""
+"אי אפשר לערוך את הכלל הנבחר בצורה חזותית. חלק מהחלקים עלולים ללכת לאיבוד."
 
 #: ksieveui/editor/sieveeditortextmodewidget.cpp:291
-#, fuzzy, kde-format
-#| msgctxt "@action"
-#| msgid "Edit Rule"
+#, kde-format
 msgctxt "@title:window"
 msgid "Edit Rule"
 msgstr "עריכת כלל"
