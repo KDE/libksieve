@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2011-2026 Laurent Montel <montel@kde.org>
+# SPDX-FileCopyrightText: 2011-2027 Laurent Montel <montel@kde.org>
 # SPDX-License-Identifier: BSD-3-Clause
 
 set(KTEXTADDONS_MIN_VERSION "2.3.0")
